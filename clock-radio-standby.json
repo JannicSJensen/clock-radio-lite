@@ -4,77 +4,397 @@
   "app": "2026.12.16",
   "entities": true,
   "skin": "plugin:clock-radio-lite/standby",
-  "plugins": ["clock-radio-lite"],
+  "plugins": [
+    "clock-radio-lite"
+  ],
   "dashboard": {
     "schema": 1,
     "title": "Clock Radio Lite",
-    "icon": "mdi:clock-outline",
     "skin": "plugin:clock-radio-lite/standby",
-    "background": { "type": "color", "color": "#000000" },
-    "idle_return": { "view": "clock", "seconds": 120 },
-    "docks": [{
-      "id": "bedside-navigation",
-      "edge": "bottom",
-      "size": 44,
-      "style": "flat",
-      "alignment": "center",
-      "cards": [{
-        "type": "navigation",
-        "show_name": false,
-        "buttons": [
-          { "name": "Clock", "icon": "mdi:clock-outline", "navigation_path": "clock" },
-          { "name": "Controls", "icon": "mdi:tune", "navigation_path": "controls" }
+    "background": {
+      "type": "color",
+      "color": "#000000"
+    },
+    "idle_return": {
+      "view": "clock",
+      "seconds": 120
+    },
+    "icon": "mdi:clock-outline",
+    "docks": [
+      {
+        "id": "bedside-navigation",
+        "edge": "bottom",
+        "size": 58,
+        "style": "flat",
+        "alignment": "center",
+        "cards": [
+          {
+            "type": "navigation",
+            "show_name": true,
+            "buttons": [
+              {
+                "name": "Calendar",
+                "icon": "mdi:calendar-month-outline",
+                "navigation_path": "clock"
+              },
+              {
+                "name": "Date + calendar",
+                "icon": "mdi:calendar-multiple",
+                "navigation_path": "date-calendar"
+              },
+              {
+                "name": "Date",
+                "icon": "mdi:calendar-today",
+                "navigation_path": "date"
+              },
+              {
+                "name": "Weather",
+                "icon": "mdi:weather-partly-cloudy",
+                "navigation_path": "weather"
+              },
+              {
+                "name": "Clock only",
+                "icon": "mdi:clock-outline",
+                "navigation_path": "clock-only"
+              },
+              {
+                "name": "Controls",
+                "icon": "mdi:tune",
+                "navigation_path": "controls"
+              }
+            ]
+          }
         ]
-      }]
-    }],
+      }
+    ],
     "views": [
       {
         "path": "clock",
-        "title": "Clock",
+        "title": "Calendar",
+        "icon": "mdi:calendar-month-outline",
+        "max_columns": 1,
+        "background": {
+          "type": "color",
+          "color": "#000000"
+        },
+        "sections": [
+          {
+            "cards": [
+              {
+                "type": "swipe",
+                "show_dots": true,
+                "loop": true,
+                "grid_options": {
+                  "columns": 12,
+                  "rows": 8
+                },
+                "cards": [
+                  {
+                    "type": "plugin:clock-radio-lite/standby",
+                    "name": "Analog",
+                    "face": "analog",
+                    "widget": "calendar",
+                    "palette": "scheduled"
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/standby",
+                    "name": "Round Analog",
+                    "face": "analog-round",
+                    "widget": "calendar",
+                    "palette": "scheduled"
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/standby",
+                    "name": "Digital",
+                    "face": "digital",
+                    "widget": "calendar",
+                    "palette": "scheduled"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "date-calendar",
+        "title": "Date and calendar",
+        "icon": "mdi:calendar-multiple",
+        "max_columns": 1,
+        "background": {
+          "type": "color",
+          "color": "#000000"
+        },
+        "sections": [
+          {
+            "cards": [
+              {
+                "type": "swipe",
+                "show_dots": true,
+                "loop": true,
+                "grid_options": {
+                  "columns": 12,
+                  "rows": 8
+                },
+                "cards": [
+                  {
+                    "type": "plugin:clock-radio-lite/standby",
+                    "name": "Analog",
+                    "face": "analog",
+                    "widget": "date-calendar",
+                    "palette": "scheduled"
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/standby",
+                    "name": "Round Analog",
+                    "face": "analog-round",
+                    "widget": "date-calendar",
+                    "palette": "scheduled"
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/standby",
+                    "name": "Digital",
+                    "face": "digital",
+                    "widget": "date-calendar",
+                    "palette": "scheduled"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "date",
+        "title": "Date",
+        "icon": "mdi:calendar-today",
+        "max_columns": 1,
+        "background": {
+          "type": "color",
+          "color": "#000000"
+        },
+        "sections": [
+          {
+            "cards": [
+              {
+                "type": "swipe",
+                "show_dots": true,
+                "loop": true,
+                "grid_options": {
+                  "columns": 12,
+                  "rows": 8
+                },
+                "cards": [
+                  {
+                    "type": "plugin:clock-radio-lite/standby",
+                    "name": "Analog",
+                    "face": "analog",
+                    "widget": "date",
+                    "palette": "scheduled"
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/standby",
+                    "name": "Round Analog",
+                    "face": "analog-round",
+                    "widget": "date",
+                    "palette": "scheduled"
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/standby",
+                    "name": "Digital",
+                    "face": "digital",
+                    "widget": "date",
+                    "palette": "scheduled"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "weather",
+        "title": "Weather",
+        "icon": "mdi:weather-partly-cloudy",
+        "max_columns": 1,
+        "background": {
+          "type": "color",
+          "color": "#000000"
+        },
+        "sections": [
+          {
+            "cards": [
+              {
+                "type": "swipe",
+                "show_dots": true,
+                "loop": true,
+                "grid_options": {
+                  "columns": 12,
+                  "rows": 8
+                },
+                "cards": [
+                  {
+                    "type": "plugin:clock-radio-lite/standby",
+                    "name": "Analog",
+                    "face": "analog",
+                    "widget": "weather",
+                    "palette": "scheduled"
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/standby",
+                    "name": "Round Analog",
+                    "face": "analog-round",
+                    "widget": "weather",
+                    "palette": "scheduled"
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/standby",
+                    "name": "Digital",
+                    "face": "digital",
+                    "widget": "weather",
+                    "palette": "scheduled"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "path": "clock-only",
+        "title": "Clock only",
         "icon": "mdi:clock-outline",
         "max_columns": 1,
-        "sections": [{ "cards": [{
-          "type": "swipe",
-          "show_dots": true,
-          "loop": true,
-          "grid_options": { "columns": 12, "rows": 8 },
-          "cards": [
-            { "type": "plugin:clock-radio-lite/standby", "name": "Analog · Calendar", "face": "analog", "widget": "calendar", "time_format": "automatic", "seconds": true, "grid_options": { "columns": 12, "rows": 8 } },
-            { "type": "plugin:clock-radio-lite/standby", "name": "Round Analog · Calendar", "face": "analog-round", "widget": "calendar", "time_format": "automatic", "seconds": true, "grid_options": { "columns": 12, "rows": 8 } },
-            { "type": "plugin:clock-radio-lite/standby", "name": "Digital · Calendar", "face": "digital", "widget": "calendar", "time_format": "automatic", "seconds": true, "grid_options": { "columns": 12, "rows": 8 } },
-            { "type": "plugin:clock-radio-lite/standby", "name": "Full Analog", "face": "full-analog", "widget": "none", "time_format": "automatic", "seconds": true, "grid_options": { "columns": 12, "rows": 8 } },
-            { "type": "plugin:clock-radio-lite/standby", "name": "Full Digital", "face": "full-digital", "widget": "none", "time_format": "automatic", "seconds": true, "grid_options": { "columns": 12, "rows": 8 } }
-          ]
-        }
-        ] }]
+        "background": {
+          "type": "color",
+          "color": "#000000"
+        },
+        "sections": [
+          {
+            "cards": [
+              {
+                "type": "swipe",
+                "show_dots": true,
+                "loop": true,
+                "grid_options": {
+                  "columns": 12,
+                  "rows": 8
+                },
+                "cards": [
+                  {
+                    "type": "plugin:clock-radio-lite/standby",
+                    "name": "Analog",
+                    "face": "analog",
+                    "widget": "none",
+                    "palette": "scheduled"
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/standby",
+                    "name": "Round Analog",
+                    "face": "analog-round",
+                    "widget": "none",
+                    "palette": "scheduled"
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/standby",
+                    "name": "Digital",
+                    "face": "digital",
+                    "widget": "none",
+                    "palette": "scheduled"
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/standby",
+                    "name": "Full Analog",
+                    "face": "full-analog",
+                    "widget": "none",
+                    "palette": "scheduled"
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/standby",
+                    "name": "Full Digital",
+                    "face": "full-digital",
+                    "widget": "none",
+                    "palette": "scheduled"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       {
         "path": "controls",
         "title": "Controls",
         "icon": "mdi:tune",
         "max_columns": 1,
-        "sections": [{ "cards": [
+        "sections": [
           {
-            "type": "button", "name": "Alarms", "icon": "mdi:alarm", "color": "#FF9F0A",
-            "tap_action": { "action": "kiosk-action", "kiosk_action": { "type": "alarms" } },
-            "grid_options": { "columns": 6, "rows": 1 }
-          },
-          {
-            "type": "button", "name": "Next alarm", "icon": "mdi:alarm-check", "color": "#FF9F0A",
-            "tap_action": { "action": "kiosk-action", "kiosk_action": { "type": "alarm_next" } },
-            "grid_options": { "columns": 6, "rows": 1 }
-          },
-          {
-            "type": "mini-media-player", "show_volume": true, "show_library": true,
-            "grid_options": { "columns": 12, "rows": 2 }
-          },
-          {
-            "type": "button", "name": "Music library", "icon": "mdi:music",
-            "tap_action": { "action": "kiosk-action", "kiosk_action": { "type": "music_library" } },
-            "grid_options": { "columns": 12, "rows": 1 }
-          },
-          { "type": "calendar", "layout": "up-next", "events": 2, "show_location": false }
-        ] }]
+            "cards": [
+              {
+                "type": "button",
+                "name": "Alarms",
+                "icon": "mdi:alarm",
+                "color": "#FF9F0A",
+                "tap_action": {
+                  "action": "kiosk-action",
+                  "kiosk_action": {
+                    "type": "alarms"
+                  }
+                },
+                "grid_options": {
+                  "columns": 6,
+                  "rows": 1
+                }
+              },
+              {
+                "type": "button",
+                "name": "Next alarm",
+                "icon": "mdi:alarm-check",
+                "color": "#FF9F0A",
+                "tap_action": {
+                  "action": "kiosk-action",
+                  "kiosk_action": {
+                    "type": "alarm_next"
+                  }
+                },
+                "grid_options": {
+                  "columns": 6,
+                  "rows": 1
+                }
+              },
+              {
+                "type": "mini-media-player",
+                "show_volume": true,
+                "show_library": true,
+                "grid_options": {
+                  "columns": 12,
+                  "rows": 2
+                }
+              },
+              {
+                "type": "button",
+                "name": "Music library",
+                "icon": "mdi:music",
+                "tap_action": {
+                  "action": "kiosk-action",
+                  "kiosk_action": {
+                    "type": "music_library"
+                  }
+                },
+                "grid_options": {
+                  "columns": 12,
+                  "rows": 1
+                }
+              },
+              {
+                "type": "calendar",
+                "layout": "up-next",
+                "events": 2,
+                "show_location": false
+              }
+            ]
+          }
+        ]
       }
     ]
   }

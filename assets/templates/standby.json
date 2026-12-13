@@ -3,14 +3,18 @@
   "docks": [{
     "id": "bedside-navigation",
     "edge": "bottom",
-    "size": 44,
+    "size": 58,
     "style": "flat",
     "alignment": "center",
     "cards": [{
       "type": "navigation",
-      "show_name": false,
+      "show_name": true,
       "buttons": [
-        { "name": "Clock", "icon": "mdi:clock-outline", "navigation_path": "clock" },
+        { "name": "Calendar", "icon": "mdi:calendar-month-outline", "navigation_path": "clock" },
+        { "name": "Date + calendar", "icon": "mdi:calendar-multiple", "navigation_path": "date-calendar" },
+        { "name": "Date", "icon": "mdi:calendar-today", "navigation_path": "date" },
+        { "name": "Weather", "icon": "mdi:weather-partly-cloudy", "navigation_path": "weather" },
+        { "name": "Clock only", "icon": "mdi:clock-outline", "navigation_path": "clock-only" },
         { "name": "Controls", "icon": "mdi:tune", "navigation_path": "controls" }
       ]
     }]
@@ -18,7 +22,79 @@
   "views": [
     {
       "path": "clock",
-      "title": "Clock",
+      "title": "Calendar",
+      "icon": "mdi:calendar-month-outline",
+      "max_columns": 1,
+      "background": { "type": "color", "color": "#000000" },
+      "sections": [{ "cards": [{
+        "type": "swipe",
+        "show_dots": true,
+        "loop": true,
+        "grid_options": { "columns": 12, "rows": 8 },
+        "cards": [
+          { "type": "plugin:clock-radio-lite/standby", "name": "Analog", "face": "analog", "widget": "calendar", "palette": "scheduled" },
+          { "type": "plugin:clock-radio-lite/standby", "name": "Round Analog", "face": "analog-round", "widget": "calendar", "palette": "scheduled" },
+          { "type": "plugin:clock-radio-lite/standby", "name": "Digital", "face": "digital", "widget": "calendar", "palette": "scheduled" }
+        ]
+      }] }]
+    },
+    {
+      "path": "date-calendar",
+      "title": "Date and calendar",
+      "icon": "mdi:calendar-multiple",
+      "max_columns": 1,
+      "background": { "type": "color", "color": "#000000" },
+      "sections": [{ "cards": [{
+        "type": "swipe",
+        "show_dots": true,
+        "loop": true,
+        "grid_options": { "columns": 12, "rows": 8 },
+        "cards": [
+          { "type": "plugin:clock-radio-lite/standby", "name": "Analog", "face": "analog", "widget": "date-calendar", "palette": "scheduled" },
+          { "type": "plugin:clock-radio-lite/standby", "name": "Round Analog", "face": "analog-round", "widget": "date-calendar", "palette": "scheduled" },
+          { "type": "plugin:clock-radio-lite/standby", "name": "Digital", "face": "digital", "widget": "date-calendar", "palette": "scheduled" }
+        ]
+      }] }]
+    },
+    {
+      "path": "date",
+      "title": "Date",
+      "icon": "mdi:calendar-today",
+      "max_columns": 1,
+      "background": { "type": "color", "color": "#000000" },
+      "sections": [{ "cards": [{
+        "type": "swipe",
+        "show_dots": true,
+        "loop": true,
+        "grid_options": { "columns": 12, "rows": 8 },
+        "cards": [
+          { "type": "plugin:clock-radio-lite/standby", "name": "Analog", "face": "analog", "widget": "date", "palette": "scheduled" },
+          { "type": "plugin:clock-radio-lite/standby", "name": "Round Analog", "face": "analog-round", "widget": "date", "palette": "scheduled" },
+          { "type": "plugin:clock-radio-lite/standby", "name": "Digital", "face": "digital", "widget": "date", "palette": "scheduled" }
+        ]
+      }] }]
+    },
+    {
+      "path": "weather",
+      "title": "Weather",
+      "icon": "mdi:weather-partly-cloudy",
+      "max_columns": 1,
+      "background": { "type": "color", "color": "#000000" },
+      "sections": [{ "cards": [{
+        "type": "swipe",
+        "show_dots": true,
+        "loop": true,
+        "grid_options": { "columns": 12, "rows": 8 },
+        "cards": [
+          { "type": "plugin:clock-radio-lite/standby", "name": "Analog", "face": "analog", "widget": "weather", "palette": "scheduled" },
+          { "type": "plugin:clock-radio-lite/standby", "name": "Round Analog", "face": "analog-round", "widget": "weather", "palette": "scheduled" },
+          { "type": "plugin:clock-radio-lite/standby", "name": "Digital", "face": "digital", "widget": "weather", "palette": "scheduled" }
+        ]
+      }] }]
+    },
+    {
+      "path": "clock-only",
+      "title": "Clock only",
       "icon": "mdi:clock-outline",
       "max_columns": 1,
       "background": { "type": "color", "color": "#000000" },
@@ -28,11 +104,11 @@
         "loop": true,
         "grid_options": { "columns": 12, "rows": 8 },
         "cards": [
-          { "type": "plugin:clock-radio-lite/standby", "name": "Analog", "face": "analog", "widget": "calendar", "time_format": "automatic", "seconds": true },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Round Analog", "face": "analog-round", "widget": "calendar", "time_format": "automatic", "seconds": true },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Digital", "face": "digital", "widget": "calendar", "time_format": "automatic", "seconds": true },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Full Analog", "face": "full-analog", "widget": "none", "time_format": "automatic", "seconds": true },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Full Digital", "face": "full-digital", "widget": "none", "time_format": "automatic", "seconds": true }
+          { "type": "plugin:clock-radio-lite/standby", "name": "Analog", "face": "analog", "widget": "none", "palette": "scheduled" },
+          { "type": "plugin:clock-radio-lite/standby", "name": "Round Analog", "face": "analog-round", "widget": "none", "palette": "scheduled" },
+          { "type": "plugin:clock-radio-lite/standby", "name": "Digital", "face": "digital", "widget": "none", "palette": "scheduled" },
+          { "type": "plugin:clock-radio-lite/standby", "name": "Full Analog", "face": "full-analog", "widget": "none", "palette": "scheduled" },
+          { "type": "plugin:clock-radio-lite/standby", "name": "Full Digital", "face": "full-digital", "widget": "none", "palette": "scheduled" }
         ]
       }] }]
     },

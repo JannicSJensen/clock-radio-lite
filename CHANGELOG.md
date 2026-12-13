@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Add all 17 clock layouts to the template and import file, grouped by widget.
+- Add the red night palette with a 22:00–07:00 option, improve the date widgets,
+  and show weather highs and lows when today's forecast is available.
+
 ## 0.3.0
 
 - Publish as a Kiosk Satellite repository plugin with verified release assets.
