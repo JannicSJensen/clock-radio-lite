@@ -3,6 +3,15 @@
 A prototype native Kiosk Satellite bedside dashboard, separate from the
 Clock Radio app. This files-only plugin runs no executable plugin code.
 
+## Screenshots
+
+Browser previews rendered from the plugin's vector clock card. Kiosk Satellite
+may render the fonts and layout differently.
+
+| Analog with month calendar | Digital with month calendar |
+| --- | --- |
+| ![Analog clock with white hands, orange seconds hand, and a month calendar](docs/screenshots/analog-calendar.png) | ![Digital clock with orange seconds markers and a month calendar](docs/screenshots/digital-calendar.png) |
+
 ## Installation
 
 [![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=JannicSJensen/clock-radio-lite)
