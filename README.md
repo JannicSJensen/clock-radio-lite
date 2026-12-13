@@ -6,7 +6,9 @@ Clock Radio app. This files-only plugin runs no executable plugin code.
 ## Screenshots
 
 Browser previews rendered from the plugin's vector clock card. Kiosk Satellite
-may render the fonts and layout differently.
+may render the fonts and layout differently. The indicator row now represents
+the single swipe sequence of all 17 layouts; the bottom navigation dock is
+removed.
 
 | Clock view | Preview |
 | --- | --- |
