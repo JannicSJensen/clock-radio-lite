@@ -1,0 +1,100 @@
+{
+  "format": "kiosk-satellite-dashboard",
+  "version": 1,
+  "app": "2026.12.16",
+  "entities": false,
+  "plugins": [],
+  "dashboard": {
+    "schema": 1,
+    "title": "Clock Radio Lite",
+    "icon": "mdi:alarm",
+    "slots": {
+      "weather": {
+        "domain": "weather",
+        "unique": true
+      }
+    },
+    "views": [
+      {
+        "path": "bedside",
+        "title": "Bedside",
+        "icon": "mdi:alarm",
+        "max_columns": 2,
+        "background": {
+          "type": "color",
+          "color": "#000000"
+        },
+        "sections": [
+          {
+            "column": 0,
+            "cards": [
+              {
+                "type": "clock",
+                "clock_size": "large",
+                "show_date": true,
+                "time_format": "24",
+                "grid_options": { "columns": 12, "rows": 3 }
+              },
+              {
+                "type": "button",
+                "name": "Alarms",
+                "icon": "mdi:alarm",
+                "tap_action": {
+                  "action": "kiosk-action",
+                  "kiosk_action": { "type": "alarms" }
+                },
+                "grid_options": { "columns": 6, "rows": 1 }
+              },
+              {
+                "type": "button",
+                "name": "Next alarm",
+                "icon": "mdi:alarm-check",
+                "tap_action": {
+                  "action": "kiosk-action",
+                  "kiosk_action": { "type": "alarm_next" }
+                },
+                "grid_options": { "columns": 6, "rows": 1 }
+              },
+              {
+                "type": "mini-media-player",
+                "show_volume": true,
+                "show_library": true,
+                "grid_options": { "columns": 12, "rows": 2 }
+              },
+              {
+                "type": "button",
+                "name": "Music library",
+                "icon": "mdi:music",
+                "tap_action": {
+                  "action": "kiosk-action",
+                  "kiosk_action": { "type": "music_library" }
+                },
+                "grid_options": { "columns": 12, "rows": 1 }
+              }
+            ]
+          },
+          {
+            "column": 1,
+            "cards": [
+              {
+                "type": "clock-weather",
+                "entity": "@weather.0",
+                "hide_clock": true,
+                "show_current": true,
+                "forecast_rows": 2,
+                "grid_options": { "columns": 12, "rows": 3 }
+              },
+              {
+                "type": "calendar",
+                "layout": "up-next",
+                "events": 2,
+                "show_location": false,
+                "grid_options": { "columns": 12, "rows": "auto" }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

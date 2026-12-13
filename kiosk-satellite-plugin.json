@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "clock-radio-lite",
+  "name": "Clock Radio Lite",
+  "version": "0.3.0",
+  "minAndroidSdk": 24,
+  "minAppVersion": "2026.12.16",
+  "description": "Clock Radio-inspired native clock faces and calendar with the original colors.",
+  "author": "Jannic S. Jensen",
+  "license": "MIT",
+  "capabilities": ["dashboard.skin", "dashboard.card", "dashboard.template"],
+  "settings": [],
+  "dashboard": {
+    "skins": [
+      { "key": "standby", "name": "Clock Radio StandBy", "skin": "skins/standby.json" }
+    ],
+    "templates": [
+      {
+        "key": "standby",
+        "name": "Clock Radio StandBy",
+        "description": "Five swipeable clock faces and a controls view.",
+        "template": "templates/standby.json",
+        "skin": "standby"
+      }
+    ],
+    "cards": [
+      {
+        "key": "standby",
+        "name": "Clock Radio face",
+        "description": "Configurable analog and digital clock faces with native calendar, date and weather widgets.",
+        "icon": "mdi:clock-outline",
+        "group": "information",
+        "template": "cards/standby.json",
+        "size": { "columns": 12, "rows": 8 },
+        "settings": [
+          {
+            "key": "face",
+            "type": "select",
+            "name": "Clock face",
+            "default": "analog",
+            "options": [
+              { "value": "analog", "label": "Analog" },
+              { "value": "analog-round", "label": "Analog, round" },
+              { "value": "digital", "label": "Digital" },
+              { "value": "full-analog", "label": "Full-screen analog" },
+              { "value": "full-digital", "label": "Full-screen digital" }
+            ]
+          },
+          {
+            "key": "widget",
+            "type": "select",
+            "name": "Clock widget",
+            "default": "calendar",
+            "options": [
+              { "value": "calendar", "label": "Month calendar" },
+              { "value": "date-calendar", "label": "Date and calendar" },
+              { "value": "date", "label": "Date" },
+              { "value": "weather", "label": "Weather" },
+              { "value": "none", "label": "No widget" }
+            ]
+          },
+          {
+            "key": "entity",
+            "type": "entity",
+            "name": "Weather entity",
+            "domains": ["weather"]
+          },
+          {
+            "key": "time_format",
+            "type": "select",
+            "name": "Time format",
+            "default": "automatic",
+            "options": [
+              { "value": "automatic", "label": "Automatic" },
+              { "value": "12", "label": "12-hour" },
+              { "value": "24", "label": "24-hour" }
+            ]
+          },
+          {
+            "key": "seconds",
+            "type": "switch",
+            "name": "Show seconds",
+            "default": true
+          }
+        ]
+      }
+    ]
+  }
+}

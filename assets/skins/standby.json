@@ -1,0 +1,18 @@
+{
+  "radius": 14,
+  "textOnDark": true,
+  "colors": {
+    "background": "#000000",
+    "card": "#1C1C1E",
+    "box": "#2C2C2E",
+    "border": "#38383A",
+    "text": "#FFFFFF",
+    "muted": "#8E8E93",
+    "primary": "#2DD4BF",
+    "fill": "#2DD4BF",
+    "inactive": "#636366",
+    "dialog": "#1C1C1E"
+  },
+  "background": "#000000",
+  "light": { "textOnDark": true }
+}

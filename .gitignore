@@ -1,0 +1,4 @@
+dist/
+__pycache__/
+*.pyc
+clock-radio-lite-*.zip
