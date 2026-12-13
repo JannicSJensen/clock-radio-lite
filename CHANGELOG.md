@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+
+- Fix clock pages appearing tiny inside the Swipe card by sizing each page.
+- Remove the bottom dock; swipe through all layouts and hold the clock for controls.
+
 ## 0.4.0
 
 - Add all 17 clock layouts to the template and import file, grouped by widget.

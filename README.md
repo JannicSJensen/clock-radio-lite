@@ -29,9 +29,9 @@ Requires Kiosk Satellite **2026.12.16 or newer** and Android 7.0 or newer.
 4. Open **Native Dashboards > Start from template** and select **Clock Radio
    StandBy** under Plugins. Create a new dashboard and keep the existing
    default while previewing it. Select the offered StandBy skin if desired.
-5. Choose a widget group from the bottom dock, then swipe horizontally or tap
-   the dots to change faces. **Controls** has alarm shortcuts, KS's Music
-   Library and an upcoming calendar.
+5. Swipe horizontally or tap the dots to change layouts. Press and hold the
+   clock to open **Controls**, with alarm shortcuts, KS's Music Library and an
+   upcoming calendar; use **Back to clock** to return.
 
 If you installed the earlier developer ZIP, uninstall it before installing
 from GitHub: KS does not change a plugin's installation source in place.
@@ -43,7 +43,8 @@ KS checks repository plugins for new releases. Updates require your review and
 from the template is your editable copy: updating the plugin updates its
 card and skin assets, but does not replace or migrate your dashboard.
 If you created a dashboard with an earlier version, create another from the
-updated template to get all the presets. Your existing dashboard stays intact.
+updated template to remove the dock and fix the small clock. Your existing
+dashboard stays intact; updating the plugin alone does not change it.
 
 ## Clock views and settings
 
@@ -52,8 +53,8 @@ The dashboard comes with **17 presets**. **Calendar**, **Date + calendar**,
 digital faces. **Clock only** also includes the two full-screen faces, which
 don't use a side widget.
 
-To show local conditions, edit the three cards in the **Weather** group's
-Swipe card and set **Weather entity** on each. They show the current conditions
+To show local conditions, edit the three **Weather** pages in the Swipe card
+and set **Weather entity** on each. They show the current conditions
 and today's high and low when the entity provides a daily forecast. Without a
 weather entity, the clock still works. The Controls calendar follows KS
 **Settings > Calendar**; the media player follows the player selected in KS.
@@ -63,6 +64,9 @@ editor. The new presets use **Clock colors > Red night (22:00 to 07:00)**, based
 on the kiosk's local time. Each card can also stay in **Day** or **Red night**.
 Existing cards without a color setting stay in Day mode.
 
+The Swipe card and its clock pages are each nine rows tall. On a smaller
+screen, adjust the row count on both the Swipe card and every page to fit.
+
 The faces use the original app's black background, white numerals and hands,
 orange seconds hand, red date/calendar accents, and dim weekend days. Clock
 and calendar follow the kiosk's local time. The KS **Clock Radio StandBy**
@@ -70,8 +74,8 @@ skin supplies the black and dark card palette with the original teal media
 accent; select it in the dashboard's **Skin** setting if it is not already
 active.
 
-This uses Kiosk Satellite's navigation dock and horizontal Swipe cards instead
-of the old app's separate vertical swipes. It doesn't reproduce the full-screen
+This uses Kiosk Satellite's horizontal Swipe card instead of the old app's
+separate vertical swipes. It doesn't reproduce the full-screen
 analog center labels or the old app's alarm and snooze overlays.
 KS vector typography and layout differ from the web app, so the faces are not
 pixel-identical.
@@ -88,7 +92,7 @@ entity from Home Assistant and handles calendar and media data for its own cards
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.4.0`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.4.1`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

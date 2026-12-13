@@ -28,24 +28,30 @@ class PluginTests(unittest.TestCase):
         settings = {setting["key"]: setting for setting in manifest_dashboard["cards"][0]["settings"]}
         faces = ["analog", "analog-round", "digital"]
         views = template["views"]
-        dock = template["docks"][0]["cards"][0]
-        self.assertEqual([button["navigation_path"] for button in dock["buttons"]],
-                         [view["path"] for view in views])
-        self.assertEqual(views[-1]["path"], "controls")
-        for view, widget in zip(views[:-1], ["calendar", "date-calendar", "date", "weather", "none"], strict=True):
-            with self.subTest(view=view["path"]):
-                swipe = view["sections"][0]["cards"][0]
-                self.assertEqual(swipe["type"], "swipe")
-                self.assertTrue(swipe["loop"] and swipe["show_dots"])
-                expected_faces = faces + ["full-analog", "full-digital"] if widget == "none" else faces
-                self.assertEqual([card["face"] for card in swipe["cards"]], expected_faces)
-                for card in swipe["cards"]:
-                    self.assertEqual(card["type"], "plugin:clock-radio-lite/standby")
-                    self.assertEqual(card["widget"], widget)
-                    for field in ("face", "widget", "palette"):
-                        self.assertIn(card[field], {option["value"] for option in settings[field]["options"]})
-                    if widget == "weather":
-                        self.assertNotIn("entity", card)  # Keep the weather layouts without a site-specific entity.
+        self.assertFalse(template.get("docks"))
+        self.assertEqual([view["path"] for view in views], ["clock", "controls"])
+        swipe = views[0]["sections"][0]["cards"][0]
+        self.assertEqual(swipe["type"], "swipe")
+        self.assertTrue(swipe["loop"] and swipe["show_dots"])
+        self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": 9})
+        expected = {(face, widget) for face in faces
+                    for widget in ("calendar", "date-calendar", "date", "weather", "none")}
+        expected.update({("full-analog", "none"), ("full-digital", "none")})
+        cards = swipe["cards"]
+        self.assertEqual(len(cards), 17)
+        self.assertEqual({(card["face"], card["widget"]) for card in cards}, expected)
+        for card in cards:
+            with self.subTest(name=card["name"]):
+                self.assertEqual(card["type"], "plugin:clock-radio-lite/standby")
+                self.assertEqual(card["grid_options"], swipe["grid_options"])
+                self.assertEqual(card["hold_action"],
+                                 {"action": "navigate", "navigation_path": "controls"})
+                for field in ("face", "widget", "palette"):
+                    self.assertIn(card[field], {option["value"] for option in settings[field]["options"]})
+                if card["widget"] == "weather":
+                    self.assertNotIn("entity", card)
+        back = views[1]["sections"][0]["cards"][0]
+        self.assertEqual(back["tap_action"], {"action": "navigate", "navigation_path": "clock"})
 
     def test_import_file_matches_the_plugin_template(self):
         imported = json.loads((ROOT / "clock-radio-standby.json").read_text())
