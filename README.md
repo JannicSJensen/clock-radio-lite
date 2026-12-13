@@ -8,9 +8,13 @@ Clock Radio app. This files-only plugin runs no executable plugin code.
 Browser previews rendered from the plugin's vector clock card. Kiosk Satellite
 may render the fonts and layout differently.
 
-| Analog with month calendar | Digital with month calendar |
+| Clock view | Preview |
 | --- | --- |
-| ![Analog clock with white hands, orange seconds hand, and a month calendar](docs/screenshots/analog-calendar.png) | ![Digital clock with orange seconds markers and a month calendar](docs/screenshots/digital-calendar.png) |
+| Analog | ![Analog clock with month calendar](docs/screenshots/analog-calendar.png) |
+| Analog, round | ![Round analog clock with month calendar](docs/screenshots/analog-round.png) |
+| Digital | ![Digital clock with month calendar](docs/screenshots/digital-calendar.png) |
+| Full-screen analog | ![Full-screen analog clock with date](docs/screenshots/full-analog.png) |
+| Full-screen digital | ![Full-screen digital clock with date](docs/screenshots/full-digital.png) |
 
 ## Installation
 
