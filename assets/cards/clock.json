@@ -1,0 +1,321 @@
+{
+  "type": "vector",
+  "shell": false,
+  "view_box": [
+    550,
+    550
+  ],
+  "fit": "contain",
+  "let": {
+    "seconds": "=config.seconds ? now.second : 0",
+    "full": "=config.face == 'full-analog' || config.face == 'full-digital'",
+    "digital": "=config.face == 'digital' || config.face == 'full-digital'",
+    "widget": "=full ? 'none' : config.widget",
+    "center": "=275",
+    "radius": "=config.face == 'analog-round' ? 215 : config.face == 'full-analog' ? 252 : 230",
+    "night": "=config.palette == 'night' || (config.palette == 'scheduled' && (now.hour >= 22 || now.hour < 7))",
+    "primary": "=night ? '#B31D16' : '#FFFFFF'",
+    "accent": "=night ? primary : '#FF3B30'",
+    "secondColor": "=night ? primary : '#FF9F0A'",
+    "dim": "=night ? '#440B08' : '#636366'",
+    "muted": "=night ? dim : '#8E8E93'",
+    "calendar": "=widget == 'calendar' || widget == 'date-calendar'",
+    "compact": "=widget == 'date-calendar'",
+    "monthOffset": "=(now.weekday - now.day + 35) % 7",
+    "leap": "=now.year % 4 == 0 && (now.year % 100 != 0 || now.year % 400 == 0)",
+    "monthDays": "=[31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][now.month - 1]",
+    "clockTime": "=config.time_format == '24' ? date(now, 'HH:mm') : config.time_format == '12' ? date(now, 'h:mm a') : time(now)",
+    "today": "=date(now, 'yyyy-MM-dd')",
+    "weatherReady": "=widget == 'weather' && entity != null && !entity.unavailable",
+    "weatherName": "=entity.attributes.friendly_name ?? entity.name",
+    "weatherHeading": "=weatherReady ? weatherName + ' · ' + date(now, 'yMMMd') : 'Weather'",
+    "weatherUnit": "=entity.attributes.temperature_unit ?? '°'",
+    "daily": "=weatherReady ? find(forecast, day => date(day.datetime, 'yyyy-MM-dd') == today) : null"
+  },
+  "ops": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1140,
+      "h": 550,
+      "fill": "#000000"
+    },
+    {
+      "type": "repeat",
+      "items": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "ops": [
+        {
+          "type": "group",
+          "rotate": "=item * 6",
+          "origin": "=[center, 275]",
+          "ops": [
+            {
+              "type": "line",
+              "x1": "=center",
+              "y1": "=275 - radius",
+              "x2": "=center",
+              "y2": "=275 - radius + (item % 15 == 0 ? 34 : item % 5 == 0 ? 23 : 8)",
+              "stroke": "=digital ? (config.seconds && item <= seconds ? secondColor : night ? '#210604' : dim) : item % 5 == 0 ? primary : dim",
+              "width": "=item % 5 == 0 ? 5 : 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "items": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "ops": [
+        {
+          "type": "group",
+          "visible": "=config.face == 'analog-round'",
+          "rotate": "=item * 30",
+          "origin": "=[center, 275]",
+          "ops": [
+            {
+              "type": "text",
+              "x": "=center",
+              "y": "=275 - radius * 0.72",
+              "align": "center",
+              "baseline": "middle",
+              "size": 37,
+              "weight": "semibold",
+              "fill": "=primary",
+              "text": "=str(item == 0 ? 12 : item)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": "=center",
+      "y": 120,
+      "align": "center",
+      "baseline": "middle",
+      "size": 94,
+      "weight": "semibold",
+      "fill": "=primary",
+      "text": "12",
+      "visible": "=config.face == 'analog' || config.face == 'full-analog'"
+    },
+    {
+      "type": "text",
+      "x": "=center + radius * 0.68",
+      "y": 275,
+      "align": "center",
+      "baseline": "middle",
+      "size": 94,
+      "weight": "semibold",
+      "fill": "=primary",
+      "text": "3",
+      "visible": "=config.face == 'analog' || config.face == 'full-analog'"
+    },
+    {
+      "type": "text",
+      "x": "=center",
+      "y": 430,
+      "align": "center",
+      "baseline": "middle",
+      "size": 94,
+      "weight": "semibold",
+      "fill": "=primary",
+      "text": "6",
+      "visible": "=config.face == 'analog' || config.face == 'full-analog'"
+    },
+    {
+      "type": "text",
+      "x": "=center - radius * 0.68",
+      "y": 275,
+      "align": "center",
+      "baseline": "middle",
+      "size": 94,
+      "weight": "semibold",
+      "fill": "=primary",
+      "text": "9",
+      "visible": "=config.face == 'analog' || config.face == 'full-analog'"
+    },
+    {
+      "type": "group",
+      "visible": "=!digital",
+      "rotate": "=(now.hour % 12) * 30 + now.minute / 2",
+      "origin": "=[center, 275]",
+      "ops": [
+        {
+          "type": "line",
+          "x1": "=center",
+          "y1": 267,
+          "x2": "=center",
+          "y2": "=275 - radius * 0.54",
+          "stroke": "=primary",
+          "width": 13,
+          "cap": "round"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "visible": "=!digital",
+      "rotate": "=now.minute * 6 + seconds / 10",
+      "origin": "=[center, 275]",
+      "ops": [
+        {
+          "type": "line",
+          "x1": "=center",
+          "y1": 267,
+          "x2": "=center",
+          "y2": "=275 - radius * 0.84",
+          "stroke": "=primary",
+          "width": 11,
+          "cap": "round"
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "visible": "=config.seconds && !digital",
+      "rotate": "=seconds * 6",
+      "origin": "=[center, 275]",
+      "ops": [
+        {
+          "type": "line",
+          "x1": "=center",
+          "y1": "=275 - radius",
+          "x2": "=center",
+          "y2": "=275 + radius * 0.26",
+          "stroke": "=secondColor",
+          "width": 3
+        }
+      ]
+    },
+    {
+      "type": "circle",
+      "cx": "=center",
+      "cy": 275,
+      "r": 10,
+      "fill": "=secondColor",
+      "stroke": "=primary",
+      "width": 3,
+      "visible": "=!digital"
+    },
+    {
+      "type": "circle",
+      "cx": "=center",
+      "cy": 275,
+      "r": 3,
+      "fill": "#000000",
+      "visible": "=!digital"
+    },
+    {
+      "type": "text",
+      "x": "=center",
+      "y": 260,
+      "align": "center",
+      "baseline": "middle",
+      "size": "=len(clockTime) > 5 ? 66 : 91",
+      "weight": "bold",
+      "fill": "=primary",
+      "text": "=clockTime",
+      "visible": "=digital"
+    },
+    {
+      "type": "text",
+      "x": "=center",
+      "y": "=full ? 356 : 330",
+      "align": "center",
+      "baseline": "middle",
+      "size": 30,
+      "weight": "medium",
+      "fill": "=secondColor",
+      "text": "=pad(seconds, 2)",
+      "visible": "=digital && config.seconds"
+    },
+    {
+      "type": "text",
+      "x": 275,
+      "y": 539,
+      "align": "center",
+      "baseline": "middle",
+      "size": 18,
+      "weight": "semibold",
+      "fill": "=accent",
+      "text": "=upper(date(now, 'EEEE, MMMM d'))",
+      "visible": "=full"
+    }
+  ]
+}

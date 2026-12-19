@@ -1,0 +1,263 @@
+{
+  "type": "vector",
+  "shell": false,
+  "view_box": [
+    550,
+    550
+  ],
+  "fit": "contain",
+  "let": {
+    "seconds": "=config.seconds ? now.second : 0",
+    "full": "=config.face == 'full-analog' || config.face == 'full-digital'",
+    "digital": "=config.face == 'digital' || config.face == 'full-digital'",
+    "widget": "=config.widget",
+    "center": "=widget == 'none' ? 570 : 275",
+    "radius": "=config.face == 'analog-round' ? 215 : config.face == 'full-analog' ? 252 : 230",
+    "night": "=config.palette == 'night' || (config.palette == 'scheduled' && (now.hour >= 22 || now.hour < 7))",
+    "primary": "=night ? '#B31D16' : '#FFFFFF'",
+    "accent": "=night ? primary : '#FF3B30'",
+    "secondColor": "=night ? primary : '#FF9F0A'",
+    "dim": "=night ? '#440B08' : '#636366'",
+    "muted": "=night ? dim : '#8E8E93'",
+    "calendar": "=widget == 'calendar' || widget == 'date-calendar'",
+    "compact": "=widget == 'date-calendar'",
+    "monthOffset": "=(now.weekday - now.day + 35) % 7",
+    "leap": "=now.year % 4 == 0 && (now.year % 100 != 0 || now.year % 400 == 0)",
+    "monthDays": "=[31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][now.month - 1]",
+    "clockTime": "=config.time_format == '24' ? date(now, 'HH:mm') : config.time_format == '12' ? date(now, 'h:mm a') : time(now)",
+    "today": "=date(now, 'yyyy-MM-dd')",
+    "weatherReady": "=widget == 'weather' && entity != null && !entity.unavailable",
+    "weatherName": "=entity.attributes.friendly_name ?? entity.name",
+    "weatherHeading": "=weatherReady ? weatherName + ' · ' + date(now, 'yMMMd') : 'Weather'",
+    "weatherUnit": "=entity.attributes.temperature_unit ?? '°'",
+    "daily": "=weatherReady ? find(forecast, day => date(day.datetime, 'yyyy-MM-dd') == today) : null"
+  },
+  "ops": [
+    {
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 550,
+      "h": 550,
+      "fill": "#000000"
+    },
+    {
+      "type": "group",
+      "translate": [
+        -590,
+        0
+      ],
+      "ops": [
+        {
+          "type": "text",
+          "x": 598,
+          "y": "=compact ? 228 : 28",
+          "size": "=compact ? 26 : 44",
+          "weight": "semibold",
+          "fill": "=accent",
+          "text": "=upper(date(now, 'MMMM'))",
+          "visible": "=calendar"
+        },
+        {
+          "type": "repeat",
+          "items": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "ops": [
+            {
+              "type": "text",
+              "visible": "=calendar",
+              "x": "=615 + index * 75",
+              "y": "=compact ? 282 : 128",
+              "align": "center",
+              "baseline": "middle",
+              "size": "=compact ? 20 : 31",
+              "weight": "semibold",
+              "fill": "=index >= 5 ? dim : primary",
+              "text": "=upper(slice(date('2024-01-0' + item + 'T12:00:00', 'EEE'), 0, 1))"
+            }
+          ]
+        },
+        {
+          "type": "repeat",
+          "items": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "ops": [
+            {
+              "type": "group",
+              "visible": "=calendar && item <= monthDays",
+              "translate": "=[615 + ((index + monthOffset) % 7) * 75, (compact ? 324 : 200) + floor((index + monthOffset) / 7) * (compact ? 40 : 64)]",
+              "ops": [
+                {
+                  "type": "circle",
+                  "cx": 0,
+                  "cy": 0,
+                  "r": "=compact ? 17 : 29",
+                  "fill": "=accent",
+                  "visible": "=item == now.day"
+                },
+                {
+                  "type": "text",
+                  "x": 0,
+                  "y": 0,
+                  "size": "=compact ? 22 : 35",
+                  "align": "center",
+                  "baseline": "middle",
+                  "fill": "=item == now.day && night ? '#000000' : item == now.day || (index + monthOffset) % 7 < 5 ? primary : dim",
+                  "text": "=str(item)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 598,
+          "y": 105,
+          "baseline": "middle",
+          "size": 44,
+          "weight": "bold",
+          "fill": "=accent",
+          "text": "=upper(date(now, 'EEEE'))",
+          "visible": "=widget == 'date'"
+        },
+        {
+          "type": "text",
+          "x": 598,
+          "y": 275,
+          "baseline": "middle",
+          "size": 240,
+          "weight": "bold",
+          "fill": "=primary",
+          "text": "=str(now.day)",
+          "visible": "=widget == 'date'"
+        },
+        {
+          "type": "text",
+          "x": 604,
+          "y": 455,
+          "baseline": "middle",
+          "size": 43,
+          "weight": "semibold",
+          "fill": "=muted",
+          "text": "=date(now, 'MMMM yyyy')",
+          "visible": "=widget == 'date'"
+        },
+        {
+          "type": "text",
+          "x": 840,
+          "y": 52,
+          "align": "center",
+          "baseline": "middle",
+          "size": 42,
+          "weight": "semibold",
+          "fill": "=accent",
+          "text": "=date(now, 'EEE MMM')",
+          "visible": "=compact"
+        },
+        {
+          "type": "text",
+          "x": 840,
+          "y": 150,
+          "align": "center",
+          "baseline": "middle",
+          "size": 142,
+          "weight": "bold",
+          "fill": "=primary",
+          "text": "=str(now.day)",
+          "visible": "=compact"
+        },
+        {
+          "type": "text",
+          "x": 598,
+          "y": 85,
+          "baseline": "middle",
+          "size": "=clamp(800 / max(1, len(weatherHeading)), 15, 36)",
+          "weight": "semibold",
+          "fill": "=accent",
+          "text": "=weatherHeading",
+          "visible": "=widget == 'weather'"
+        },
+        {
+          "type": "text",
+          "x": 598,
+          "y": 198,
+          "baseline": "middle",
+          "size": 128,
+          "weight": "bold",
+          "fill": "=primary",
+          "text": "=entity.attributes.temperature == null ? '—' : str(round(entity.attributes.temperature)) + weatherUnit",
+          "visible": "=weatherReady"
+        },
+        {
+          "type": "icon",
+          "cx": 628,
+          "cy": 324,
+          "size": 65,
+          "fill": "=primary",
+          "icon": "=entity.state == 'sunny' ? 'mdi:weather-sunny' : entity.state == 'clear-night' ? 'mdi:weather-night' : entity.state == 'rainy' || entity.state == 'pouring' ? 'mdi:weather-rainy' : entity.state == 'snowy' || entity.state == 'snowy-rainy' ? 'mdi:weather-snowy' : entity.state == 'partlycloudy' ? 'mdi:weather-partly-cloudy' : 'mdi:weather-cloudy'",
+          "visible": "=weatherReady"
+        },
+        {
+          "type": "text",
+          "x": 598,
+          "y": 405,
+          "baseline": "middle",
+          "size": 38,
+          "weight": "semibold",
+          "fill": "=primary",
+          "text": "=weatherReady ? entity.text : config.entity ? 'Weather unavailable' : 'Choose a weather entity'",
+          "visible": "=widget == 'weather'"
+        },
+        {
+          "type": "text",
+          "x": 598,
+          "y": 475,
+          "baseline": "middle",
+          "size": 36,
+          "weight": "semibold",
+          "fill": "=primary",
+          "text": "='H: ' + round(daily.temperature) + weatherUnit + '  L: ' + round(daily.templow) + weatherUnit",
+          "visible": "=weatherReady && daily.temperature != null && daily.templow != null"
+        }
+      ]
+    }
+  ]
+}

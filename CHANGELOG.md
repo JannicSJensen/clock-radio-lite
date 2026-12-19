@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- Split the clock view into independently swipeable clock and widget sections.
+- Keep the original combined card for existing dashboards.
+
 ## 0.4.1
 
 - Fix clock pages appearing tiny inside the Swipe card by sizing each page.

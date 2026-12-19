@@ -5,7 +5,7 @@
       "path": "clock",
       "title": "Clock",
       "icon": "mdi:clock-outline",
-      "max_columns": 1,
+      "max_columns": 2,
       "background": { "type": "color", "color": "#000000" },
       "sections": [{ "cards": [{
         "type": "swipe",
@@ -13,23 +13,23 @@
         "loop": true,
         "grid_options": { "columns": 12, "rows": 9 },
         "cards": [
-          { "type": "plugin:clock-radio-lite/standby", "name": "Analog · Calendar", "face": "analog", "widget": "calendar", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Round Analog · Calendar", "face": "analog-round", "widget": "calendar", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Digital · Calendar", "face": "digital", "widget": "calendar", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Analog · Date and calendar", "face": "analog", "widget": "date-calendar", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Round Analog · Date and calendar", "face": "analog-round", "widget": "date-calendar", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Digital · Date and calendar", "face": "digital", "widget": "date-calendar", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Analog · Date", "face": "analog", "widget": "date", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Round Analog · Date", "face": "analog-round", "widget": "date", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Digital · Date", "face": "digital", "widget": "date", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Analog · Weather", "face": "analog", "widget": "weather", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Round Analog · Weather", "face": "analog-round", "widget": "weather", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Digital · Weather", "face": "digital", "widget": "weather", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Analog · Clock only", "face": "analog", "widget": "none", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Round Analog · Clock only", "face": "analog-round", "widget": "none", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Digital · Clock only", "face": "digital", "widget": "none", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Full Analog", "face": "full-analog", "widget": "none", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
-          { "type": "plugin:clock-radio-lite/standby", "name": "Full Digital", "face": "full-digital", "widget": "none", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } }
+          { "type": "plugin:clock-radio-lite/clock", "name": "Analog", "face": "analog", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
+          { "type": "plugin:clock-radio-lite/clock", "name": "Round Analog", "face": "analog-round", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
+          { "type": "plugin:clock-radio-lite/clock", "name": "Digital", "face": "digital", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
+          { "type": "plugin:clock-radio-lite/clock", "name": "Full Analog", "face": "full-analog", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
+          { "type": "plugin:clock-radio-lite/clock", "name": "Full Digital", "face": "full-digital", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } }
+        ]
+      }] }, { "cards": [{
+        "type": "swipe",
+        "show_dots": true,
+        "loop": true,
+        "grid_options": { "columns": 12, "rows": 9 },
+        "cards": [
+          { "type": "plugin:clock-radio-lite/widget", "name": "Calendar", "widget": "calendar", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
+          { "type": "plugin:clock-radio-lite/widget", "name": "Date and calendar", "widget": "date-calendar", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
+          { "type": "plugin:clock-radio-lite/widget", "name": "Date", "widget": "date", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
+          { "type": "plugin:clock-radio-lite/widget", "name": "Weather", "widget": "weather", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } },
+          { "type": "plugin:clock-radio-lite/widget", "name": "No widget", "widget": "none", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "controls" } }
         ]
       }] }]
     },
