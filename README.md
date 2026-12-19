@@ -108,7 +108,6 @@ editing `assets/templates/standby.json`, regenerate it with
 `python3 tools/export_dashboard.py > clock-radio-standby.json`.
 After editing the combined vector card, regenerate the independent cards with
 `python3 tools/split_cards.py`.
-`clock-radio-lite.json` is an older plugin-free single-view draft. Creating a
-dashboard from the template is recommended. Designed against the
+Creating a dashboard from the template is recommended. Designed against the
 [KS documentation](https://kiosksatellite.com/docs/native-dashboards/); layout,
 swiping and alarm shortcuts still need checking on the target kiosk.
