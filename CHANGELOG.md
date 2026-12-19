@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0
+
+- Replace the combined controls view with Alarms, Music Player and Settings
+  views, with navigation between them and back to the clock.
+- Keep Kiosk Satellite's native alarm and music controls; explain how to
+  configure the dashboard and kiosk in Settings.
+
 ## 0.5.0
 
 - Split the clock view into independently swipeable clock and widget sections.

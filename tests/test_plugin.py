@@ -29,7 +29,7 @@ class PluginTests(unittest.TestCase):
         definitions = {card["key"]: card for card in manifest_dashboard["cards"]}
         views = template["views"]
         self.assertFalse(template.get("docks"))
-        self.assertEqual([view["path"] for view in views], ["clock", "controls"])
+        self.assertEqual([view["path"] for view in views], ["clock", "alarms", "music", "settings"])
         self.assertEqual(views[0]["max_columns"], 2)
         sections = views[0]["sections"]
         self.assertEqual(len(sections), 2)
@@ -52,14 +52,36 @@ class PluginTests(unittest.TestCase):
                     self.assertEqual(card["type"], f"plugin:clock-radio-lite/{key}")
                     self.assertEqual(card["grid_options"], swipe["grid_options"])
                     self.assertEqual(card["hold_action"],
-                                     {"action": "navigate", "navigation_path": "controls"})
+                                     {"action": "navigate", "navigation_path": "alarms"})
                     for option_field in (field, "palette"):
                         self.assertIn(card[option_field],
                                       {option["value"] for option in settings[option_field]["options"]})
                     if card.get("widget") == "weather":
                         self.assertNotIn("entity", card)
-        back = views[1]["sections"][0]["cards"][0]
-        self.assertEqual(back["tap_action"], {"action": "navigate", "navigation_path": "clock"})
+
+    def test_control_views_have_navigation_and_native_actions(self):
+        template = json.loads((ROOT / "assets/templates/standby.json").read_text())
+        views = {view["path"]: view for view in template["views"]}
+        for path in ("alarms", "music", "settings"):
+            cards = views[path]["sections"][0]["cards"]
+            with self.subTest(view=path):
+                self.assertEqual(
+                    [card["tap_action"]["navigation_path"] for card in cards[:4]],
+                    ["clock", "alarms", "music", "settings"],
+                )
+                self.assertTrue(all(card["tap_action"]["action"] == "navigate" for card in cards[:4]))
+
+        alarm_cards = views["alarms"]["sections"][0]["cards"][4:]
+        self.assertEqual(
+            [card["tap_action"]["kiosk_action"]["type"] for card in alarm_cards[:2]],
+            ["alarms", "alarm_next"],
+        )
+        self.assertEqual(alarm_cards[2]["type"], "calendar")
+        music_cards = views["music"]["sections"][0]["cards"][4:]
+        self.assertEqual(music_cards[0]["type"], "mini-media-player")
+        self.assertTrue(music_cards[0]["show_volume"] and music_cards[0]["show_library"])
+        self.assertEqual(music_cards[1]["tap_action"]["kiosk_action"]["type"], "music_library")
+        self.assertEqual(views["settings"]["sections"][0]["cards"][4]["type"], "markdown")
 
     def test_split_card_assets_match_combined_card(self):
         for name, card in split_cards().items():
@@ -68,7 +90,7 @@ class PluginTests(unittest.TestCase):
                 self.assertEqual(card["view_box"], [550, 550])
 
     def test_import_file_matches_the_plugin_template(self):
-        imported = json.loads((ROOT / "clock-radio-standby.json").read_text())
+        imported = json.loads((ROOT / "clock-radion-ui.json").read_text())
         self.assertEqual(imported, export_dashboard())
 
     def test_package_matches_review_manifest_and_checksum(self):

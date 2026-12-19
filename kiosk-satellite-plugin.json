@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "clock-radio-lite",
   "name": "Clock Radio Lite",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.16",
   "description": "Clock Radio-inspired native clock faces and calendar with the original colors.",
@@ -19,7 +19,7 @@
       {
         "key": "standby",
         "name": "Clock Radio StandBy",
-        "description": "Independently swipe the clock face and bedside widget.",
+        "description": "Independent clock and widget swipes with alarm, music and settings views.",
         "template": "templates/standby.json",
         "skin": "standby"
       }
