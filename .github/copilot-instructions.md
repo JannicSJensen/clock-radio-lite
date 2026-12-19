@@ -8,7 +8,7 @@
   Kiosk Satellite. Preserve the existing `standby` card for dashboards created
   with earlier versions.
 - The StandBy template has a clock view with independent clock and widget Swipe
-  sections, plus Alarms, Music Player and Settings views. Each swipe and its
+  sections, plus Alarms and Music Player views. Each swipe and its
   pages have matching row sizes. View navigation requires KS's horizontal
   dashboard carousel; the clock header is a swipe target outside the Swipe cards.
   The skin supplies the dashboard palette, while the vector cards calculate their own clock colors,

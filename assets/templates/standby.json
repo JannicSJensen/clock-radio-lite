@@ -75,19 +75,6 @@
           "grid_options": { "columns": 12, "rows": 3 }
         }
       ] }]
-    },
-    {
-      "path": "settings",
-      "title": "Settings",
-      "icon": "mdi:cog",
-      "max_columns": 1,
-      "sections": [{ "cards": [
-        {
-          "type": "markdown",
-          "title": "Clock Radio settings",
-          "content": "Edit this dashboard in Kiosk Satellite's Native Dashboards editor to change clock faces, colors, time format and weather entity. Set up alarms, Music Library and the player in Kiosk Satellite settings."
-        }
-      ] }]
     }
   ]
 }

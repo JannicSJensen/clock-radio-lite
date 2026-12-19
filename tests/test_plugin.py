@@ -29,7 +29,7 @@ class PluginTests(unittest.TestCase):
         definitions = {card["key"]: card for card in manifest_dashboard["cards"]}
         views = template["views"]
         self.assertFalse(template.get("docks"))
-        self.assertEqual([view["path"] for view in views], ["clock", "alarms", "music", "settings"])
+        self.assertEqual([view["path"] for view in views], ["clock", "alarms", "music"])
         self.assertEqual(views[0]["max_columns"], 2)
         sections = views[0]["sections"]
         self.assertEqual(len(sections), 2)
@@ -89,7 +89,6 @@ class PluginTests(unittest.TestCase):
         self.assertNotIn("entity", music_cards[1])
         self.assertTrue(music_cards[1]["show_volume"] and music_cards[1]["show_library"])
         self.assertEqual(music_cards[2]["type"], "plugin:clock-radio-lite/music-queue")
-        self.assertEqual(views["settings"]["sections"][0]["cards"][0]["type"], "markdown")
 
     def test_music_queue_uses_followed_player_and_plays_selected_item(self):
         card = json.loads((ROOT / "assets/cards/music-queue.json").read_text())

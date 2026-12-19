@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1
+
+- Remove the Settings view.
+
 ## 0.8.0
 
 - Replace view-navigation buttons and clock hold shortcuts with swipe-only

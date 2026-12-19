@@ -33,8 +33,8 @@ Requires Kiosk Satellite **2026.12.17 or newer** and Android 7.0 or newer.
 5. In **Settings > Native Dashboards > User Interface**, enable **Dashboard
    carousel** and set its direction to **Horizontal**. This setting is off by
    default and is required to move between views.
-6. Swipe the heading above the clock to switch between **Clock**, **Alarms**,
-   **Music** and **Settings**; swipe elsewhere on the other views. Swiping the
+6. Swipe the heading above the clock to switch between **Clock**, **Alarms** and
+   **Music**; swipe elsewhere on the other views. Swiping the
    clock or widget itself changes that section's pages instead.
 
 If you installed the earlier developer ZIP, uninstall it before installing
@@ -65,9 +65,7 @@ weather entity, the clock still works. The Alarms calendar follows KS
 
 The **Alarms** view opens KS's native alarm list or next alarm; those are not
 the Home Assistant-backed Clock Radio alarms. **Music Player** provides the
-native player and Music Library. The
-**Settings** view explains where to edit dashboard cards and kiosk settings;
-KS does not allow dashboard actions to open its protected settings pages.
+native player and Music Library.
 
 You can still change any card's face, widget, time format and seconds in the
 editor. The new presets use **Clock colors > Red night (22:00 to 07:00)**, based
@@ -119,7 +117,7 @@ entity from Home Assistant and handles calendar and media data for its own cards
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.8.0`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.8.1`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit
