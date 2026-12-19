@@ -65,7 +65,7 @@ weather entity, the clock still works. The Alarms calendar follows KS
 
 The **Alarms** view opens KS's native alarm list or next alarm; those are not
 the Home Assistant-backed Clock Radio alarms. **Music Player** provides the
-native player and Music Library, which requires a configured source. The
+native player and Music Library. The
 **Settings** view explains where to edit dashboard cards and kiosk settings;
 KS does not allow dashboard actions to open its protected settings pages.
 
@@ -94,6 +94,22 @@ KS remains responsible for alarm execution and its ringing, Snooze and Stop
 screens. Home Assistant-backed Clock Radio alarms are separate from the
 native alarms shown by KS.
 
+## Music
+
+The Music Player uses the player selected under KS **Settings > Media Player >
+Player**. Its native card shows artwork, playback controls and volume; tap the
+artwork or title for Now Playing. The queue card shows up to three tracks from
+the current item and lets you tap one to play. Some players, including Home
+Assistant speakers, do not provide a queue.
+
+Choose **Browse music** to open KS Music Library, where you can select a source
+and speaker, browse radio, search, play music and manage the queue. For Music
+Assistant, configure its server and token under **Settings > Media Player >
+Music Assistant**. Other supported sources include Home Assistant speakers and
+Sonos; available browsing and queue features depend on the source. Library
+browsing opens in KS's full-screen library rather than inside the dashboard.
+It does not import the original Clock Radio app's saved radio presets.
+
 ## Privacy
 
 The plugin contains only dashboard assets and makes no network requests. KS
@@ -103,7 +119,7 @@ entity from Home Assistant and handles calendar and media data for its own cards
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.6.0`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.7.0`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

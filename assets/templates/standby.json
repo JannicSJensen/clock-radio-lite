@@ -99,13 +99,17 @@
           "grid_options": { "columns": 3, "rows": 1 }
         },
         {
+          "type": "button", "name": "Browse music", "icon": "mdi:music-search", "color": "#2DD4BF",
+          "tap_action": { "action": "kiosk-action", "kiosk_action": { "type": "music_library" } },
+          "grid_options": { "columns": 12, "rows": 1 }
+        },
+        {
           "type": "mini-media-player", "show_volume": true, "show_library": true,
           "grid_options": { "columns": 12, "rows": 2 }
         },
         {
-          "type": "button", "name": "Music library", "icon": "mdi:music",
-          "tap_action": { "action": "kiosk-action", "kiosk_action": { "type": "music_library" } },
-          "grid_options": { "columns": 12, "rows": 1 }
+          "type": "plugin:clock-radio-lite/music-queue",
+          "grid_options": { "columns": 12, "rows": 3 }
         }
       ] }]
     },

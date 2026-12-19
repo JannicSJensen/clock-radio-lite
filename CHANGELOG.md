@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0
+
+- Make Kiosk Satellite's Music Library the main music browsing entry point.
+- Show the followed player's queue on the Music Player view, with tap to play
+  and an empty or unsupported queue message.
+
 ## 0.6.0
 
 - Replace the combined controls view with Alarms, Music Player and Settings

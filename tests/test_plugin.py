@@ -78,10 +78,20 @@ class PluginTests(unittest.TestCase):
         )
         self.assertEqual(alarm_cards[2]["type"], "calendar")
         music_cards = views["music"]["sections"][0]["cards"][4:]
-        self.assertEqual(music_cards[0]["type"], "mini-media-player")
-        self.assertTrue(music_cards[0]["show_volume"] and music_cards[0]["show_library"])
-        self.assertEqual(music_cards[1]["tap_action"]["kiosk_action"]["type"], "music_library")
+        self.assertEqual(music_cards[0]["tap_action"]["kiosk_action"]["type"], "music_library")
+        self.assertEqual(music_cards[1]["type"], "mini-media-player")
+        self.assertNotIn("entity", music_cards[1])
+        self.assertTrue(music_cards[1]["show_volume"] and music_cards[1]["show_library"])
+        self.assertEqual(music_cards[2]["type"], "plugin:clock-radio-lite/music-queue")
         self.assertEqual(views["settings"]["sections"][0]["cards"][4]["type"], "markdown")
+
+    def test_music_queue_uses_followed_player_and_plays_selected_item(self):
+        card = json.loads((ROOT / "assets/cards/music-queue.json").read_text())
+        empty, queue = card["children"][1:]
+        self.assertEqual(empty["visible"], "=len(player.queue ?? []) == 0")
+        self.assertEqual(queue["items"], "=slice(player.queue ?? [], 0, 3)")
+        self.assertEqual(queue["template"]["tap"],
+                         {"action": "player", "command": "play_item", "id": "=item.id"})
 
     def test_split_card_assets_match_combined_card(self):
         for name, card in split_cards().items():
@@ -103,6 +113,7 @@ class PluginTests(unittest.TestCase):
             self.assertIn("assets/cards/standby.json", archive.namelist())
             self.assertIn("assets/cards/clock.json", archive.namelist())
             self.assertIn("assets/cards/widget.json", archive.namelist())
+            self.assertIn("assets/cards/music-queue.json", archive.namelist())
             self.assertIn("assets/skins/standby.json", archive.namelist())
             self.assertNotIn("plugin.jar", archive.namelist())
         checksum = package.with_suffix(".zip.sha256").read_text()

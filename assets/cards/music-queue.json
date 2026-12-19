@@ -1,0 +1,46 @@
+{
+  "type": "column",
+  "gap": 8,
+  "align": "stretch",
+  "children": [
+    {
+      "type": "text",
+      "text": "Queue",
+      "size": "=size.name",
+      "weight": "semibold",
+      "color": "skin.text"
+    },
+    {
+      "type": "text",
+      "text": "No queue to show, or this player does not support a queue.",
+      "size": "=size.state",
+      "color": "skin.muted",
+      "visible": "=len(player.queue ?? []) == 0"
+    },
+    {
+      "type": "repeat",
+      "items": "=slice(player.queue ?? [], 0, 3)",
+      "gap": 8,
+      "template": {
+        "type": "row",
+        "gap": 8,
+        "align": "center",
+        "tap": { "action": "player", "command": "play_item", "id": "=item.id" },
+        "children": [
+          {
+            "type": "icon",
+            "icon": "=item.current ? 'mdi:play-circle' : 'mdi:music-note'",
+            "color": "=item.current ? skin.primary : skin.muted"
+          },
+          {
+            "type": "text",
+            "flex": 1,
+            "text": "=item.artist == null || item.artist == '' ? (item.title ?? 'Untitled') : (item.title ?? 'Untitled') + ' · ' + item.artist",
+            "size": "=size.name",
+            "max_lines": 1
+          }
+        ]
+      }
+    }
+  ]
+}
