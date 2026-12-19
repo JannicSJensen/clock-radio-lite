@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0
+
+- Replace view-navigation buttons and clock hold shortcuts with swipe-only
+  navigation. Enable Kiosk Satellite's dashboard carousel to switch views.
+- Add a swipe area above the clock, leaving the two inner swipe cards independent.
+
 ## 0.7.0
 
 - Make Kiosk Satellite's Music Library the main music browsing entry point.

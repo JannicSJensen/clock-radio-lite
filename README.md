@@ -21,7 +21,7 @@ Kiosk Satellite may render the fonts and layout differently.
 
 [![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=JannicSJensen/clock-radio-lite)
 
-Requires Kiosk Satellite **2026.12.16 or newer** and Android 7.0 or newer.
+Requires Kiosk Satellite **2026.12.17 or newer** and Android 7.0 or newer.
 
 1. In **Settings > Plugin Manager**, turn on **Enable Plugins**.
 2. Choose **Add plugin**, enter
@@ -30,12 +30,12 @@ Requires Kiosk Satellite **2026.12.16 or newer** and Android 7.0 or newer.
 4. Open **Native Dashboards > Start from template** and select **Clock Radio
    StandBy** under Plugins. Create a new dashboard and keep the existing
    default while previewing it. Select the offered StandBy skin if desired.
-5. Swipe horizontally on the left clock or the right widget independently, or
-   tap their dots. Press and hold either section to open **Alarms**. Use the
-   buttons there to navigate between **Clock**, **Alarms**, **Music** and
-   **Settings**. To swipe between views too, enable **Dashboard carousel** in
-   **Settings > Native Dashboards > User Interface**; swipes on the clock and
-   widget still change their own pages.
+5. In **Settings > Native Dashboards > User Interface**, enable **Dashboard
+   carousel** and set its direction to **Horizontal**. This setting is off by
+   default and is required to move between views.
+6. Swipe the heading above the clock to switch between **Clock**, **Alarms**,
+   **Music** and **Settings**; swipe elsewhere on the other views. Swiping the
+   clock or widget itself changes that section's pages instead.
 
 If you installed the earlier developer ZIP, uninstall it before installing
 from GitHub: KS does not change a plugin's installation source in place.
@@ -119,7 +119,7 @@ entity from Home Assistant and handles calendar and media data for its own cards
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.7.0`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.8.0`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

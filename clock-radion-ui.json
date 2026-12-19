@@ -1,7 +1,7 @@
 {
   "format": "kiosk-satellite-dashboard",
   "version": 1,
-  "app": "2026.12.16",
+  "app": "2026.12.17",
   "entities": true,
   "skin": "plugin:clock-radio-lite/standby",
   "plugins": [
@@ -30,6 +30,15 @@
           "type": "color",
           "color": "#000000"
         },
+        "header": {
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Swipe here to change views",
+              "icon": "mdi:gesture-swipe-horizontal"
+            }
+          ]
+        },
         "sections": [
           {
             "cards": [
@@ -50,10 +59,6 @@
                     "grid_options": {
                       "columns": 12,
                       "rows": 9
-                    },
-                    "hold_action": {
-                      "action": "navigate",
-                      "navigation_path": "alarms"
                     }
                   },
                   {
@@ -64,10 +69,6 @@
                     "grid_options": {
                       "columns": 12,
                       "rows": 9
-                    },
-                    "hold_action": {
-                      "action": "navigate",
-                      "navigation_path": "alarms"
                     }
                   },
                   {
@@ -78,10 +79,6 @@
                     "grid_options": {
                       "columns": 12,
                       "rows": 9
-                    },
-                    "hold_action": {
-                      "action": "navigate",
-                      "navigation_path": "alarms"
                     }
                   },
                   {
@@ -92,10 +89,6 @@
                     "grid_options": {
                       "columns": 12,
                       "rows": 9
-                    },
-                    "hold_action": {
-                      "action": "navigate",
-                      "navigation_path": "alarms"
                     }
                   },
                   {
@@ -106,10 +99,6 @@
                     "grid_options": {
                       "columns": 12,
                       "rows": 9
-                    },
-                    "hold_action": {
-                      "action": "navigate",
-                      "navigation_path": "alarms"
                     }
                   }
                 ]
@@ -135,10 +124,6 @@
                     "grid_options": {
                       "columns": 12,
                       "rows": 9
-                    },
-                    "hold_action": {
-                      "action": "navigate",
-                      "navigation_path": "alarms"
                     }
                   },
                   {
@@ -149,10 +134,6 @@
                     "grid_options": {
                       "columns": 12,
                       "rows": 9
-                    },
-                    "hold_action": {
-                      "action": "navigate",
-                      "navigation_path": "alarms"
                     }
                   },
                   {
@@ -163,10 +144,6 @@
                     "grid_options": {
                       "columns": 12,
                       "rows": 9
-                    },
-                    "hold_action": {
-                      "action": "navigate",
-                      "navigation_path": "alarms"
                     }
                   },
                   {
@@ -177,10 +154,6 @@
                     "grid_options": {
                       "columns": 12,
                       "rows": 9
-                    },
-                    "hold_action": {
-                      "action": "navigate",
-                      "navigation_path": "alarms"
                     }
                   },
                   {
@@ -191,10 +164,6 @@
                     "grid_options": {
                       "columns": 12,
                       "rows": 9
-                    },
-                    "hold_action": {
-                      "action": "navigate",
-                      "navigation_path": "alarms"
                     }
                   }
                 ]
@@ -211,58 +180,6 @@
         "sections": [
           {
             "cards": [
-              {
-                "type": "button",
-                "name": "Clock",
-                "icon": "mdi:clock-outline",
-                "tap_action": {
-                  "action": "navigate",
-                  "navigation_path": "clock"
-                },
-                "grid_options": {
-                  "columns": 3,
-                  "rows": 1
-                }
-              },
-              {
-                "type": "button",
-                "name": "Alarms",
-                "icon": "mdi:alarm",
-                "tap_action": {
-                  "action": "navigate",
-                  "navigation_path": "alarms"
-                },
-                "grid_options": {
-                  "columns": 3,
-                  "rows": 1
-                }
-              },
-              {
-                "type": "button",
-                "name": "Music",
-                "icon": "mdi:music",
-                "tap_action": {
-                  "action": "navigate",
-                  "navigation_path": "music"
-                },
-                "grid_options": {
-                  "columns": 3,
-                  "rows": 1
-                }
-              },
-              {
-                "type": "button",
-                "name": "Settings",
-                "icon": "mdi:cog",
-                "tap_action": {
-                  "action": "navigate",
-                  "navigation_path": "settings"
-                },
-                "grid_options": {
-                  "columns": 3,
-                  "rows": 1
-                }
-              },
               {
                 "type": "button",
                 "name": "Manage alarms",
@@ -315,58 +232,6 @@
             "cards": [
               {
                 "type": "button",
-                "name": "Clock",
-                "icon": "mdi:clock-outline",
-                "tap_action": {
-                  "action": "navigate",
-                  "navigation_path": "clock"
-                },
-                "grid_options": {
-                  "columns": 3,
-                  "rows": 1
-                }
-              },
-              {
-                "type": "button",
-                "name": "Alarms",
-                "icon": "mdi:alarm",
-                "tap_action": {
-                  "action": "navigate",
-                  "navigation_path": "alarms"
-                },
-                "grid_options": {
-                  "columns": 3,
-                  "rows": 1
-                }
-              },
-              {
-                "type": "button",
-                "name": "Music",
-                "icon": "mdi:music",
-                "tap_action": {
-                  "action": "navigate",
-                  "navigation_path": "music"
-                },
-                "grid_options": {
-                  "columns": 3,
-                  "rows": 1
-                }
-              },
-              {
-                "type": "button",
-                "name": "Settings",
-                "icon": "mdi:cog",
-                "tap_action": {
-                  "action": "navigate",
-                  "navigation_path": "settings"
-                },
-                "grid_options": {
-                  "columns": 3,
-                  "rows": 1
-                }
-              },
-              {
-                "type": "button",
                 "name": "Browse music",
                 "icon": "mdi:music-search",
                 "color": "#2DD4BF",
@@ -409,58 +274,6 @@
         "sections": [
           {
             "cards": [
-              {
-                "type": "button",
-                "name": "Clock",
-                "icon": "mdi:clock-outline",
-                "tap_action": {
-                  "action": "navigate",
-                  "navigation_path": "clock"
-                },
-                "grid_options": {
-                  "columns": 3,
-                  "rows": 1
-                }
-              },
-              {
-                "type": "button",
-                "name": "Alarms",
-                "icon": "mdi:alarm",
-                "tap_action": {
-                  "action": "navigate",
-                  "navigation_path": "alarms"
-                },
-                "grid_options": {
-                  "columns": 3,
-                  "rows": 1
-                }
-              },
-              {
-                "type": "button",
-                "name": "Music",
-                "icon": "mdi:music",
-                "tap_action": {
-                  "action": "navigate",
-                  "navigation_path": "music"
-                },
-                "grid_options": {
-                  "columns": 3,
-                  "rows": 1
-                }
-              },
-              {
-                "type": "button",
-                "name": "Settings",
-                "icon": "mdi:cog",
-                "tap_action": {
-                  "action": "navigate",
-                  "navigation_path": "settings"
-                },
-                "grid_options": {
-                  "columns": 3,
-                  "rows": 1
-                }
-              },
               {
                 "type": "markdown",
                 "title": "Clock Radio settings",

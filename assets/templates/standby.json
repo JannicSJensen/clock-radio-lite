@@ -7,17 +7,20 @@
       "icon": "mdi:clock-outline",
       "max_columns": 2,
       "background": { "type": "color", "color": "#000000" },
+      "header": { "cards": [
+        { "type": "heading", "heading": "Swipe here to change views", "icon": "mdi:gesture-swipe-horizontal" }
+      ] },
       "sections": [{ "cards": [{
         "type": "swipe",
         "show_dots": true,
         "loop": true,
         "grid_options": { "columns": 12, "rows": 9 },
         "cards": [
-          { "type": "plugin:clock-radio-lite/clock", "name": "Analog", "face": "analog", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "alarms" } },
-          { "type": "plugin:clock-radio-lite/clock", "name": "Round Analog", "face": "analog-round", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "alarms" } },
-          { "type": "plugin:clock-radio-lite/clock", "name": "Digital", "face": "digital", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "alarms" } },
-          { "type": "plugin:clock-radio-lite/clock", "name": "Full Analog", "face": "full-analog", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "alarms" } },
-          { "type": "plugin:clock-radio-lite/clock", "name": "Full Digital", "face": "full-digital", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "alarms" } }
+          { "type": "plugin:clock-radio-lite/clock", "name": "Analog", "face": "analog", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
+          { "type": "plugin:clock-radio-lite/clock", "name": "Round Analog", "face": "analog-round", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
+          { "type": "plugin:clock-radio-lite/clock", "name": "Digital", "face": "digital", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
+          { "type": "plugin:clock-radio-lite/clock", "name": "Full Analog", "face": "full-analog", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
+          { "type": "plugin:clock-radio-lite/clock", "name": "Full Digital", "face": "full-digital", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } }
         ]
       }] }, { "cards": [{
         "type": "swipe",
@@ -25,11 +28,11 @@
         "loop": true,
         "grid_options": { "columns": 12, "rows": 9 },
         "cards": [
-          { "type": "plugin:clock-radio-lite/widget", "name": "Calendar", "widget": "calendar", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "alarms" } },
-          { "type": "plugin:clock-radio-lite/widget", "name": "Date and calendar", "widget": "date-calendar", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "alarms" } },
-          { "type": "plugin:clock-radio-lite/widget", "name": "Date", "widget": "date", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "alarms" } },
-          { "type": "plugin:clock-radio-lite/widget", "name": "Weather", "widget": "weather", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "alarms" } },
-          { "type": "plugin:clock-radio-lite/widget", "name": "No widget", "widget": "none", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 }, "hold_action": { "action": "navigate", "navigation_path": "alarms" } }
+          { "type": "plugin:clock-radio-lite/widget", "name": "Calendar", "widget": "calendar", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
+          { "type": "plugin:clock-radio-lite/widget", "name": "Date and calendar", "widget": "date-calendar", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
+          { "type": "plugin:clock-radio-lite/widget", "name": "Date", "widget": "date", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
+          { "type": "plugin:clock-radio-lite/widget", "name": "Weather", "widget": "weather", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
+          { "type": "plugin:clock-radio-lite/widget", "name": "No widget", "widget": "none", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } }
         ]
       }] }]
     },
@@ -39,26 +42,6 @@
       "icon": "mdi:alarm",
       "max_columns": 1,
       "sections": [{ "cards": [
-        {
-          "type": "button", "name": "Clock", "icon": "mdi:clock-outline",
-          "tap_action": { "action": "navigate", "navigation_path": "clock" },
-          "grid_options": { "columns": 3, "rows": 1 }
-        },
-        {
-          "type": "button", "name": "Alarms", "icon": "mdi:alarm",
-          "tap_action": { "action": "navigate", "navigation_path": "alarms" },
-          "grid_options": { "columns": 3, "rows": 1 }
-        },
-        {
-          "type": "button", "name": "Music", "icon": "mdi:music",
-          "tap_action": { "action": "navigate", "navigation_path": "music" },
-          "grid_options": { "columns": 3, "rows": 1 }
-        },
-        {
-          "type": "button", "name": "Settings", "icon": "mdi:cog",
-          "tap_action": { "action": "navigate", "navigation_path": "settings" },
-          "grid_options": { "columns": 3, "rows": 1 }
-        },
         {
           "type": "button", "name": "Manage alarms", "icon": "mdi:alarm", "color": "#FF9F0A",
           "tap_action": { "action": "kiosk-action", "kiosk_action": { "type": "alarms" } },
@@ -78,26 +61,6 @@
       "icon": "mdi:music",
       "max_columns": 1,
       "sections": [{ "cards": [
-        {
-          "type": "button", "name": "Clock", "icon": "mdi:clock-outline",
-          "tap_action": { "action": "navigate", "navigation_path": "clock" },
-          "grid_options": { "columns": 3, "rows": 1 }
-        },
-        {
-          "type": "button", "name": "Alarms", "icon": "mdi:alarm",
-          "tap_action": { "action": "navigate", "navigation_path": "alarms" },
-          "grid_options": { "columns": 3, "rows": 1 }
-        },
-        {
-          "type": "button", "name": "Music", "icon": "mdi:music",
-          "tap_action": { "action": "navigate", "navigation_path": "music" },
-          "grid_options": { "columns": 3, "rows": 1 }
-        },
-        {
-          "type": "button", "name": "Settings", "icon": "mdi:cog",
-          "tap_action": { "action": "navigate", "navigation_path": "settings" },
-          "grid_options": { "columns": 3, "rows": 1 }
-        },
         {
           "type": "button", "name": "Browse music", "icon": "mdi:music-search", "color": "#2DD4BF",
           "tap_action": { "action": "kiosk-action", "kiosk_action": { "type": "music_library" } },
@@ -119,26 +82,6 @@
       "icon": "mdi:cog",
       "max_columns": 1,
       "sections": [{ "cards": [
-        {
-          "type": "button", "name": "Clock", "icon": "mdi:clock-outline",
-          "tap_action": { "action": "navigate", "navigation_path": "clock" },
-          "grid_options": { "columns": 3, "rows": 1 }
-        },
-        {
-          "type": "button", "name": "Alarms", "icon": "mdi:alarm",
-          "tap_action": { "action": "navigate", "navigation_path": "alarms" },
-          "grid_options": { "columns": 3, "rows": 1 }
-        },
-        {
-          "type": "button", "name": "Music", "icon": "mdi:music",
-          "tap_action": { "action": "navigate", "navigation_path": "music" },
-          "grid_options": { "columns": 3, "rows": 1 }
-        },
-        {
-          "type": "button", "name": "Settings", "icon": "mdi:cog",
-          "tap_action": { "action": "navigate", "navigation_path": "settings" },
-          "grid_options": { "columns": 3, "rows": 1 }
-        },
         {
           "type": "markdown",
           "title": "Clock Radio settings",

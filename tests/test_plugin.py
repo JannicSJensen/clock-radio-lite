@@ -51,39 +51,45 @@ class PluginTests(unittest.TestCase):
                 with self.subTest(name=card["name"]):
                     self.assertEqual(card["type"], f"plugin:clock-radio-lite/{key}")
                     self.assertEqual(card["grid_options"], swipe["grid_options"])
-                    self.assertEqual(card["hold_action"],
-                                     {"action": "navigate", "navigation_path": "alarms"})
+                    self.assertNotIn("hold_action", card)
                     for option_field in (field, "palette"):
                         self.assertIn(card[option_field],
                                       {option["value"] for option in settings[option_field]["options"]})
                     if card.get("widget") == "weather":
                         self.assertNotIn("entity", card)
 
-    def test_control_views_have_navigation_and_native_actions(self):
+    def test_views_use_swipe_navigation_and_keep_native_actions(self):
         template = json.loads((ROOT / "assets/templates/standby.json").read_text())
         views = {view["path"]: view for view in template["views"]}
-        for path in ("alarms", "music", "settings"):
-            cards = views[path]["sections"][0]["cards"]
-            with self.subTest(view=path):
-                self.assertEqual(
-                    [card["tap_action"]["navigation_path"] for card in cards[:4]],
-                    ["clock", "alarms", "music", "settings"],
-                )
-                self.assertTrue(all(card["tap_action"]["action"] == "navigate" for card in cards[:4]))
+        header = views["clock"]["header"]["cards"]
+        self.assertEqual(len(header), 1)
+        self.assertEqual(header[0]["type"], "heading")
+        self.assertNotIn("tap_action", header[0])
 
-        alarm_cards = views["alarms"]["sections"][0]["cards"][4:]
+        def check_no_navigation(value):
+            if isinstance(value, dict):
+                self.assertNotEqual(value.get("type"), "navigation")
+                self.assertNotEqual(value.get("action"), "navigate")
+                for child in value.values():
+                    check_no_navigation(child)
+            elif isinstance(value, list):
+                for child in value:
+                    check_no_navigation(child)
+
+        check_no_navigation(template)
+        alarm_cards = views["alarms"]["sections"][0]["cards"]
         self.assertEqual(
             [card["tap_action"]["kiosk_action"]["type"] for card in alarm_cards[:2]],
             ["alarms", "alarm_next"],
         )
         self.assertEqual(alarm_cards[2]["type"], "calendar")
-        music_cards = views["music"]["sections"][0]["cards"][4:]
+        music_cards = views["music"]["sections"][0]["cards"]
         self.assertEqual(music_cards[0]["tap_action"]["kiosk_action"]["type"], "music_library")
         self.assertEqual(music_cards[1]["type"], "mini-media-player")
         self.assertNotIn("entity", music_cards[1])
         self.assertTrue(music_cards[1]["show_volume"] and music_cards[1]["show_library"])
         self.assertEqual(music_cards[2]["type"], "plugin:clock-radio-lite/music-queue")
-        self.assertEqual(views["settings"]["sections"][0]["cards"][4]["type"], "markdown")
+        self.assertEqual(views["settings"]["sections"][0]["cards"][0]["type"], "markdown")
 
     def test_music_queue_uses_followed_player_and_plays_selected_item(self):
         card = json.loads((ROOT / "assets/cards/music-queue.json").read_text())
