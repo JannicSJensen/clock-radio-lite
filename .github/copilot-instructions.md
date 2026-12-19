@@ -10,7 +10,7 @@
 - The StandBy template has a clock view with independent clock and widget Swipe
   sections, plus Alarms and Music Player views. Each swipe and its
   pages have matching row sizes. View navigation requires KS's horizontal
-  dashboard carousel; the clock header is a swipe target outside the Swipe cards.
+  dashboard carousel; each view's dot header is a swipe target outside cards.
   The skin supplies the dashboard palette, while the vector cards calculate their own clock colors,
   local time, calendar and optional Home Assistant weather.
 - Template-created dashboards are editable copies: plugin updates do not migrate

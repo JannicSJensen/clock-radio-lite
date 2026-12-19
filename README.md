@@ -33,9 +33,9 @@ Requires Kiosk Satellite **2026.12.17 or newer** and Android 7.0 or newer.
 5. In **Settings > Native Dashboards > User Interface**, enable **Dashboard
    carousel** and set its direction to **Horizontal**. This setting is off by
    default and is required to move between views.
-6. Swipe the heading above the clock to switch between **Clock**, **Alarms** and
-   **Music**; swipe elsewhere on the other views. Swiping the
-   clock or widget itself changes that section's pages instead.
+6. Swipe the `...` indicator at the top of any view to switch between **Clock**,
+   **Alarms** and **Music**. Swiping the clock or widget itself changes that
+   section's pages instead.
 
 If you installed the earlier developer ZIP, uninstall it before installing
 from GitHub: KS does not change a plugin's installation source in place.
@@ -117,7 +117,7 @@ entity from Home Assistant and handles calendar and media data for its own cards
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.8.1`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.9.0`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

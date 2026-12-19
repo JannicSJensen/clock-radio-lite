@@ -34,8 +34,7 @@
           "cards": [
             {
               "type": "heading",
-              "heading": "Swipe here to change views",
-              "icon": "mdi:gesture-swipe-horizontal"
+              "heading": "..."
             }
           ]
         },
@@ -177,6 +176,14 @@
         "title": "Alarms",
         "icon": "mdi:alarm",
         "max_columns": 1,
+        "header": {
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "..."
+            }
+          ]
+        },
         "sections": [
           {
             "cards": [
@@ -227,6 +234,14 @@
         "title": "Music Player",
         "icon": "mdi:music",
         "max_columns": 1,
+        "header": {
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "..."
+            }
+          ]
+        },
         "sections": [
           {
             "cards": [

@@ -61,10 +61,9 @@ class PluginTests(unittest.TestCase):
     def test_views_use_swipe_navigation_and_keep_native_actions(self):
         template = json.loads((ROOT / "assets/templates/standby.json").read_text())
         views = {view["path"]: view for view in template["views"]}
-        header = views["clock"]["header"]["cards"]
-        self.assertEqual(len(header), 1)
-        self.assertEqual(header[0]["type"], "heading")
-        self.assertNotIn("tap_action", header[0])
+        for view in views.values():
+            with self.subTest(view=view["path"]):
+                self.assertEqual(view["header"]["cards"], [{"type": "heading", "heading": "..."}])
 
         def check_no_navigation(value):
             if isinstance(value, dict):

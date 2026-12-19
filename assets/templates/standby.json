@@ -8,7 +8,7 @@
       "max_columns": 2,
       "background": { "type": "color", "color": "#000000" },
       "header": { "cards": [
-        { "type": "heading", "heading": "Swipe here to change views", "icon": "mdi:gesture-swipe-horizontal" }
+        { "type": "heading", "heading": "..." }
       ] },
       "sections": [{ "cards": [{
         "type": "swipe",
@@ -41,6 +41,9 @@
       "title": "Alarms",
       "icon": "mdi:alarm",
       "max_columns": 1,
+      "header": { "cards": [
+        { "type": "heading", "heading": "..." }
+      ] },
       "sections": [{ "cards": [
         {
           "type": "button", "name": "Manage alarms", "icon": "mdi:alarm", "color": "#FF9F0A",
@@ -60,6 +63,9 @@
       "title": "Music Player",
       "icon": "mdi:music",
       "max_columns": 1,
+      "header": { "cards": [
+        { "type": "heading", "heading": "..." }
+      ] },
       "sections": [{ "cards": [
         {
           "type": "button", "name": "Browse music", "icon": "mdi:music-search", "color": "#2DD4BF",

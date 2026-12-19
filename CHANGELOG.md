@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0
+
+- Replace the clock's swipe instruction with a small `...` swipe area on every
+  view.
+
 ## 0.8.1
 
 - Remove the Settings view.
