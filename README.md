@@ -34,8 +34,8 @@ Requires Kiosk Satellite **2026.12.17 or newer** and Android 7.0 or newer.
    carousel** and set its direction to **Horizontal**. This setting is off by
    default and is required to move between views.
 6. Swipe the `...` indicator at the top of any view to switch between **Clock**,
-   **Alarms** and **Music**. Swiping the clock or widget itself changes that
-   section's pages instead.
+   **Full-screen Clock**, **Alarms** and **Music**. Swiping the clock or widget
+   itself changes that section's pages instead.
 
 If you installed the earlier developer ZIP, uninstall it before installing
 from GitHub: KS does not change a plugin's installation source in place.
@@ -52,10 +52,11 @@ updating the plugin alone does not change it.
 
 ## Clock views and settings
 
-The clock view has two sections: five clock faces on the left and five widget
-choices on the right. Swipe either independently to combine any face with a
-calendar, date and calendar, date, weather or an empty widget. The full analog
-and full digital designs now occupy the clock section rather than the screen.
+The **Clock** view has two sections: five clock faces on the left and five
+widget choices on the right. Swipe either independently to combine any face
+with a calendar, date and calendar, date, weather or an empty widget. The
+**Full-screen Clock** view has its own swipe section for the full analog and
+full digital faces, filling the view without a widget.
 
 To show local conditions, edit the **Weather** page in the right Swipe card
 and set **Weather entity**. It shows the current conditions
@@ -72,9 +73,10 @@ editor. The new presets use **Clock colors > Red night (22:00 to 07:00)**, based
 on the kiosk's local time. Each card can also stay in **Day** or **Red night**.
 Existing cards without a color setting stay in Day mode.
 
-Both Swipe cards and their pages are nine rows tall. On a smaller screen,
-adjust the row count on both Swipe cards and every page to fit. On narrow
-screens KS may stack the sections; adjust the view's column widths if needed.
+The clock and widget Swipe cards and their pages are nine rows tall, as are the
+full-screen clock pages. On a smaller screen, adjust the row count on each
+Swipe card and every page to fit. On narrow screens KS may stack the Clock
+view's sections; adjust the view's column widths if needed.
 
 The faces use the original app's black background, white numerals and hands,
 orange seconds hand, red date/calendar accents, and dim weekend days. Clock

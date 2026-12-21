@@ -172,6 +172,57 @@
         ]
       },
       {
+        "path": "full-screen-clock",
+        "title": "Full-screen Clock",
+        "icon": "mdi:clock-outline",
+        "max_columns": 1,
+        "header": {
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "..."
+            }
+          ]
+        },
+        "sections": [
+          {
+            "cards": [
+              {
+                "type": "swipe",
+                "show_dots": true,
+                "loop": true,
+                "grid_options": {
+                  "columns": 12,
+                  "rows": 9
+                },
+                "cards": [
+                  {
+                    "type": "plugin:clock-radio-lite/clock",
+                    "name": "Full Analog",
+                    "face": "full-analog",
+                    "palette": "scheduled",
+                    "grid_options": {
+                      "columns": 12,
+                      "rows": 9
+                    }
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/clock",
+                    "name": "Full Digital",
+                    "face": "full-digital",
+                    "palette": "scheduled",
+                    "grid_options": {
+                      "columns": 12,
+                      "rows": 9
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
         "path": "alarms",
         "title": "Alarms",
         "icon": "mdi:alarm",
