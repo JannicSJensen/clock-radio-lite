@@ -19,7 +19,7 @@
     "muted": "=night ? dim : '#8E8E93'",
     "calendar": "=widget == 'calendar' || widget == 'date-calendar'",
     "compact": "=widget == 'date-calendar'",
-    "monthOffset": "=(now.weekday - now.day + 35) % 7",
+    "monthOffset": "=(now.weekday - now.day + (compact ? 36 : 35)) % 7",
     "leap": "=now.year % 4 == 0 && (now.year % 100 != 0 || now.year % 400 == 0)",
     "monthDays": "=[31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][now.month - 1]",
     "clockTime": "=config.time_format == '24' ? date(now, 'HH:mm') : config.time_format == '12' ? date(now, 'h:mm a') : time(now)",
@@ -126,7 +126,7 @@
     {
       "type": "repeat",
       "items": [1,2,3,4,5,6,7],
-      "ops": [{ "type": "text", "visible": "=calendar", "x": "=615 + index * 75", "y": "=compact ? 282 : 128", "align": "center", "baseline": "middle", "size": "=compact ? 20 : 31", "weight": "semibold", "fill": "=index >= 5 ? dim : primary", "text": "=upper(slice(date('2024-01-0' + item + 'T12:00:00', 'EEE'), 0, 1))" }]
+      "ops": [{ "type": "text", "visible": "=calendar", "x": "=615 + index * 75", "y": "=compact ? 282 : 128", "align": "center", "baseline": "middle", "size": "=compact ? 20 : 31", "weight": "semibold", "fill": "=(compact ? index == 0 || index == 6 : index >= 5) ? dim : primary", "text": "=upper(slice(date((compact ? '2023-01-0' : '2024-01-0') + item + 'T12:00:00', 'EEE'), 0, 1))" }]
     },
     {
       "type": "repeat",
@@ -137,7 +137,7 @@
         "translate": "=[615 + ((index + monthOffset) % 7) * 75, (compact ? 324 : 200) + floor((index + monthOffset) / 7) * (compact ? 40 : 64)]",
         "ops": [
           { "type": "circle", "cx": 0, "cy": 0, "r": "=compact ? 17 : 29", "fill": "=accent", "visible": "=item == now.day" },
-          { "type": "text", "x": 0, "y": 0, "size": "=compact ? 22 : 35", "align": "center", "baseline": "middle", "fill": "=item == now.day && night ? '#000000' : item == now.day || (index + monthOffset) % 7 < 5 ? primary : dim", "text": "=str(item)" }
+          { "type": "text", "x": 0, "y": 0, "size": "=compact ? 22 : 35", "align": "center", "baseline": "middle", "fill": "=item == now.day && night ? '#000000' : item == now.day || (compact ? (index + monthOffset) % 7 > 0 && (index + monthOffset) % 7 < 6 : (index + monthOffset) % 7 < 5) ? primary : dim", "text": "=str(item)" }
         ]
       }]
     },
@@ -147,7 +147,8 @@
     { "type": "text", "x": 865, "y": 105, "align": "center", "baseline": "middle", "size": 52, "weight": "bold", "fill": "=accent", "text": "=upper(date(now, 'EEEE'))", "visible": "=widget == 'large-date'" },
     { "type": "text", "x": 865, "y": 275, "align": "center", "baseline": "middle", "size": 280, "weight": "bold", "fill": "=primary", "text": "=str(now.day)", "visible": "=widget == 'large-date'" },
     { "type": "text", "x": 865, "y": 455, "align": "center", "baseline": "middle", "size": 43, "weight": "semibold", "fill": "=muted", "text": "=date(now, 'MMMM yyyy')", "visible": "=widget == 'large-date'" },
-    { "type": "text", "x": 840, "y": 52, "align": "center", "baseline": "middle", "size": 42, "weight": "semibold", "fill": "=accent", "text": "=date(now, 'EEE MMM')", "visible": "=compact" },
+    { "type": "text", "x": 834, "y": 52, "align": "end", "baseline": "middle", "size": 42, "weight": "semibold", "fill": "=accent", "text": "=date(now, 'EEE')", "visible": "=compact" },
+    { "type": "text", "x": 846, "y": 52, "baseline": "middle", "size": 42, "weight": "semibold", "fill": "=primary", "text": "=date(now, 'MMM')", "visible": "=compact" },
     { "type": "text", "x": 840, "y": 150, "align": "center", "baseline": "middle", "size": 142, "weight": "bold", "fill": "=primary", "text": "=str(now.day)", "visible": "=compact" },
     { "type": "text", "x": 598, "y": 85, "baseline": "middle", "size": "=clamp(800 / max(1, len(weatherHeading)), 15, 36)", "weight": "semibold", "fill": "=accent", "text": "=weatherHeading", "visible": "=widget == 'weather'" },
     { "type": "text", "x": 598, "y": 198, "baseline": "middle", "size": 128, "weight": "bold", "fill": "=primary", "text": "=entity.attributes.temperature == null ? '—' : str(round(entity.attributes.temperature)) + weatherUnit", "visible": "=weatherReady" },

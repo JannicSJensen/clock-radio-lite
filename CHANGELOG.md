@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.15.0
+
+- Add wide full-screen analog and digital clocks with the date, optional
+  weather and an optional Home Assistant next-alarm sensor.
+- Restyle the Date and calendar widget with a two-color date and Sunday-first
+  calendar to match the original clock.
+
 ## 0.14.0
 
 - Enlarge the Full-screen Clock view's three faces and reserve a smaller

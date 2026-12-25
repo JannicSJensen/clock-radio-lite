@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "clock-radio-lite",
   "name": "Clock Radio Lite",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.30",
   "description": "Clock Radio-inspired native clock faces and calendar with the original colors.",
@@ -25,6 +25,43 @@
       }
     ],
     "cards": [
+      {
+        "key": "wide-clock",
+        "name": "Clock Radio wide clock",
+        "description": "A landscape analog or digital clock with date and optional alarm and weather.",
+        "icon": "mdi:clock-outline",
+        "group": "information",
+        "template": "cards/wide-clock.json",
+        "size": { "columns": 12, "rows": 12 },
+        "settings": [
+          {
+            "key": "face", "type": "select", "name": "Clock face", "default": "analog",
+            "options": [
+              { "value": "analog", "label": "Wide analog" },
+              { "value": "digital", "label": "Wide digital" }
+            ]
+          },
+          {
+            "key": "palette", "type": "select", "name": "Clock colors", "default": "day",
+            "options": [
+              { "value": "day", "label": "Day" },
+              { "value": "night", "label": "Red night" },
+              { "value": "scheduled", "label": "Red night (22:00 to 07:00)" }
+            ]
+          },
+          {
+            "key": "time_format", "type": "select", "name": "Time format", "default": "automatic",
+            "options": [
+              { "value": "automatic", "label": "Automatic" },
+              { "value": "12", "label": "12-hour" },
+              { "value": "24", "label": "24-hour" }
+            ]
+          },
+          { "key": "seconds", "type": "switch", "name": "Show seconds", "default": true },
+          { "key": "entity", "type": "entity", "name": "Weather entity", "domains": ["weather"] },
+          { "key": "alarm_entity", "type": "entity", "name": "Next alarm timestamp sensor", "domains": ["sensor"] }
+        ]
+      },
       {
         "key": "music-queue",
         "name": "Clock Radio queue",

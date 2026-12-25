@@ -75,16 +75,49 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(swipe["type"], "swipe")
         self.assertTrue(swipe["loop"] and swipe["show_dots"])
         self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": 12})
-        self.assertEqual({card["face"] for card in swipe["cards"]},
-                         {"full-analog", "full-digital", "digital-square"})
-        self.assertEqual(len(swipe["cards"]), 3)
+        self.assertEqual({(card["type"], card["face"]) for card in swipe["cards"]},
+                         {("plugin:clock-radio-lite/clock", "full-analog"),
+                          ("plugin:clock-radio-lite/clock", "full-digital"),
+                          ("plugin:clock-radio-lite/clock", "digital-square"),
+                          ("plugin:clock-radio-lite/wide-clock", "analog"),
+                          ("plugin:clock-radio-lite/wide-clock", "digital")})
+        self.assertEqual(len(swipe["cards"]), 5)
         for card in swipe["cards"]:
             with self.subTest(face=card["face"]):
-                self.assertEqual(card["type"], "plugin:clock-radio-lite/clock")
                 self.assertEqual(card["grid_options"], swipe["grid_options"])
                 self.assertEqual(card["palette"], "scheduled")
         self.assertEqual(view["sections"][0]["cards"][1],
                          {"type": "separator", "separator_style": "space", "height": 24})
+
+    def test_wide_clock_uses_optional_live_weather_and_alarm(self):
+        card = json.loads((ROOT / "assets/cards/wide-clock.json").read_text())
+        self.assertEqual(card["view_box"], [960, 480])
+        self.assertEqual(card["fit"], "contain")
+        self.assertEqual(card["let"]["alarmAt"], "=state(config.alarm_entity)")
+        self.assertIn("date(alarmAt, 'yyyy-MM-dd') != ''", card["let"]["alarmReady"])
+        self.assertIn("minutes_until(alarmAt) >= 0", card["let"]["alarmReady"])
+        alarm_ops = [op for op in card["ops"] if op.get("visible") == "=alarmReady"]
+        self.assertEqual({op["type"] for op in alarm_ops}, {"text", "icon"})
+        weather_ops = [op for op in card["ops"] if op.get("visible") == "=!analog && weatherReady"]
+        self.assertEqual(len(weather_ops), 1)
+        self.assertIn("entity.attributes.temperature", weather_ops[0]["text"])
+        definition = next(c for c in self.manifest["dashboard"]["cards"] if c["key"] == "wide-clock")
+        settings = {setting["key"]: setting for setting in definition["settings"]}
+        self.assertEqual(settings["entity"]["domains"], ["weather"])
+        self.assertEqual(settings["alarm_entity"]["domains"], ["sensor"])
+        self.assertEqual({o["value"] for o in settings["face"]["options"]}, {"analog", "digital"})
+
+    def test_compact_calendar_starts_on_sunday(self):
+        source = json.loads((ROOT / "assets/cards/standby.json").read_text())
+        self.assertIn("compact ? 36 : 35", source["let"]["monthOffset"])
+        labels = [op for op in source["ops"] if op.get("visible") == "=compact"]
+        self.assertEqual([op["text"] for op in labels],
+                         ["=date(now, 'EEE')", "=date(now, 'MMM')", "=str(now.day)"])
+        self.assertEqual([op["fill"] for op in labels[:2]], ["=accent", "=primary"])
+        for day in range(1, 32):
+            for weekday in range(1, 8):
+                offset = (weekday - day + 36) % 7
+                self.assertEqual((offset + day - 1) % 7, weekday % 7)
 
     def test_views_use_swipe_navigation_and_keep_native_actions(self):
         template = json.loads((ROOT / "assets/templates/standby.json").read_text())
@@ -186,6 +219,7 @@ class PluginTests(unittest.TestCase):
             self.assertIn("assets/templates/standby.json", archive.namelist())
             self.assertIn("assets/cards/standby.json", archive.namelist())
             self.assertIn("assets/cards/clock.json", archive.namelist())
+            self.assertIn("assets/cards/wide-clock.json", archive.namelist())
             self.assertIn("assets/cards/widget.json", archive.namelist())
             self.assertIn("assets/cards/music-queue.json", archive.namelist())
             self.assertIn("assets/skins/standby.json", archive.namelist())

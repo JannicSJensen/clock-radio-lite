@@ -14,6 +14,7 @@ may differ. Clock and widget pages can be combined independently.
 | Clock and example widget | Preview |
 | --- | --- |
 | Analog and Calendar | ![Analog clock with month calendar](docs/screenshots/analog-calendar.png) |
+| Analog and Date and calendar | ![Analog clock with date and Sunday-first calendar](docs/screenshots/analog-date-calendar.png) |
 | Round Analog and Date and calendar | ![Round analog clock with date and calendar](docs/screenshots/analog-round-date-calendar.png) |
 | Digital and Date | ![Digital clock with date](docs/screenshots/digital-date.png) |
 | Square Digital and Large Date | ![Square digital clock with large date](docs/screenshots/square-digital-date.png) |
@@ -30,6 +31,8 @@ illustrative; swipe below them to change dashboard views.
 | Full Analog | ![Full-screen analog clock without a widget](docs/screenshots/full-analog.png) |
 | Full Digital | ![Full-screen digital clock without a widget](docs/screenshots/full-digital.png) |
 | Full Square Digital | ![Full-screen square digital clock without a widget](docs/screenshots/full-square-digital.png) |
+| Wide Analog | ![Wide analog clock with date and example next alarm](docs/screenshots/wide-analog.png) |
+| Wide Digital | ![Wide digital clock with date and example weather and next alarm](docs/screenshots/wide-digital.png) |
 
 ## Installation
 
@@ -75,10 +78,21 @@ The **Clock** view has two sections: six clock faces on the left and six
 widget choices on the right. Swipe either independently to combine any face
 with a calendar, date and calendar, date, large date, weather or an empty widget.
 Choose **Square Digital** and **Large Date** for the rounded-square seconds
-ring and large centered date. Set both cards to **Red night** for red at any
+ring and large centered date, or **Analog** and **Date and calendar** for the
+analog clock and Sunday-first calendar. Set both cards to **Red night** for red at any
 time, or leave them scheduled for red from 22:00 to 07:00. The
 **Full-screen Clock** view has its own swipe section for the full analog,
-full digital and square digital faces, without a widget or date overlay.
+full digital, square digital, wide analog and wide digital faces. The wide
+faces show the date and can also show the next alarm; wide digital can show
+the current temperature.
+
+For either wide face, edit its page in the Full-screen Clock Swipe card and
+select **Next alarm timestamp sensor** to show the next alarm. Kiosk Satellite
+does not expose its native alarms directly to plugin cards: use the kiosk's
+Home Assistant ESPHome **Next alarm** sensor, which can include Android alarms
+from other apps. The alarm is hidden when the sensor is missing, unavailable,
+invalid or in the past. Set **Weather entity** on Wide Digital to show its
+current temperature. Both fields are optional; the previews show example data.
 
 To show local conditions, edit the **Weather** page in the right Swipe card
 and set **Weather entity**. It shows the current conditions
@@ -121,8 +135,8 @@ accent; select it in the dashboard's **Skin** setting if it is not already
 active.
 
 This uses two Kiosk Satellite horizontal Swipe cards instead of the old app's
-separate vertical swipes. It doesn't reproduce the full-screen
-analog center labels or the old app's alarm and snooze overlays.
+separate vertical swipes. It doesn't reproduce the old app's alarm and snooze
+overlays.
 KS vector typography and layout differ from the web app, so the faces are not
 pixel-identical.
 KS remains responsible for alarm execution and its ringing, Snooze and Stop
@@ -149,12 +163,13 @@ It does not import the original Clock Radio app's saved radio presets.
 
 The plugin contains only dashboard assets and makes no network requests. KS
 contacts GitHub for installation and update checks. KS reads a selected weather
-entity from Home Assistant and handles calendar and media data for its own cards.
+entity and optional next-alarm sensor from Home Assistant and handles calendar
+and media data for its own cards.
 
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.14.0`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.15.0`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

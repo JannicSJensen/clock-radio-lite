@@ -22,7 +22,7 @@
     "muted": "=night ? dim : '#8E8E93'",
     "calendar": "=widget == 'calendar' || widget == 'date-calendar'",
     "compact": "=widget == 'date-calendar'",
-    "monthOffset": "=(now.weekday - now.day + 35) % 7",
+    "monthOffset": "=(now.weekday - now.day + (compact ? 36 : 35)) % 7",
     "leap": "=now.year % 4 == 0 && (now.year % 100 != 0 || now.year % 400 == 0)",
     "monthDays": "=[31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][now.month - 1]",
     "clockTime": "=config.time_format == '24' ? date(now, 'HH:mm') : config.time_format == '12' ? date(now, 'h:mm a') : time(now)",

@@ -247,6 +247,26 @@
                       "columns": 12,
                       "rows": 12
                     }
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/wide-clock",
+                    "name": "Wide Analog",
+                    "face": "analog",
+                    "palette": "scheduled",
+                    "grid_options": {
+                      "columns": 12,
+                      "rows": 12
+                    }
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/wide-clock",
+                    "name": "Wide Digital",
+                    "face": "digital",
+                    "palette": "scheduled",
+                    "grid_options": {
+                      "columns": 12,
+                      "rows": 12
+                    }
                   }
                 ]
               },
