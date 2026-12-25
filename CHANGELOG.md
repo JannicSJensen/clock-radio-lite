@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.1
+
+- Remove the overlapping date from the full analog and digital clock faces.
+- Include the new Full-screen Clock view merged after 0.10.0.
+
 ## 0.10.0
 
 - Replace the calendar and alarm shortcuts with Kiosk Satellite's live Time

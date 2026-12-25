@@ -304,18 +304,6 @@
       "fill": "=secondColor",
       "text": "=pad(seconds, 2)",
       "visible": "=digital && config.seconds"
-    },
-    {
-      "type": "text",
-      "x": 275,
-      "y": 539,
-      "align": "center",
-      "baseline": "middle",
-      "size": 18,
-      "weight": "semibold",
-      "fill": "=accent",
-      "text": "=upper(date(now, 'EEEE, MMMM d'))",
-      "visible": "=full"
     }
   ]
 }

@@ -61,7 +61,7 @@ The **Clock** view has two sections: five clock faces on the left and five
 widget choices on the right. Swipe either independently to combine any face
 with a calendar, date and calendar, date, weather or an empty widget. The
 **Full-screen Clock** view has its own swipe section for the full analog and
-full digital faces, filling the view without a widget.
+full digital faces, filling the view without a widget or date overlay.
 
 To show local conditions, edit the **Weather** page in the right Swipe card
 and set **Weather entity**. It shows the current conditions
@@ -126,7 +126,7 @@ entity from Home Assistant and handles calendar and media data for its own cards
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.10.0`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.10.1`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

@@ -127,6 +127,18 @@ class PluginTests(unittest.TestCase):
                 self.assertEqual(json.loads((ROOT / "assets/cards" / name).read_text()), card)
                 self.assertEqual(card["view_box"], [550, 550])
 
+    def test_date_labels_are_confined_to_widget(self):
+        source = json.loads((ROOT / "assets/cards/standby.json").read_text())
+        cards = split_cards()
+        clock_ops = json.dumps(cards["clock.json"]["ops"])
+        widget_ops = json.dumps(cards["widget.json"]["ops"])
+        self.assertNotIn("date(now", clock_ops)
+        self.assertNotIn("EEEE, MMMM d", json.dumps(source["ops"]))
+        self.assertIn("date(now, 'EEEE')", widget_ops)
+        self.assertIn("date(now, 'MMMM')", widget_ops)
+        self.assertEqual(source["let"]["widget"], "=full ? 'none' : config.widget")
+        self.assertEqual(source["let"]["center"], "=widget == 'none' ? 570 : 275")
+
     def test_import_file_matches_the_plugin_template(self):
         imported = json.loads((ROOT / "clock-radion-ui.json").read_text())
         self.assertEqual(imported, export_dashboard())

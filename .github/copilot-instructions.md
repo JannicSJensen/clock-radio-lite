@@ -26,8 +26,8 @@
   ZIP, checksum and copied manifest are release assets.
 - `assets/cards/standby.json` is the source for the split clock and widget
   vectors. After changing it, run `python3 tools/split_cards.py` and commit the
-  generated card assets. The splitter locates its boundary using the combined
-  card's full-clock date operation; update it if that operation changes.
+  generated card assets. The splitter locates its boundary using the widget's
+  calendar heading operation; update it if that operation changes.
 - After changing the dashboard template or relevant manifest fields, regenerate
   the tracked import file with
   `python3 tools/export_dashboard.py > clock-radion-ui.json`.

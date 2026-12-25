@@ -99,7 +99,6 @@
     { "type": "circle", "cx": "=center", "cy": 275, "r": 3, "fill": "#000000", "visible": "=!digital" },
     { "type": "text", "x": "=center", "y": 260, "align": "center", "baseline": "middle", "size": "=full ? (len(clockTime) > 5 ? 100 : 150) : (len(clockTime) > 5 ? 66 : 91)", "weight": "bold", "fill": "=primary", "text": "=clockTime", "visible": "=digital" },
     { "type": "text", "x": "=center", "y": "=full ? 356 : 330", "align": "center", "baseline": "middle", "size": 30, "weight": "medium", "fill": "=secondColor", "text": "=pad(seconds, 2)", "visible": "=digital && config.seconds" },
-    { "type": "text", "x": 570, "y": 539, "align": "center", "baseline": "middle", "size": 18, "weight": "semibold", "fill": "=accent", "text": "=upper(date(now, 'EEEE, MMMM d'))", "visible": "=full" },
     { "type": "text", "x": 598, "y": "=compact ? 228 : 28", "size": "=compact ? 26 : 44", "weight": "semibold", "fill": "=accent", "text": "=upper(date(now, 'MMMM'))", "visible": "=calendar" },
     {
       "type": "repeat",
