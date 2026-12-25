@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.2
+
+- Hide the dashboard close button in the import file and document how to hide
+  it for dashboards created from the template.
+
 ## 0.9.1
 
 - Remove the visible view headers and provide an empty swipe area below the

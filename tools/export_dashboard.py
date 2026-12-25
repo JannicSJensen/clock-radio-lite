@@ -24,6 +24,7 @@ def export_dashboard():
             "title": manifest["name"],
             "skin": skin,
             "background": {"type": "color", "color": "#000000"},
+            "close_button": False,
             "idle_return": {"view": template["views"][0]["path"], "seconds": 120},
             **template,
         },

@@ -108,6 +108,7 @@ class PluginTests(unittest.TestCase):
     def test_import_file_matches_the_plugin_template(self):
         imported = json.loads((ROOT / "clock-radion-ui.json").read_text())
         self.assertEqual(imported, export_dashboard())
+        self.assertIs(imported["dashboard"]["close_button"], False)
 
     def test_package_matches_review_manifest_and_checksum(self):
         package = build(ROOT, self.manifest["version"])
