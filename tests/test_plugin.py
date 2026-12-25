@@ -29,7 +29,8 @@ class PluginTests(unittest.TestCase):
         definitions = {card["key"]: card for card in manifest_dashboard["cards"]}
         views = template["views"]
         self.assertFalse(template.get("docks"))
-        self.assertEqual([view["path"] for view in views], ["clock", "alarms", "music"])
+        self.assertEqual([view["path"] for view in views],
+                         ["clock", "full-screen-clock", "alarms", "music"])
         self.assertEqual(views[0]["max_columns"], 2)
         sections = views[0]["sections"]
         self.assertEqual(len(sections), 2)
@@ -59,6 +60,26 @@ class PluginTests(unittest.TestCase):
                         self.assertNotIn("entity", card)
             self.assertEqual(section["cards"][1],
                              {"type": "separator", "separator_style": "space", "height": 40})
+
+    def test_full_screen_clock_view_swipes_between_full_faces(self):
+        template = json.loads((ROOT / "assets/templates/standby.json").read_text())
+        view = next(view for view in template["views"] if view["path"] == "full-screen-clock")
+        self.assertEqual(view["max_columns"], 1)
+        self.assertNotIn("header", view)
+        self.assertEqual(len(view["sections"]), 1)
+        self.assertEqual(len(view["sections"][0]["cards"]), 2)
+        swipe = view["sections"][0]["cards"][0]
+        self.assertEqual(swipe["type"], "swipe")
+        self.assertTrue(swipe["loop"] and swipe["show_dots"])
+        self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": 9})
+        self.assertEqual({card["face"] for card in swipe["cards"]},
+                         {"full-analog", "full-digital"})
+        for card in swipe["cards"]:
+            with self.subTest(face=card["face"]):
+                self.assertEqual(card["type"], "plugin:clock-radio-lite/clock")
+                self.assertEqual(card["grid_options"], swipe["grid_options"])
+        self.assertEqual(view["sections"][0]["cards"][1],
+                         {"type": "separator", "separator_style": "space", "height": 40})
 
     def test_views_use_swipe_navigation_and_keep_native_actions(self):
         template = json.loads((ROOT / "assets/templates/standby.json").read_text())

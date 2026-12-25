@@ -33,10 +33,10 @@ Requires Kiosk Satellite **2026.12.30 or newer** and Android 7.0 or newer.
 5. In **Settings > Native Dashboards > User Interface**, enable **Dashboard
    carousel** and set its direction to **Horizontal**. This setting is off by
    default and is required to move between views.
-6. On the Clock view, swipe the empty space below the clock or widget to switch
-   between **Clock**, **Alarms** and **Music**. On the other views, swipe outside
-   controls. Swiping the clock or widget itself changes that section's pages
-   instead.
+6. On the Clock and Full-screen Clock views, swipe the empty space below the
+   clock or widget to switch between **Clock**, **Full-screen Clock**, **Alarms**
+   and **Music**. On the other views, swipe outside controls. Swiping the clock
+   or widget itself changes that section's pages instead.
 7. In the dashboard editor, open **Dashboard settings > Close button** and
    turn off **Show close button**. This applies to every view. Kiosk Satellite
    does not carry this setting over from templates; the import file already
@@ -57,10 +57,11 @@ updating the plugin alone does not change it.
 
 ## Clock views and settings
 
-The clock view has two sections: five clock faces on the left and five widget
-choices on the right. Swipe either independently to combine any face with a
-calendar, date and calendar, date, weather or an empty widget. The full analog
-and full digital designs now occupy the clock section rather than the screen.
+The **Clock** view has two sections: five clock faces on the left and five
+widget choices on the right. Swipe either independently to combine any face
+with a calendar, date and calendar, date, weather or an empty widget. The
+**Full-screen Clock** view has its own swipe section for the full analog and
+full digital faces, filling the view without a widget.
 
 To show local conditions, edit the **Weather** page in the right Swipe card
 and set **Weather entity**. It shows the current conditions
@@ -78,10 +79,11 @@ editor. The new presets use **Clock colors > Red night (22:00 to 07:00)**, based
 on the kiosk's local time. Each card can also stay in **Day** or **Red night**.
 Existing cards without a color setting stay in Day mode.
 
-Both Swipe cards and their pages are nine rows tall. On a smaller screen,
-adjust the row count on both Swipe cards and every page so the empty swipe
-areas below them remain visible. On narrow screens KS may stack the sections;
-adjust the view's column widths if needed.
+The clock and widget Swipe cards and their pages are nine rows tall, as are the
+full-screen clock pages. On a smaller screen, adjust the row count on each
+Swipe card and every page so the empty swipe areas below them remain visible.
+On narrow screens KS may stack the Clock view's sections; adjust the view's
+column widths if needed.
 
 The faces use the original app's black background, white numerals and hands,
 orange seconds hand, red date/calendar accents, and dim weekend days. Clock
