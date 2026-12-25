@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.17.0
+
+- Add an optional morning alarm indicator to all full-screen clock faces.
+  The wide clocks now use the same today-or-tomorrow morning rule.
+
 ## 0.16.1
 
 - Default clock cards and new template pages to 24-hour time, independently

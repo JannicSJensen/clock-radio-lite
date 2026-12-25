@@ -13,7 +13,7 @@
     "dim": "=night ? '#440B08' : '#636366'",
     "clockTime": "=config.time_format == '24' ? date(now, 'HH:mm') : config.time_format == '12' ? date(now, 'h:mm a') : time(now)",
     "alarmAt": "=state(config.alarm_entity)",
-    "alarmReady": "=alarmAt != null && date(alarmAt, 'yyyy-MM-dd') != '' && minutes_until(alarmAt) >= 0",
+    "alarmReady": "=alarmAt != null && date(alarmAt, 'yyyy-MM-dd') != '' && minutes_until(alarmAt) >= 0 && days_until(alarmAt) >= 0 && days_until(alarmAt) <= 1 && num(date(alarmAt, 'HH')) < 12",
     "alarmTime": "=config.time_format == '24' ? date(alarmAt, 'HH:mm') : config.time_format == '12' ? date(alarmAt, 'h:mm a') : time(alarmAt)",
     "weatherReady": "=entity != null && !entity.unavailable && entity.attributes.temperature != null",
     "weatherUnit": "=entity.attributes.temperature_unit ?? '°'"

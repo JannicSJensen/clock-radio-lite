@@ -96,11 +96,6 @@ class PluginTests(unittest.TestCase):
         card = json.loads((ROOT / "assets/cards/wide-clock.json").read_text())
         self.assertEqual(card["view_box"], [960, 480])
         self.assertEqual(card["fit"], "contain")
-        self.assertEqual(card["let"]["alarmAt"], "=state(config.alarm_entity)")
-        self.assertIn("date(alarmAt, 'yyyy-MM-dd') != ''", card["let"]["alarmReady"])
-        self.assertIn("minutes_until(alarmAt) >= 0", card["let"]["alarmReady"])
-        alarm_ops = [op for op in card["ops"] if op.get("visible") == "=alarmReady"]
-        self.assertEqual({op["type"] for op in alarm_ops}, {"text", "icon"})
         weather_ops = [op for op in card["ops"] if op.get("visible") == "=!analog && weatherReady"]
         self.assertEqual(len(weather_ops), 1)
         self.assertIn("entity.attributes.temperature", weather_ops[0]["text"])
@@ -109,6 +104,26 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(settings["entity"]["domains"], ["weather"])
         self.assertEqual(settings["alarm_entity"]["domains"], ["sensor"])
         self.assertEqual({o["value"] for o in settings["face"]["options"]}, {"analog", "digital"})
+
+    def test_all_clock_cards_support_morning_alarm_indicator(self):
+        definitions = {card["key"]: card for card in self.manifest["dashboard"]["cards"]}
+        rules = []
+        for key in ("standby", "clock", "wide-clock"):
+            with self.subTest(card=key):
+                settings = {setting["key"]: setting for setting in definitions[key]["settings"]}
+                self.assertEqual(settings["alarm_entity"]["domains"], ["sensor"])
+                card = json.loads((ROOT / "assets" / definitions[key]["template"]).read_text())
+                self.assertEqual(card["let"]["alarmAt"], "=state(config.alarm_entity)")
+                ready = card["let"]["alarmReady"]
+                rules.append(ready)
+                self.assertIn("date(alarmAt, 'yyyy-MM-dd') != ''", ready)
+                self.assertIn("minutes_until(alarmAt) >= 0", ready)
+                self.assertIn("days_until(alarmAt) <= 1", ready)
+                self.assertIn("num(date(alarmAt, 'HH')) < 12", ready)
+                ops = [op for op in card["ops"] if op.get("visible") == "=alarmReady"]
+                self.assertEqual({op["type"] for op in ops}, {"text", "icon"})
+                self.assertEqual(next(op for op in ops if op["type"] == "text")["text"], "=alarmTime")
+        self.assertEqual(len(set(rules)), 1)
 
     def test_clock_time_format_defaults_and_overrides(self):
         definitions = {card["key"]: card for card in self.manifest["dashboard"]["cards"]}

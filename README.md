@@ -23,14 +23,14 @@ may differ. Clock and widget pages can be combined independently.
 
 ### Full-screen Clock view
 
-These previews approximate the larger layout on an 8:5 screen. The dots are
-illustrative; swipe below them to change dashboard views.
+These previews approximate the larger layout on an 8:5 screen with an example
+morning alarm. The dots are illustrative; swipe below them to change views.
 
 | Clock | Preview |
 | --- | --- |
-| Full Analog | ![Full-screen analog clock without a widget](docs/screenshots/full-analog.png) |
-| Full Digital | ![Full-screen digital clock without a widget](docs/screenshots/full-digital.png) |
-| Full Square Digital | ![Full-screen square digital clock without a widget](docs/screenshots/full-square-digital.png) |
+| Full Analog | ![Full-screen analog clock with example next alarm](docs/screenshots/full-analog.png) |
+| Full Digital | ![Full-screen digital clock with example next alarm](docs/screenshots/full-digital.png) |
+| Full Square Digital | ![Full-screen square digital clock with example next alarm](docs/screenshots/full-square-digital.png) |
 | Wide Analog | ![Wide analog clock with date and example next alarm](docs/screenshots/wide-analog.png) |
 | Wide Digital | ![Wide digital clock with date and example weather and next alarm](docs/screenshots/wide-digital.png) |
 
@@ -83,23 +83,25 @@ analog clock and Sunday-first calendar. Set both cards to **Red night** for red 
 time, or leave them scheduled for red from 22:00 to 07:00. The
 **Full-screen Clock** view has its own swipe section for the full analog,
 full digital, square digital, wide analog and wide digital faces. The wide
-faces show the date and can also show the next alarm; wide digital can show
-the current temperature.
+faces show the date; wide digital can also show the current temperature.
 
-For either wide face, edit its page in the Full-screen Clock Swipe card and
-select **Next alarm timestamp sensor** to show the next alarm. Kiosk Satellite
-does not expose its native alarms directly to plugin cards: use the kiosk's
-Home Assistant ESPHome **Next alarm** sensor, which can include Android alarms
-from other apps. The alarm is hidden when the sensor is missing, unavailable,
-invalid or in the past. Set **Weather entity** on Wide Digital to show its
-current temperature. Both fields are optional; the previews show example data.
+To show the next morning alarm on each full-screen face, edit each page in
+the Full-screen Clock Swipe card and select its **Next alarm timestamp
+sensor**. Kiosk Satellite does not expose its native alarms directly to
+plugin cards: use the kiosk's Home Assistant ESPHome **Next alarm** sensor,
+which can include Android alarms from other apps. The icon and time appear
+when that next alarm is upcoming and falls before noon today or tomorrow.
+They are hidden if it is missing, unavailable, invalid, in the past or at
+another time. The sensor only reports the next alarm overall, so an earlier
+afternoon or evening alarm can hide a later morning alarm. Set **Weather
+entity** on Wide Digital to show its current temperature.
 
 Clock cards default to **24-hour** time. **Time format** can also be set to
 **12-hour** or **Automatic (device)** on each clock page; Automatic follows
 Android's device time format, not Kiosk Satellite's separate clock or alarm
 settings. Existing pages with an explicitly saved time format keep it. If a
 clock still shows AM/PM after updating, edit that page and select **24-hour**.
-The same setting controls the wide clocks' next-alarm time.
+The same setting controls the next-alarm time.
 
 To show local conditions, edit the **Weather** page in the right Swipe card
 and set **Weather entity**. It shows the current conditions
@@ -151,7 +153,7 @@ and media data for its own cards.
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.16.1`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.17.0`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

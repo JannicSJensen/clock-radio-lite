@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "clock-radio-lite",
   "name": "Clock Radio Lite",
-  "version": "0.16.1",
+  "version": "0.17.0",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.30",
   "description": "Clock Radio-inspired native clock faces and calendar with the original colors.",
@@ -107,7 +107,8 @@
               { "value": "24", "label": "24-hour" }
             ]
           },
-          { "key": "seconds", "type": "switch", "name": "Show seconds", "default": true }
+          { "key": "seconds", "type": "switch", "name": "Show seconds", "default": true },
+          { "key": "alarm_entity", "type": "entity", "name": "Next alarm timestamp sensor", "domains": ["sensor"] }
         ]
       },
       {
@@ -211,7 +212,8 @@
             "type": "switch",
             "name": "Show seconds",
             "default": true
-          }
+          },
+          { "key": "alarm_entity", "type": "entity", "name": "Next alarm timestamp sensor", "domains": ["sensor"] }
         ]
       }
     ]

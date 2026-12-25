@@ -23,6 +23,9 @@
     "leap": "=now.year % 4 == 0 && (now.year % 100 != 0 || now.year % 400 == 0)",
     "monthDays": "=[31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][now.month - 1]",
     "clockTime": "=config.time_format == '24' ? date(now, 'HH:mm') : config.time_format == '12' ? date(now, 'h:mm a') : time(now)",
+    "alarmAt": "=state(config.alarm_entity)",
+    "alarmReady": "=alarmAt != null && date(alarmAt, 'yyyy-MM-dd') != '' && minutes_until(alarmAt) >= 0 && days_until(alarmAt) >= 0 && days_until(alarmAt) <= 1 && num(date(alarmAt, 'HH')) < 12",
+    "alarmTime": "=config.time_format == '24' ? date(alarmAt, 'HH:mm') : config.time_format == '12' ? date(alarmAt, 'h:mm a') : time(alarmAt)",
     "today": "=date(now, 'yyyy-MM-dd')",
     "weatherReady": "=widget == 'weather' && entity != null && !entity.unavailable",
     "weatherName": "=entity.attributes.friendly_name ?? entity.name",
@@ -122,6 +125,8 @@
     { "type": "text", "x": "=center", "y": 260, "align": "center", "baseline": "middle", "size": "=full ? (len(clockTime) > 5 ? 100 : 150) : (len(clockTime) > 5 ? 66 : 91)", "weight": "bold", "fill": "=primary", "text": "=clockTime", "visible": "=digital && !square" },
     { "type": "text", "x": "=center", "y": "=full ? 356 : 330", "align": "center", "baseline": "middle", "size": 30, "weight": "medium", "fill": "=secondColor", "text": "=pad(seconds, 2)", "visible": "=digital && !square && config.seconds" },
     { "type": "text", "x": "=center", "y": 275, "align": "center", "baseline": "middle", "size": "=len(clockTime) > 5 ? 78 : 112", "weight": "bold", "fill": "=primary", "text": "=clockTime", "visible": "=square" },
+    { "type": "icon", "cx": "=center - 235", "cy": 35, "size": 25, "fill": "=secondColor", "icon": "mdi:alarm", "visible": "=alarmReady" },
+    { "type": "text", "x": "=center - 216", "y": 35, "baseline": "middle", "size": 24, "weight": "semibold", "fill": "=primary", "text": "=alarmTime", "visible": "=alarmReady" },
     { "type": "text", "x": 598, "y": "=compact ? 228 : 28", "size": "=compact ? 26 : 44", "weight": "semibold", "fill": "=accent", "text": "=upper(date(now, 'MMMM'))", "visible": "=calendar" },
     {
       "type": "repeat",
