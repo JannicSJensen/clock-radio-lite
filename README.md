@@ -94,6 +94,13 @@ from other apps. The alarm is hidden when the sensor is missing, unavailable,
 invalid or in the past. Set **Weather entity** on Wide Digital to show its
 current temperature. Both fields are optional; the previews show example data.
 
+Clock cards default to **24-hour** time. **Time format** can also be set to
+**12-hour** or **Automatic (device)** on each clock page; Automatic follows
+Android's device time format, not Kiosk Satellite's separate clock or alarm
+settings. Existing pages with an explicitly saved time format keep it. If a
+clock still shows AM/PM after updating, edit that page and select **24-hour**.
+The same setting controls the wide clocks' next-alarm time.
+
 To show local conditions, edit the **Weather** page in the right Swipe card
 and set **Weather entity**. It shows the current conditions
 and today's high and low when the entity provides a daily forecast. Without a
@@ -144,7 +151,7 @@ and media data for its own cards.
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.16.0`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.16.1`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

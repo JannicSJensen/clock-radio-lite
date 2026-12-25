@@ -14,12 +14,12 @@
         "loop": true,
         "grid_options": { "columns": 12, "rows": 10 },
         "cards": [
-          { "type": "plugin:clock-radio-lite/clock", "name": "Analog", "face": "analog", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 10 } },
-          { "type": "plugin:clock-radio-lite/clock", "name": "Round Analog", "face": "analog-round", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 10 } },
-          { "type": "plugin:clock-radio-lite/clock", "name": "Digital", "face": "digital", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 10 } },
-          { "type": "plugin:clock-radio-lite/clock", "name": "Square Digital", "face": "digital-square", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 10 } },
-          { "type": "plugin:clock-radio-lite/clock", "name": "Full Analog", "face": "full-analog", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 10 } },
-          { "type": "plugin:clock-radio-lite/clock", "name": "Full Digital", "face": "full-digital", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 10 } }
+          { "type": "plugin:clock-radio-lite/clock", "name": "Analog", "face": "analog", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 10 } },
+          { "type": "plugin:clock-radio-lite/clock", "name": "Round Analog", "face": "analog-round", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 10 } },
+          { "type": "plugin:clock-radio-lite/clock", "name": "Digital", "face": "digital", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 10 } },
+          { "type": "plugin:clock-radio-lite/clock", "name": "Square Digital", "face": "digital-square", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 10 } },
+          { "type": "plugin:clock-radio-lite/clock", "name": "Full Analog", "face": "full-analog", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 10 } },
+          { "type": "plugin:clock-radio-lite/clock", "name": "Full Digital", "face": "full-digital", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 10 } }
         ]
       }, { "type": "separator", "separator_style": "space", "height": 40 }] }, { "cards": [{
         "type": "swipe",
@@ -48,11 +48,11 @@
         "loop": true,
         "grid_options": { "columns": 12, "rows": 12 },
         "cards": [
-          { "type": "plugin:clock-radio-lite/clock", "name": "Full Analog", "face": "full-analog", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 12 } },
-          { "type": "plugin:clock-radio-lite/clock", "name": "Full Digital", "face": "full-digital", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 12 } },
-          { "type": "plugin:clock-radio-lite/clock", "name": "Full Square Digital", "face": "digital-square", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 12 } },
-          { "type": "plugin:clock-radio-lite/wide-clock", "name": "Wide Analog", "face": "analog", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 12 } },
-          { "type": "plugin:clock-radio-lite/wide-clock", "name": "Wide Digital", "face": "digital", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 12 } }
+          { "type": "plugin:clock-radio-lite/clock", "name": "Full Analog", "face": "full-analog", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 12 } },
+          { "type": "plugin:clock-radio-lite/clock", "name": "Full Digital", "face": "full-digital", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 12 } },
+          { "type": "plugin:clock-radio-lite/clock", "name": "Full Square Digital", "face": "digital-square", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 12 } },
+          { "type": "plugin:clock-radio-lite/wide-clock", "name": "Wide Analog", "face": "analog", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 12 } },
+          { "type": "plugin:clock-radio-lite/wide-clock", "name": "Wide Digital", "face": "digital", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 12 } }
         ]
       }, { "type": "separator", "separator_style": "space", "height": 24 }] }]
     }

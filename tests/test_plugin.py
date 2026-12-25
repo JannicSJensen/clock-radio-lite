@@ -55,6 +55,8 @@ class PluginTests(unittest.TestCase):
                     self.assertEqual(card["type"], f"plugin:clock-radio-lite/{key}")
                     self.assertEqual(card["grid_options"], swipe["grid_options"])
                     self.assertNotIn("hold_action", card)
+                    if key == "clock":
+                        self.assertEqual(card["time_format"], "24")
                     for option_field in (field, "palette"):
                         self.assertIn(card[option_field],
                                       {option["value"] for option in settings[option_field]["options"]})
@@ -86,6 +88,7 @@ class PluginTests(unittest.TestCase):
             with self.subTest(face=card["face"]):
                 self.assertEqual(card["grid_options"], swipe["grid_options"])
                 self.assertEqual(card["palette"], "scheduled")
+                self.assertEqual(card["time_format"], "24")
         self.assertEqual(view["sections"][0]["cards"][1],
                          {"type": "separator", "separator_style": "space", "height": 24})
 
@@ -106,6 +109,24 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(settings["entity"]["domains"], ["weather"])
         self.assertEqual(settings["alarm_entity"]["domains"], ["sensor"])
         self.assertEqual({o["value"] for o in settings["face"]["options"]}, {"analog", "digital"})
+
+    def test_clock_time_format_defaults_and_overrides(self):
+        definitions = {card["key"]: card for card in self.manifest["dashboard"]["cards"]}
+        for key in ("standby", "clock", "wide-clock"):
+            with self.subTest(card=key):
+                settings = {setting["key"]: setting for setting in definitions[key]["settings"]}
+                setting = settings["time_format"]
+                self.assertEqual(setting["default"], "24")
+                self.assertEqual({option["value"] for option in setting["options"]},
+                                 {"automatic", "12", "24"})
+                template = json.loads((ROOT / "assets" / definitions[key]["template"]).read_text())
+                expression = template["let"]["clockTime"]
+                self.assertIn("config.time_format == '24' ? date(now, 'HH:mm')", expression)
+                self.assertIn("config.time_format == '12' ? date(now, 'h:mm a') : time(now)", expression)
+        wide = json.loads((ROOT / "assets/cards/wide-clock.json").read_text())
+        self.assertIn("config.time_format == '24' ? date(alarmAt, 'HH:mm')", wide["let"]["alarmTime"])
+        self.assertIn("config.time_format == '12' ? date(alarmAt, 'h:mm a') : time(alarmAt)",
+                      wide["let"]["alarmTime"])
 
     def test_compact_calendar_starts_on_sunday(self):
         source = json.loads((ROOT / "assets/cards/standby.json").read_text())

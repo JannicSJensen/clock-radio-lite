@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "clock-radio-lite",
   "name": "Clock Radio Lite",
-  "version": "0.16.0",
+  "version": "0.16.1",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.30",
   "description": "Clock Radio-inspired native clock faces and calendar with the original colors.",
@@ -50,9 +50,9 @@
             ]
           },
           {
-            "key": "time_format", "type": "select", "name": "Time format", "default": "automatic",
+            "key": "time_format", "type": "select", "name": "Time format", "default": "24",
             "options": [
-              { "value": "automatic", "label": "Automatic" },
+              { "value": "automatic", "label": "Automatic (device)" },
               { "value": "12", "label": "12-hour" },
               { "value": "24", "label": "24-hour" }
             ]
@@ -100,9 +100,9 @@
             ]
           },
           {
-            "key": "time_format", "type": "select", "name": "Time format", "default": "automatic",
+            "key": "time_format", "type": "select", "name": "Time format", "default": "24",
             "options": [
-              { "value": "automatic", "label": "Automatic" },
+              { "value": "automatic", "label": "Automatic (device)" },
               { "value": "12", "label": "12-hour" },
               { "value": "24", "label": "24-hour" }
             ]
@@ -199,9 +199,9 @@
             "key": "time_format",
             "type": "select",
             "name": "Time format",
-            "default": "automatic",
+            "default": "24",
             "options": [
-              { "value": "automatic", "label": "Automatic" },
+              { "value": "automatic", "label": "Automatic (device)" },
               { "value": "12", "label": "12-hour" },
               { "value": "24", "label": "24-hour" }
             ]

@@ -51,6 +51,7 @@
                     "name": "Analog",
                     "face": "analog",
                     "palette": "scheduled",
+                    "time_format": "24",
                     "grid_options": {
                       "columns": 12,
                       "rows": 10
@@ -61,6 +62,7 @@
                     "name": "Round Analog",
                     "face": "analog-round",
                     "palette": "scheduled",
+                    "time_format": "24",
                     "grid_options": {
                       "columns": 12,
                       "rows": 10
@@ -71,6 +73,7 @@
                     "name": "Digital",
                     "face": "digital",
                     "palette": "scheduled",
+                    "time_format": "24",
                     "grid_options": {
                       "columns": 12,
                       "rows": 10
@@ -81,6 +84,7 @@
                     "name": "Square Digital",
                     "face": "digital-square",
                     "palette": "scheduled",
+                    "time_format": "24",
                     "grid_options": {
                       "columns": 12,
                       "rows": 10
@@ -91,6 +95,7 @@
                     "name": "Full Analog",
                     "face": "full-analog",
                     "palette": "scheduled",
+                    "time_format": "24",
                     "grid_options": {
                       "columns": 12,
                       "rows": 10
@@ -101,6 +106,7 @@
                     "name": "Full Digital",
                     "face": "full-digital",
                     "palette": "scheduled",
+                    "time_format": "24",
                     "grid_options": {
                       "columns": 12,
                       "rows": 10
@@ -223,6 +229,7 @@
                     "name": "Full Analog",
                     "face": "full-analog",
                     "palette": "scheduled",
+                    "time_format": "24",
                     "grid_options": {
                       "columns": 12,
                       "rows": 12
@@ -233,6 +240,7 @@
                     "name": "Full Digital",
                     "face": "full-digital",
                     "palette": "scheduled",
+                    "time_format": "24",
                     "grid_options": {
                       "columns": 12,
                       "rows": 12
@@ -243,6 +251,7 @@
                     "name": "Full Square Digital",
                     "face": "digital-square",
                     "palette": "scheduled",
+                    "time_format": "24",
                     "grid_options": {
                       "columns": 12,
                       "rows": 12
@@ -253,6 +262,7 @@
                     "name": "Wide Analog",
                     "face": "analog",
                     "palette": "scheduled",
+                    "time_format": "24",
                     "grid_options": {
                       "columns": 12,
                       "rows": 12
@@ -263,6 +273,7 @@
                     "name": "Wide Digital",
                     "face": "digital",
                     "palette": "scheduled",
+                    "time_format": "24",
                     "grid_options": {
                       "columns": 12,
                       "rows": 12

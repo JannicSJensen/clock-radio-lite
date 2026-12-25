@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.1
+
+- Default clock cards and new template pages to 24-hour time, independently
+  of Android's device time format.
+
 ## 0.16.0
 
 - Remove the Alarms and Music Player views from newly created dashboards;
