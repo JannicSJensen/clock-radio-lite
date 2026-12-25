@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.1
+
+- Remove the Clock view's extra top margin to improve positioning on Echo Show 5.
+
 ## 0.18.0
 
 - Add a full-screen Green Analog face with oversized numerals, a date,

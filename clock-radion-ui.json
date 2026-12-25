@@ -28,7 +28,7 @@
         "icon": "mdi:clock-outline",
         "max_columns": 2,
         "margins": {
-          "top": 64
+          "top": 0
         },
         "background": {
           "type": "color",

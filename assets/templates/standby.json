@@ -6,7 +6,7 @@
       "title": "Clock",
       "icon": "mdi:clock-outline",
       "max_columns": 2,
-      "margins": { "top": 64 },
+      "margins": { "top": 0 },
       "background": { "type": "color", "color": "#000000" },
       "sections": [{ "cards": [{
         "type": "swipe",

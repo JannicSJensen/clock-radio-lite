@@ -129,10 +129,11 @@ differs; very wide or tall screens may crop parts of the face.
 On narrow screens KS may stack the Clock view's sections; adjust the view's
 column widths if needed.
 
-The Clock view has a 64 px top margin to move the layout toward the center on
-an Echo Show 8. Adjust **View settings > Margins > Top** for your screen; this
-is a fixed offset, not automatic vertical centering. On smaller screens, reduce
-it if the cards or swipe area no longer fit.
+The Clock view has no extra top margin by default, to improve positioning on
+Echo Show 5. Existing dashboards retain their previous margin: open the Clock
+view's **View settings > Margins > Top** and change it from 64 to 0.
+Adjust this fixed offset as needed for your screen; it does not automatically
+center the layout.
 
 Most faces use the original app's black background, white numerals and hands,
 orange seconds hand, red date/calendar accents, and dim weekend days. Clock
@@ -160,7 +161,7 @@ and media data for its own cards.
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.0`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.1`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit
