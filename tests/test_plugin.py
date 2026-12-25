@@ -75,11 +75,13 @@ class PluginTests(unittest.TestCase):
         self.assertTrue(swipe["loop"] and swipe["show_dots"])
         self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": 9})
         self.assertEqual({card["face"] for card in swipe["cards"]},
-                         {"full-analog", "full-digital"})
+                         {"full-analog", "full-digital", "digital-square"})
+        self.assertEqual(len(swipe["cards"]), 3)
         for card in swipe["cards"]:
             with self.subTest(face=card["face"]):
                 self.assertEqual(card["type"], "plugin:clock-radio-lite/clock")
                 self.assertEqual(card["grid_options"], swipe["grid_options"])
+                self.assertEqual(card["palette"], "scheduled")
         self.assertEqual(view["sections"][0]["cards"][1],
                          {"type": "separator", "separator_style": "space", "height": 40})
 

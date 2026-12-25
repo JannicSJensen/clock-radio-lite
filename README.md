@@ -63,8 +63,8 @@ with a calendar, date and calendar, date, large date, weather or an empty widget
 Choose **Square Digital** and **Large Date** for the rounded-square seconds
 ring and large centered date. Set both cards to **Red night** for red at any
 time, or leave them scheduled for red from 22:00 to 07:00. The
-**Full-screen Clock** view has its own swipe section for the full analog and
-full digital faces, filling the view without a widget or date overlay.
+**Full-screen Clock** view has its own swipe section for the full analog,
+full digital and square digital faces, without a widget or date overlay.
 
 To show local conditions, edit the **Weather** page in the right Swipe card
 and set **Weather entity**. It shows the current conditions
@@ -137,7 +137,7 @@ entity from Home Assistant and handles calendar and media data for its own cards
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.12.0`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.13.0`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

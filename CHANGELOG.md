@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.0
+
+- Add Square Digital to the Full-screen Clock view.
+
 ## 0.12.0
 
 - Enlarge the Clock view's clock and widget swipe cards and adjust the top
