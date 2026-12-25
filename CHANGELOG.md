@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.2
+
+- Move the Clock view down toward the center on an Echo Show 8 with a
+  configurable top margin.
+
 ## 0.10.1
 
 - Remove the overlapping date from the full analog and digital clock faces.

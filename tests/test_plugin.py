@@ -32,6 +32,7 @@ class PluginTests(unittest.TestCase):
         self.assertEqual([view["path"] for view in views],
                          ["clock", "full-screen-clock", "alarms", "music"])
         self.assertEqual(views[0]["max_columns"], 2)
+        self.assertEqual(views[0]["margins"]["top"], 96)
         sections = views[0]["sections"]
         self.assertEqual(len(sections), 2)
         expected = [

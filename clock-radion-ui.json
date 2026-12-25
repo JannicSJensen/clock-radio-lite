@@ -27,6 +27,9 @@
         "title": "Clock",
         "icon": "mdi:clock-outline",
         "max_columns": 2,
+        "margins": {
+          "top": 96
+        },
         "background": {
           "type": "color",
           "color": "#000000"

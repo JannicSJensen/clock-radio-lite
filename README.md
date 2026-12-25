@@ -85,6 +85,11 @@ Swipe card and every page so the empty swipe areas below them remain visible.
 On narrow screens KS may stack the Clock view's sections; adjust the view's
 column widths if needed.
 
+The Clock view has a 96 px top margin to move the layout toward the center on
+an Echo Show 8. Adjust **View settings > Margins > Top** for your screen; this
+is a fixed offset, not automatic vertical centering. On smaller screens, reduce
+it if the cards or swipe area no longer fit.
+
 The faces use the original app's black background, white numerals and hands,
 orange seconds hand, red date/calendar accents, and dim weekend days. Clock
 and calendar follow the kiosk's local time. The KS **Clock Radio StandBy**
@@ -126,7 +131,7 @@ entity from Home Assistant and handles calendar and media data for its own cards
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.10.1`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.10.2`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit
