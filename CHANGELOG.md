@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.0
+
+- Enlarge the Clock view's clock and widget swipe cards and adjust the top
+  margin to keep them near the center on an Echo Show 8.
+
 ## 0.11.0
 
 - Add a square digital clock with a seconds ring and a centered large-date

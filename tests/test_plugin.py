@@ -32,7 +32,7 @@ class PluginTests(unittest.TestCase):
         self.assertEqual([view["path"] for view in views],
                          ["clock", "full-screen-clock", "alarms", "music"])
         self.assertEqual(views[0]["max_columns"], 2)
-        self.assertEqual(views[0]["margins"]["top"], 96)
+        self.assertEqual(views[0]["margins"]["top"], 64)
         sections = views[0]["sections"]
         self.assertEqual(len(sections), 2)
         expected = [
@@ -44,7 +44,8 @@ class PluginTests(unittest.TestCase):
             swipe = section["cards"][0]
             self.assertEqual(swipe["type"], "swipe")
             self.assertTrue(swipe["loop"] and swipe["show_dots"])
-            self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": 9})
+            self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": 10})
+            self.assertEqual(definitions[key]["size"], swipe["grid_options"])
             cards = swipe["cards"]
             self.assertEqual(len(cards), len(values))
             self.assertEqual({card[field] for card in cards}, values)

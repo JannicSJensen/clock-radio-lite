@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "clock-radio-lite",
   "name": "Clock Radio Lite",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.30",
   "description": "Clock Radio-inspired native clock faces and calendar with the original colors.",
@@ -41,7 +41,7 @@
         "icon": "mdi:clock-outline",
         "group": "information",
         "template": "cards/clock.json",
-        "size": { "columns": 12, "rows": 9 },
+        "size": { "columns": 12, "rows": 10 },
         "settings": [
           {
             "key": "face", "type": "select", "name": "Clock face", "default": "analog",
@@ -80,7 +80,7 @@
         "icon": "mdi:calendar",
         "group": "information",
         "template": "cards/widget.json",
-        "size": { "columns": 12, "rows": 9 },
+        "size": { "columns": 12, "rows": 10 },
         "settings": [
           {
             "key": "widget", "type": "select", "name": "Clock widget", "default": "calendar",

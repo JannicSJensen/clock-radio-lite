@@ -85,13 +85,13 @@ editor. The new presets use **Clock colors > Red night (22:00 to 07:00)**, based
 on the kiosk's local time. Each card can also stay in **Day** or **Red night**.
 Existing cards without a color setting stay in Day mode.
 
-The clock and widget Swipe cards and their pages are nine rows tall, as are the
-full-screen clock pages. On a smaller screen, adjust the row count on each
+The Clock view's Swipe cards and their pages are ten rows tall; the full-screen
+clock pages are nine rows tall. On a smaller screen, adjust the row count on each
 Swipe card and every page so the empty swipe areas below them remain visible.
 On narrow screens KS may stack the Clock view's sections; adjust the view's
 column widths if needed.
 
-The Clock view has a 96 px top margin to move the layout toward the center on
+The Clock view has a 64 px top margin to move the layout toward the center on
 an Echo Show 8. Adjust **View settings > Margins > Top** for your screen; this
 is a fixed offset, not automatic vertical centering. On smaller screens, reduce
 it if the cards or swipe area no longer fit.
@@ -137,7 +137,7 @@ entity from Home Assistant and handles calendar and media data for its own cards
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.11.0`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.12.0`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit
