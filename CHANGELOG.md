@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.0
+
+- Add a square digital clock with a seconds ring and a centered large-date
+  widget, inspired by the original Clock Radio layout.
+
 ## 0.10.3
 
 - Add a shortcut from the Alarms view to KS's full alarm editor for choosing

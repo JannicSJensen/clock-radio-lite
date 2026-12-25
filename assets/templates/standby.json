@@ -17,6 +17,7 @@
           { "type": "plugin:clock-radio-lite/clock", "name": "Analog", "face": "analog", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
           { "type": "plugin:clock-radio-lite/clock", "name": "Round Analog", "face": "analog-round", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
           { "type": "plugin:clock-radio-lite/clock", "name": "Digital", "face": "digital", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
+          { "type": "plugin:clock-radio-lite/clock", "name": "Square Digital", "face": "digital-square", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
           { "type": "plugin:clock-radio-lite/clock", "name": "Full Analog", "face": "full-analog", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
           { "type": "plugin:clock-radio-lite/clock", "name": "Full Digital", "face": "full-digital", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } }
         ]
@@ -29,6 +30,7 @@
           { "type": "plugin:clock-radio-lite/widget", "name": "Calendar", "widget": "calendar", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
           { "type": "plugin:clock-radio-lite/widget", "name": "Date and calendar", "widget": "date-calendar", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
           { "type": "plugin:clock-radio-lite/widget", "name": "Date", "widget": "date", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
+          { "type": "plugin:clock-radio-lite/widget", "name": "Large Date", "widget": "large-date", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
           { "type": "plugin:clock-radio-lite/widget", "name": "Weather", "widget": "weather", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
           { "type": "plugin:clock-radio-lite/widget", "name": "No widget", "widget": "none", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } }
         ]

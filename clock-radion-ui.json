@@ -78,6 +78,16 @@
                   },
                   {
                     "type": "plugin:clock-radio-lite/clock",
+                    "name": "Square Digital",
+                    "face": "digital-square",
+                    "palette": "scheduled",
+                    "grid_options": {
+                      "columns": 12,
+                      "rows": 9
+                    }
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/clock",
                     "name": "Full Analog",
                     "face": "full-analog",
                     "palette": "scheduled",
@@ -140,6 +150,16 @@
                     "type": "plugin:clock-radio-lite/widget",
                     "name": "Date",
                     "widget": "date",
+                    "palette": "scheduled",
+                    "grid_options": {
+                      "columns": 12,
+                      "rows": 9
+                    }
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/widget",
+                    "name": "Large Date",
+                    "widget": "large-date",
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,

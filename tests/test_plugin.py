@@ -36,8 +36,8 @@ class PluginTests(unittest.TestCase):
         sections = views[0]["sections"]
         self.assertEqual(len(sections), 2)
         expected = [
-            ("clock", "face", {"analog", "analog-round", "digital", "full-analog", "full-digital"}),
-            ("widget", "widget", {"calendar", "date-calendar", "date", "weather", "none"}),
+            ("clock", "face", {"analog", "analog-round", "digital", "digital-square", "full-analog", "full-digital"}),
+            ("widget", "widget", {"calendar", "date-calendar", "date", "large-date", "weather", "none"}),
         ]
         for section, (key, field, values) in zip(sections, expected):
             self.assertEqual(len(section["cards"]), 2)
@@ -130,6 +130,31 @@ class PluginTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertEqual(json.loads((ROOT / "assets/cards" / name).read_text()), card)
                 self.assertEqual(card["view_box"], [550, 550])
+
+    def test_square_digital_and_large_date_render_independently(self):
+        cards = split_cards()
+        clock = cards["clock.json"]
+        square_ring = next(op for op in clock["ops"] if op.get("visible") == "=square" and op["type"] == "repeat")
+        self.assertEqual(square_ring["items"], list(range(60)))
+        line = square_ring["ops"][0]["ops"][0]
+        self.assertIn("item <= seconds", line["stroke"])
+        self.assertIn("config.seconds", line["stroke"])
+        square_time = next(op for op in clock["ops"] if op.get("visible") == "=square" and op["type"] == "text")
+        self.assertEqual(square_time["text"], "=clockTime")
+        self.assertEqual(square_time["size"], "=len(clockTime) > 5 ? 78 : 112")
+        widget = cards["widget.json"]["ops"][1]["ops"]
+        date = [op for op in widget if op.get("visible") == "=widget == 'large-date'"]
+        self.assertEqual([op["text"] for op in date],
+                         ["=upper(date(now, 'EEEE'))", "=str(now.day)", "=date(now, 'MMMM yyyy')"])
+        self.assertTrue(all(op["align"] == "center" for op in date))
+        for key in ("clock", "standby"):
+            settings = next(card["settings"] for card in self.manifest["dashboard"]["cards"] if card["key"] == key)
+            face = next(setting for setting in settings if setting["key"] == "face")
+            self.assertIn("digital-square", {option["value"] for option in face["options"]})
+        for key in ("widget", "standby"):
+            settings = next(card["settings"] for card in self.manifest["dashboard"]["cards"] if card["key"] == key)
+            widget_setting = next(setting for setting in settings if setting["key"] == "widget")
+            self.assertIn("large-date", {option["value"] for option in widget_setting["options"]})
 
     def test_date_labels_are_confined_to_widget(self):
         source = json.loads((ROOT / "assets/cards/standby.json").read_text())

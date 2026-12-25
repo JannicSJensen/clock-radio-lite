@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "clock-radio-lite",
   "name": "Clock Radio Lite",
-  "version": "0.10.3",
+  "version": "0.11.0",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.30",
   "description": "Clock Radio-inspired native clock faces and calendar with the original colors.",
@@ -49,6 +49,7 @@
               { "value": "analog", "label": "Analog" },
               { "value": "analog-round", "label": "Analog, round" },
               { "value": "digital", "label": "Digital" },
+              { "value": "digital-square", "label": "Digital, square" },
               { "value": "full-analog", "label": "Full analog" },
               { "value": "full-digital", "label": "Full digital" }
             ]
@@ -87,6 +88,7 @@
               { "value": "calendar", "label": "Month calendar" },
               { "value": "date-calendar", "label": "Date and calendar" },
               { "value": "date", "label": "Date" },
+              { "value": "large-date", "label": "Large date" },
               { "value": "weather", "label": "Weather" },
               { "value": "none", "label": "No widget" }
             ]
@@ -120,6 +122,7 @@
               { "value": "analog", "label": "Analog" },
               { "value": "analog-round", "label": "Analog, round" },
               { "value": "digital", "label": "Digital" },
+              { "value": "digital-square", "label": "Digital, square" },
               { "value": "full-analog", "label": "Full-screen analog" },
               { "value": "full-digital", "label": "Full-screen digital" }
             ]
@@ -133,6 +136,7 @@
               { "value": "calendar", "label": "Month calendar" },
               { "value": "date-calendar", "label": "Date and calendar" },
               { "value": "date", "label": "Date" },
+              { "value": "large-date", "label": "Large date" },
               { "value": "weather", "label": "Weather" },
               { "value": "none", "label": "No widget" }
             ]

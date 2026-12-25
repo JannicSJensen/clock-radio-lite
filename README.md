@@ -57,9 +57,12 @@ updating the plugin alone does not change it.
 
 ## Clock views and settings
 
-The **Clock** view has two sections: five clock faces on the left and five
+The **Clock** view has two sections: six clock faces on the left and six
 widget choices on the right. Swipe either independently to combine any face
-with a calendar, date and calendar, date, weather or an empty widget. The
+with a calendar, date and calendar, date, large date, weather or an empty widget.
+Choose **Square Digital** and **Large Date** for the rounded-square seconds
+ring and large centered date. Set both cards to **Red night** for red at any
+time, or leave them scheduled for red from 22:00 to 07:00. The
 **Full-screen Clock** view has its own swipe section for the full analog and
 full digital faces, filling the view without a widget or date overlay.
 
@@ -134,7 +137,7 @@ entity from Home Assistant and handles calendar and media data for its own cards
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.10.3`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.11.0`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

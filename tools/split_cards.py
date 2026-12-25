@@ -18,7 +18,7 @@ def split_cards():
     clock["let"]["center"] = "=275"
     clock["ops"] = clock["ops"][:boundary]
     for op in clock["ops"]:
-        if op.get("text") == "=clockTime":
+        if op.get("text") == "=clockTime" and op.get("visible") == "=digital && !square":
             op["size"] = "=len(clockTime) > 5 ? 66 : 91"
 
     widget = copy.deepcopy(source)

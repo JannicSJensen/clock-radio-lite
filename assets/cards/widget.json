@@ -9,7 +9,8 @@
   "let": {
     "seconds": "=config.seconds ? now.second : 0",
     "full": "=config.face == 'full-analog' || config.face == 'full-digital'",
-    "digital": "=config.face == 'digital' || config.face == 'full-digital'",
+    "square": "=config.face == 'digital-square'",
+    "digital": "=config.face == 'digital' || config.face == 'full-digital' || square",
     "widget": "=config.widget",
     "center": "=widget == 'none' ? 570 : 275",
     "radius": "=config.face == 'analog-round' ? 215 : config.face == 'full-analog' ? 252 : 230",
@@ -179,6 +180,42 @@
           "fill": "=muted",
           "text": "=date(now, 'MMMM yyyy')",
           "visible": "=widget == 'date'"
+        },
+        {
+          "type": "text",
+          "x": 865,
+          "y": 105,
+          "align": "center",
+          "baseline": "middle",
+          "size": 52,
+          "weight": "bold",
+          "fill": "=accent",
+          "text": "=upper(date(now, 'EEEE'))",
+          "visible": "=widget == 'large-date'"
+        },
+        {
+          "type": "text",
+          "x": 865,
+          "y": 275,
+          "align": "center",
+          "baseline": "middle",
+          "size": 280,
+          "weight": "bold",
+          "fill": "=primary",
+          "text": "=str(now.day)",
+          "visible": "=widget == 'large-date'"
+        },
+        {
+          "type": "text",
+          "x": 865,
+          "y": 455,
+          "align": "center",
+          "baseline": "middle",
+          "size": 43,
+          "weight": "semibold",
+          "fill": "=muted",
+          "text": "=date(now, 'MMMM yyyy')",
+          "visible": "=widget == 'large-date'"
         },
         {
           "type": "text",
