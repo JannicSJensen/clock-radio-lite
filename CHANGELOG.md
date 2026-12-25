@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0
+
+- Replace the calendar and alarm shortcuts with Kiosk Satellite's live Time
+  Alarm list, including alarm controls. Requires Kiosk Satellite 2026.12.30.
+
 ## 0.9.2
 
 - Hide the dashboard close button in the import file and document how to hide
