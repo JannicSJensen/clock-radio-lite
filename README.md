@@ -21,7 +21,7 @@ Kiosk Satellite may render the fonts and layout differently.
 
 [![Install in Kiosk Satellite](https://kiosksatellite.com/img/badges/plugin-add.svg)](https://kiosksatellite.com/redirect/plugin/?repository=JannicSJensen/clock-radio-lite)
 
-Requires Kiosk Satellite **2026.12.17 or newer** and Android 7.0 or newer.
+Requires Kiosk Satellite **2026.12.30 or newer** and Android 7.0 or newer.
 
 1. In **Settings > Plugin Manager**, turn on **Enable Plugins**.
 2. Choose **Add plugin**, enter
@@ -37,6 +37,10 @@ Requires Kiosk Satellite **2026.12.17 or newer** and Android 7.0 or newer.
    clock or widget to switch between **Clock**, **Full-screen Clock**, **Alarms**
    and **Music**. On the other views, swipe outside controls. Swiping the clock
    or widget itself changes that section's pages instead.
+7. In the dashboard editor, open **Dashboard settings > Close button** and
+   turn off **Show close button**. This applies to every view. Kiosk Satellite
+   does not carry this setting over from templates; the import file already
+   has it turned off. Back still closes a dashboard opened over another page.
 
 If you installed the earlier developer ZIP, uninstall it before installing
 from GitHub: KS does not change a plugin's installation source in place.
@@ -62,12 +66,13 @@ full digital faces, filling the view without a widget.
 To show local conditions, edit the **Weather** page in the right Swipe card
 and set **Weather entity**. It shows the current conditions
 and today's high and low when the entity provides a daily forecast. Without a
-weather entity, the clock still works. The Alarms calendar follows KS
-**Settings > Calendar**; the media player follows the player selected in KS.
+weather entity, the clock still works. The media player follows the player
+selected in KS.
 
-The **Alarms** view opens KS's native alarm list or next alarm; those are not
-the Home Assistant-backed Clock Radio alarms. **Music Player** provides the
-native player and Music Library.
+The **Alarms** view displays the kiosk's built-in alarms, including disabled
+ones. Set and manage them directly in the Time Alarm card; these are not the
+Home Assistant-backed Clock Radio alarms. **Music Player** provides the native
+player and Music Library.
 
 You can still change any card's face, widget, time format and seconds in the
 editor. The new presets use **Clock colors > Red night (22:00 to 07:00)**, based
@@ -121,7 +126,7 @@ entity from Home Assistant and handles calendar and media data for its own cards
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.9.1`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.10.0`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit
@@ -136,4 +141,4 @@ After editing the combined vector card, regenerate the independent cards with
 `python3 tools/split_cards.py`.
 Creating a dashboard from the template is recommended. Designed against the
 [KS documentation](https://kiosksatellite.com/docs/native-dashboards/); layout,
-swiping and alarm shortcuts still need checking on the target kiosk.
+swiping and alarm controls still need checking on the target kiosk.

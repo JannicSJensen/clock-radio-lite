@@ -56,16 +56,10 @@
       "max_columns": 1,
       "sections": [{ "cards": [
         {
-          "type": "button", "name": "Manage alarms", "icon": "mdi:alarm", "color": "#FF9F0A",
-          "tap_action": { "action": "kiosk-action", "kiosk_action": { "type": "alarms" } },
-          "grid_options": { "columns": 6, "rows": 1 }
+          "type": "time-alarm", "title": "Alarms", "layout": "list",
+          "show_off": true, "color": "#FF9F0A"
         },
-        {
-          "type": "button", "name": "Next alarm", "icon": "mdi:alarm-check", "color": "#FF9F0A",
-          "tap_action": { "action": "kiosk-action", "kiosk_action": { "type": "alarm_next" } },
-          "grid_options": { "columns": 6, "rows": 1 }
-        },
-        { "type": "calendar", "layout": "up-next", "events": 2, "show_location": false }
+        { "type": "separator", "separator_style": "space", "height": 40 }
       ] }]
     },
     {

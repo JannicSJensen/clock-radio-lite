@@ -100,11 +100,12 @@ class PluginTests(unittest.TestCase):
 
         check_no_navigation(template)
         alarm_cards = views["alarms"]["sections"][0]["cards"]
-        self.assertEqual(
-            [card["tap_action"]["kiosk_action"]["type"] for card in alarm_cards[:2]],
-            ["alarms", "alarm_next"],
-        )
-        self.assertEqual(alarm_cards[2]["type"], "calendar")
+        self.assertEqual(alarm_cards[0]["type"], "time-alarm")
+        self.assertEqual(alarm_cards[0]["layout"], "list")
+        self.assertTrue(alarm_cards[0]["show_off"])
+        self.assertNotIn("alarms", alarm_cards[0])
+        self.assertEqual(alarm_cards[1],
+                         {"type": "separator", "separator_style": "space", "height": 40})
         music_cards = views["music"]["sections"][0]["cards"]
         self.assertEqual(music_cards[0]["tap_action"]["kiosk_action"]["type"], "music_library")
         self.assertEqual(music_cards[1]["type"], "mini-media-player")
@@ -129,6 +130,7 @@ class PluginTests(unittest.TestCase):
     def test_import_file_matches_the_plugin_template(self):
         imported = json.loads((ROOT / "clock-radion-ui.json").read_text())
         self.assertEqual(imported, export_dashboard())
+        self.assertIs(imported["dashboard"]["close_button"], False)
 
     def test_package_matches_review_manifest_and_checksum(self):
         package = build(ROOT, self.manifest["version"])
