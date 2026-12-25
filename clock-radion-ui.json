@@ -202,6 +202,10 @@
         "title": "Full-screen Clock",
         "icon": "mdi:clock-outline",
         "max_columns": 1,
+        "margins": {
+          "top": 0,
+          "bottom": 0
+        },
         "sections": [
           {
             "cards": [
@@ -211,7 +215,7 @@
                 "loop": true,
                 "grid_options": {
                   "columns": 12,
-                  "rows": 9
+                  "rows": 12
                 },
                 "cards": [
                   {
@@ -221,7 +225,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 9
+                      "rows": 12
                     }
                   },
                   {
@@ -231,7 +235,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 9
+                      "rows": 12
                     }
                   },
                   {
@@ -241,7 +245,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 9
+                      "rows": 12
                     }
                   }
                 ]
@@ -249,7 +253,7 @@
               {
                 "type": "separator",
                 "separator_style": "space",
-                "height": 40
+                "height": 24
               }
             ]
           }

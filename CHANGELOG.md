@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.0
+
+- Enlarge the Full-screen Clock view's three faces and reserve a smaller
+  swipe area below them for dashboard navigation.
+
 ## 0.13.0
 
 - Add Square Digital to the Full-screen Clock view.

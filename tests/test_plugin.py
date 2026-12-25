@@ -67,13 +67,14 @@ class PluginTests(unittest.TestCase):
         template = json.loads((ROOT / "assets/templates/standby.json").read_text())
         view = next(view for view in template["views"] if view["path"] == "full-screen-clock")
         self.assertEqual(view["max_columns"], 1)
+        self.assertEqual(view["margins"], {"top": 0, "bottom": 0})
         self.assertNotIn("header", view)
         self.assertEqual(len(view["sections"]), 1)
         self.assertEqual(len(view["sections"][0]["cards"]), 2)
         swipe = view["sections"][0]["cards"][0]
         self.assertEqual(swipe["type"], "swipe")
         self.assertTrue(swipe["loop"] and swipe["show_dots"])
-        self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": 9})
+        self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": 12})
         self.assertEqual({card["face"] for card in swipe["cards"]},
                          {"full-analog", "full-digital", "digital-square"})
         self.assertEqual(len(swipe["cards"]), 3)
@@ -83,7 +84,7 @@ class PluginTests(unittest.TestCase):
                 self.assertEqual(card["grid_options"], swipe["grid_options"])
                 self.assertEqual(card["palette"], "scheduled")
         self.assertEqual(view["sections"][0]["cards"][1],
-                         {"type": "separator", "separator_style": "space", "height": 40})
+                         {"type": "separator", "separator_style": "space", "height": 24})
 
     def test_views_use_swipe_navigation_and_keep_native_actions(self):
         template = json.loads((ROOT / "assets/templates/standby.json").read_text())

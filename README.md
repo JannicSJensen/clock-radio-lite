@@ -3,19 +3,33 @@
 A prototype native Kiosk Satellite bedside dashboard, separate from the
 Clock Radio app. This files-only plugin runs no executable plugin code.
 
-## Screenshots
+## Clock previews
 
-Browser previews of the earlier combined clock card. The new template uses
-separate clock and widget sections, so these do not show its swipe indicators.
-Kiosk Satellite may render the fonts and layout differently.
+These illustrative previews are generated from the current clock and widget
+vectors, not captured on a kiosk. Kiosk Satellite's fonts, sizing and layout
+may differ. Clock and widget pages can be combined independently.
 
-| Clock view | Preview |
+### Clock view with widgets
+
+| Clock and example widget | Preview |
 | --- | --- |
-| Analog | ![Analog clock with month calendar](docs/screenshots/analog-calendar.png) |
-| Analog, round | ![Round analog clock with month calendar](docs/screenshots/analog-round.png) |
-| Digital | ![Digital clock with month calendar](docs/screenshots/digital-calendar.png) |
-| Full-screen analog | ![Full-screen analog clock with date](docs/screenshots/full-analog.png) |
-| Full-screen digital | ![Full-screen digital clock with date](docs/screenshots/full-digital.png) |
+| Analog and Calendar | ![Analog clock with month calendar](docs/screenshots/analog-calendar.png) |
+| Round Analog and Date and calendar | ![Round analog clock with date and calendar](docs/screenshots/analog-round-date-calendar.png) |
+| Digital and Date | ![Digital clock with date](docs/screenshots/digital-date.png) |
+| Square Digital and Large Date | ![Square digital clock with large date](docs/screenshots/square-digital-date.png) |
+| Full Analog and Calendar | ![Full analog clock with month calendar](docs/screenshots/full-analog-widget.png) |
+| Full Digital and Calendar | ![Full digital clock with month calendar](docs/screenshots/full-digital-widget.png) |
+
+### Full-screen Clock view
+
+These previews approximate the larger layout on an 8:5 screen. The dots are
+illustrative; swipe below them to change dashboard views.
+
+| Clock | Preview |
+| --- | --- |
+| Full Analog | ![Full-screen analog clock without a widget](docs/screenshots/full-analog.png) |
+| Full Digital | ![Full-screen digital clock without a widget](docs/screenshots/full-digital.png) |
+| Full Square Digital | ![Full-screen square digital clock without a widget](docs/screenshots/full-square-digital.png) |
 
 ## Installation
 
@@ -85,9 +99,12 @@ editor. The new presets use **Clock colors > Red night (22:00 to 07:00)**, based
 on the kiosk's local time. Each card can also stay in **Day** or **Red night**.
 Existing cards without a color setting stay in Day mode.
 
-The Clock view's Swipe cards and their pages are ten rows tall; the full-screen
-clock pages are nine rows tall. On a smaller screen, adjust the row count on each
-Swipe card and every page so the empty swipe areas below them remain visible.
+The Clock view's Swipe cards and their pages are ten rows tall; the Full-screen
+Clock Swipe card and pages are twelve rows tall, with no top or bottom margin
+and a smaller navigation swipe area. On a smaller screen, reduce the row count
+on each Swipe card and every page so the empty swipe areas below them remain
+visible. A round clock fills the available height without stretching; it will
+not fill the width of a landscape display.
 On narrow screens KS may stack the Clock view's sections; adjust the view's
 column widths if needed.
 
@@ -137,7 +154,7 @@ entity from Home Assistant and handles calendar and media data for its own cards
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.13.0`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.14.0`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit
