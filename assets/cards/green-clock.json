@@ -1,8 +1,7 @@
 {
-  "type": "vector",
+  "type": "box",
   "shell": false,
-  "view_box": [960, 550],
-  "fit": "cover",
+  "fill": "=background",
   "let": {
     "seconds": "=config.seconds ? now.second : 0",
     "night": "=config.palette == 'night' || (config.palette == 'scheduled' && (now.hour >= 22 || now.hour < 7))",
@@ -13,8 +12,11 @@
     "alarmReady": "=alarmAt != null && date(alarmAt, 'yyyy-MM-dd') != '' && minutes_until(alarmAt) >= 0 && days_until(alarmAt) >= 0 && days_until(alarmAt) <= 1 && num(date(alarmAt, 'HH')) < 12",
     "alarmTime": "=config.time_format == '24' ? date(alarmAt, 'HH:mm') : config.time_format == '12' ? date(alarmAt, 'h:mm a') : time(alarmAt)"
   },
-  "ops": [
-    { "type": "rect", "x": 0, "y": 0, "w": 960, "h": 550, "fill": "=background" },
+  "child": {
+    "type": "vector",
+    "view_box": [960, 550],
+    "fit": "contain",
+    "ops": [
     { "type": "text", "x": 480, "y": 130, "align": "center", "baseline": "middle", "size": 280, "weight": "light", "font": "system", "fill": "=numerals", "text": "12" },
     { "type": "text", "x": 690, "y": 275, "align": "center", "baseline": "middle", "size": 280, "weight": "light", "font": "system", "fill": "=numerals", "text": "3" },
     { "type": "text", "x": 480, "y": 420, "align": "center", "baseline": "middle", "size": 280, "weight": "light", "font": "system", "fill": "=numerals", "text": "6" },
@@ -35,5 +37,6 @@
     { "type": "text", "x": 60, "y": 477, "baseline": "middle", "size": 27, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=date(now, 'EEE MMM') + ' ' + str(now.day)" },
     { "type": "icon", "cx": 750, "cy": 477, "size": 27, "fill": "=numerals", "icon": "mdi:alarm", "visible": "=alarmReady" },
     { "type": "text", "x": 772, "y": 477, "baseline": "middle", "size": 27, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=alarmTime", "visible": "=alarmReady" }
-  ]
+    ]
+  }
 }

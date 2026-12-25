@@ -221,7 +221,7 @@
                 "loop": true,
                 "grid_options": {
                   "columns": 12,
-                  "rows": 12
+                  "rows": 7
                 },
                 "cards": [
                   {
@@ -232,7 +232,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 12
+                      "rows": 7
                     }
                   },
                   {
@@ -243,7 +243,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 12
+                      "rows": 7
                     }
                   },
                   {
@@ -254,7 +254,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 12
+                      "rows": 7
                     }
                   },
                   {
@@ -265,7 +265,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 12
+                      "rows": 7
                     }
                   },
                   {
@@ -276,7 +276,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 12
+                      "rows": 7
                     }
                   },
                   {
@@ -286,7 +286,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 12
+                      "rows": 7
                     }
                   }
                 ]
@@ -294,7 +294,7 @@
               {
                 "type": "separator",
                 "separator_style": "space",
-                "height": 24
+                "height": 12
               }
             ]
           }

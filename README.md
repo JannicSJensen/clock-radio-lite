@@ -23,8 +23,9 @@ may differ. Clock and widget pages can be combined independently.
 
 ### Full-screen Clock view
 
-These previews approximate the larger layout on an 8:5 screen with an example
-morning alarm. The dots are illustrative; swipe below them to change views.
+These previews approximate the layout on a 960×480 Echo Show 5 at 195 dpi with
+an example morning alarm. The dots are illustrative; swipe below them to
+change views.
 
 | Clock | Preview |
 | --- | --- |
@@ -118,14 +119,14 @@ editor. The new presets use **Clock colors > Red night (22:00 to 07:00)**, based
 on the kiosk's local time. Each card can also stay in **Day** or **Red night**.
 Existing cards without a color setting stay in Day mode.
 
-The Clock view's Swipe cards and their pages are ten rows tall; the Full-screen
-Clock Swipe card and pages are twelve rows tall, with no top or bottom margin
-and a smaller navigation swipe area. On a smaller screen, reduce the row count
-on each Swipe card and every page so the empty swipe areas below them remain
-visible. A round clock fills the available height without stretching; it will
-not fill the width of a landscape display.
-Green Analog fills its card by cropping its edges when the aspect ratio
-differs; very wide or tall screens may crop parts of the face.
+The Clock view's Swipe cards and their pages are ten rows tall. The Full-screen
+Clock Swipe card and all six pages are seven rows tall, with a 12 px separator,
+to fit an Echo Show 5. Existing dashboards retain their old sizes: in the
+dashboard editor, set the Full-screen Clock Swipe card and **each of its six
+pages** to seven rows, and set the separator below it to 12 px. Adjust these
+sizes for other displays or UI scales, keeping the separator accessible for
+view navigation. The faces retain their proportions without cropping, so round
+clocks do not fill the width of a landscape display.
 On narrow screens KS may stack the Clock view's sections; adjust the view's
 column widths if needed.
 
@@ -161,7 +162,7 @@ and media data for its own cards.
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.1`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.2`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

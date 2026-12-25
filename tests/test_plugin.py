@@ -76,7 +76,7 @@ class PluginTests(unittest.TestCase):
         swipe = view["sections"][0]["cards"][0]
         self.assertEqual(swipe["type"], "swipe")
         self.assertTrue(swipe["loop"] and swipe["show_dots"])
-        self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": 12})
+        self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": 7})
         self.assertEqual({(card["type"], card.get("face")) for card in swipe["cards"]},
                          {("plugin:clock-radio-lite/clock", "full-analog"),
                           ("plugin:clock-radio-lite/clock", "full-digital"),
@@ -91,7 +91,11 @@ class PluginTests(unittest.TestCase):
                 self.assertEqual(card["palette"], "scheduled")
                 self.assertEqual(card["time_format"], "24")
         self.assertEqual(view["sections"][0]["cards"][1],
-                         {"type": "separator", "separator_style": "space", "height": 24})
+                         {"type": "separator", "separator_style": "space", "height": 12})
+        # KS compact grid: 48 dp rows and 6 dp gaps on a 960x480, 195 dpi panel.
+        rows = swipe["grid_options"]["rows"]
+        height = rows * 48 + (rows - 1) * 6 + 6 + view["sections"][0]["cards"][1]["height"]
+        self.assertLessEqual(height, 480 * 160 / 195)
 
     def test_wide_clock_uses_optional_live_weather_and_alarm(self):
         card = json.loads((ROOT / "assets/cards/wide-clock.json").read_text())
@@ -121,24 +125,28 @@ class PluginTests(unittest.TestCase):
                 self.assertIn("minutes_until(alarmAt) >= 0", ready)
                 self.assertIn("days_until(alarmAt) <= 1", ready)
                 self.assertIn("num(date(alarmAt, 'HH')) < 12", ready)
-                ops = [op for op in card["ops"] if op.get("visible") == "=alarmReady"]
+                vector = card["child"] if key == "green-clock" else card
+                ops = [op for op in vector["ops"] if op.get("visible") == "=alarmReady"]
                 self.assertEqual({op["type"] for op in ops}, {"text", "icon"})
                 self.assertEqual(next(op for op in ops if op["type"] == "text")["text"], "=alarmTime")
         self.assertEqual(len(set(rules)), 1)
 
     def test_green_clock_palette_hands_and_date(self):
         card = json.loads((ROOT / "assets/cards/green-clock.json").read_text())
-        self.assertEqual(card["fit"], "cover")
+        self.assertEqual(card["type"], "box")
+        self.assertEqual(card["fill"], "=background")
+        vector = card["child"]
+        self.assertEqual(vector["fit"], "contain")
         self.assertIn("now.hour >= 22 || now.hour < 7", card["let"]["night"])
         self.assertIn("'#000000'", card["let"]["background"])
         self.assertIn("'#9DBF83'", card["let"]["background"])
-        numerals = [op for op in card["ops"] if op.get("text") in ("12", "3", "6", "9")]
+        numerals = [op for op in vector["ops"] if op.get("text") in ("12", "3", "6", "9")]
         self.assertEqual([op["text"] for op in numerals], ["12", "3", "6", "9"])
         self.assertTrue(all(op["weight"] == "light" and op["fill"] == "=numerals" for op in numerals))
-        groups = [op for op in card["ops"] if op["type"] == "group"]
+        groups = [op for op in vector["ops"] if op["type"] == "group"]
         self.assertEqual(len(groups), 3)
         self.assertEqual(groups[-1]["visible"], "=config.seconds")
-        self.assertIn("date(now, 'EEE MMM')", json.dumps(card["ops"]))
+        self.assertIn("date(now, 'EEE MMM')", json.dumps(vector["ops"]))
         settings = next(c["settings"] for c in self.manifest["dashboard"]["cards"] if c["key"] == "green-clock")
         formats = next(s for s in settings if s["key"] == "time_format")
         self.assertEqual(formats["default"], "24")

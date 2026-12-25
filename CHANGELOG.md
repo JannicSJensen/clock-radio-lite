@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.2
+
+- Size all full-screen clock pages for the shorter Echo Show 5 display and
+  keep the Green Analog face visible without cropping.
+
 ## 0.18.1
 
 - Remove the Clock view's extra top margin to improve positioning on Echo Show 5.
