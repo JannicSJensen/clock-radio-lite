@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "clock-radio-lite",
   "name": "Clock Radio Lite",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.30",
   "description": "Clock Radio-inspired native clock faces and calendar with the original colors.",
@@ -25,6 +25,35 @@
       }
     ],
     "cards": [
+      {
+        "key": "green-clock",
+        "name": "Clock Radio green analog",
+        "description": "A full-screen analog clock with oversized numerals and optional morning alarm.",
+        "icon": "mdi:clock-outline",
+        "group": "information",
+        "template": "cards/green-clock.json",
+        "size": { "columns": 12, "rows": 12 },
+        "settings": [
+          {
+            "key": "palette", "type": "select", "name": "Clock colors", "default": "day",
+            "options": [
+              { "value": "day", "label": "Green day" },
+              { "value": "night", "label": "Red night" },
+              { "value": "scheduled", "label": "Red night (22:00 to 07:00)" }
+            ]
+          },
+          {
+            "key": "time_format", "type": "select", "name": "Time format", "default": "24",
+            "options": [
+              { "value": "automatic", "label": "Automatic (device)" },
+              { "value": "12", "label": "12-hour" },
+              { "value": "24", "label": "24-hour" }
+            ]
+          },
+          { "key": "seconds", "type": "switch", "name": "Show seconds", "default": true },
+          { "key": "alarm_entity", "type": "entity", "name": "Next alarm timestamp sensor", "domains": ["sensor"] }
+        ]
+      },
       {
         "key": "wide-clock",
         "name": "Clock Radio wide clock",

@@ -278,6 +278,16 @@
                       "columns": 12,
                       "rows": 12
                     }
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/green-clock",
+                    "name": "Green Analog",
+                    "palette": "scheduled",
+                    "time_format": "24",
+                    "grid_options": {
+                      "columns": 12,
+                      "rows": 12
+                    }
                   }
                 ]
               },

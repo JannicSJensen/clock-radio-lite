@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.0
+
+- Add a full-screen Green Analog face with oversized numerals, a date,
+  optional seconds and next-morning alarm, and a red night palette.
+
 ## 0.17.0
 
 - Add an optional morning alarm indicator to all full-screen clock faces.

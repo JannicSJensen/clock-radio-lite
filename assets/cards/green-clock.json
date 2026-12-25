@@ -1,0 +1,39 @@
+{
+  "type": "vector",
+  "shell": false,
+  "view_box": [960, 550],
+  "fit": "cover",
+  "let": {
+    "seconds": "=config.seconds ? now.second : 0",
+    "night": "=config.palette == 'night' || (config.palette == 'scheduled' && (now.hour >= 22 || now.hour < 7))",
+    "background": "=night ? '#000000' : '#9DBF83'",
+    "numerals": "=night ? '#8C1813' : '#101510'",
+    "hands": "=night ? '#B31D16' : '#FFFFFF'",
+    "alarmAt": "=state(config.alarm_entity)",
+    "alarmReady": "=alarmAt != null && date(alarmAt, 'yyyy-MM-dd') != '' && minutes_until(alarmAt) >= 0 && days_until(alarmAt) >= 0 && days_until(alarmAt) <= 1 && num(date(alarmAt, 'HH')) < 12",
+    "alarmTime": "=config.time_format == '24' ? date(alarmAt, 'HH:mm') : config.time_format == '12' ? date(alarmAt, 'h:mm a') : time(alarmAt)"
+  },
+  "ops": [
+    { "type": "rect", "x": 0, "y": 0, "w": 960, "h": 550, "fill": "=background" },
+    { "type": "text", "x": 480, "y": 130, "align": "center", "baseline": "middle", "size": 280, "weight": "light", "font": "system", "fill": "=numerals", "text": "12" },
+    { "type": "text", "x": 690, "y": 275, "align": "center", "baseline": "middle", "size": 280, "weight": "light", "font": "system", "fill": "=numerals", "text": "3" },
+    { "type": "text", "x": 480, "y": 420, "align": "center", "baseline": "middle", "size": 280, "weight": "light", "font": "system", "fill": "=numerals", "text": "6" },
+    { "type": "text", "x": 270, "y": 275, "align": "center", "baseline": "middle", "size": 280, "weight": "light", "font": "system", "fill": "=numerals", "text": "9" },
+    {
+      "type": "group", "rotate": "=(now.hour % 12) * 30 + now.minute / 2", "origin": [480, 275],
+      "ops": [{ "type": "line", "x1": 480, "y1": 280, "x2": 480, "y2": 160, "stroke": "=hands", "width": 13, "cap": "round" }]
+    },
+    {
+      "type": "group", "rotate": "=now.minute * 6 + seconds / 10", "origin": [480, 275],
+      "ops": [{ "type": "line", "x1": 480, "y1": 285, "x2": 480, "y2": 85, "stroke": "=hands", "width": 10, "cap": "round" }]
+    },
+    {
+      "type": "group", "visible": "=config.seconds", "rotate": "=seconds * 6", "origin": [480, 275],
+      "ops": [{ "type": "line", "x1": 480, "y1": 62, "x2": 480, "y2": 320, "stroke": "=hands", "width": 3, "cap": "round" }]
+    },
+    { "type": "circle", "cx": 480, "cy": 275, "r": 9, "fill": "=hands" },
+    { "type": "text", "x": 60, "y": 477, "baseline": "middle", "size": 27, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=date(now, 'EEE MMM') + ' ' + str(now.day)" },
+    { "type": "icon", "cx": 750, "cy": 477, "size": 27, "fill": "=numerals", "icon": "mdi:alarm", "visible": "=alarmReady" },
+    { "type": "text", "x": 772, "y": 477, "baseline": "middle", "size": 27, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=alarmTime", "visible": "=alarmReady" }
+  ]
+}

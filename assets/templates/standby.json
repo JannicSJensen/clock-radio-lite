@@ -52,7 +52,8 @@
           { "type": "plugin:clock-radio-lite/clock", "name": "Full Digital", "face": "full-digital", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 12 } },
           { "type": "plugin:clock-radio-lite/clock", "name": "Full Square Digital", "face": "digital-square", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 12 } },
           { "type": "plugin:clock-radio-lite/wide-clock", "name": "Wide Analog", "face": "analog", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 12 } },
-          { "type": "plugin:clock-radio-lite/wide-clock", "name": "Wide Digital", "face": "digital", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 12 } }
+          { "type": "plugin:clock-radio-lite/wide-clock", "name": "Wide Digital", "face": "digital", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 12 } },
+          { "type": "plugin:clock-radio-lite/green-clock", "name": "Green Analog", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 12 } }
         ]
       }, { "type": "separator", "separator_style": "space", "height": 24 }] }]
     }

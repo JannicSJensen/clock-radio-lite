@@ -33,6 +33,7 @@ morning alarm. The dots are illustrative; swipe below them to change views.
 | Full Square Digital | ![Full-screen square digital clock with example next alarm](docs/screenshots/full-square-digital.png) |
 | Wide Analog | ![Wide analog clock with date and example next alarm](docs/screenshots/wide-analog.png) |
 | Wide Digital | ![Wide digital clock with date and example weather and next alarm](docs/screenshots/wide-digital.png) |
+| Green Analog | ![Green analog clock with date and example next alarm](docs/screenshots/green-analog.png) |
 
 ## Installation
 
@@ -70,7 +71,9 @@ card and skin assets, but does not replace or migrate your dashboard.
 If you created a dashboard with an earlier version, create another from the
 updated template or delete its Alarms and Music Player views in the dashboard
 editor. Your existing dashboard stays intact; updating the plugin alone does
-not change it.
+not change it. To add Green Analog to an existing dashboard, add the
+**Clock Radio green analog** card to its Full-screen Clock Swipe card, or
+create a new dashboard from the updated template.
 
 ## Clock views and settings
 
@@ -82,8 +85,10 @@ ring and large centered date, or **Analog** and **Date and calendar** for the
 analog clock and Sunday-first calendar. Set both cards to **Red night** for red at any
 time, or leave them scheduled for red from 22:00 to 07:00. The
 **Full-screen Clock** view has its own swipe section for the full analog,
-full digital, square digital, wide analog and wide digital faces. The wide
-faces show the date; wide digital can also show the current temperature.
+full digital, square digital, wide analog, wide digital and Green Analog
+faces. Green Analog has a green daytime background with dark numerals and
+light hands; its scheduled night palette is red on black. The wide and Green
+Analog faces show the date; wide digital can also show the current temperature.
 
 To show the next morning alarm on each full-screen face, edit each page in
 the Full-screen Clock Swipe card and select its **Next alarm timestamp
@@ -119,6 +124,8 @@ and a smaller navigation swipe area. On a smaller screen, reduce the row count
 on each Swipe card and every page so the empty swipe areas below them remain
 visible. A round clock fills the available height without stretching; it will
 not fill the width of a landscape display.
+Green Analog fills its card by cropping its edges when the aspect ratio
+differs; very wide or tall screens may crop parts of the face.
 On narrow screens KS may stack the Clock view's sections; adjust the view's
 column widths if needed.
 
@@ -127,7 +134,7 @@ an Echo Show 8. Adjust **View settings > Margins > Top** for your screen; this
 is a fixed offset, not automatic vertical centering. On smaller screens, reduce
 it if the cards or swipe area no longer fit.
 
-The faces use the original app's black background, white numerals and hands,
+Most faces use the original app's black background, white numerals and hands,
 orange seconds hand, red date/calendar accents, and dim weekend days. Clock
 and calendar follow the kiosk's local time. The KS **Clock Radio StandBy**
 skin supplies the black and dark card palette with the original teal media
@@ -153,7 +160,7 @@ and media data for its own cards.
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.17.0`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.0`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

@@ -77,15 +77,16 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(swipe["type"], "swipe")
         self.assertTrue(swipe["loop"] and swipe["show_dots"])
         self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": 12})
-        self.assertEqual({(card["type"], card["face"]) for card in swipe["cards"]},
+        self.assertEqual({(card["type"], card.get("face")) for card in swipe["cards"]},
                          {("plugin:clock-radio-lite/clock", "full-analog"),
                           ("plugin:clock-radio-lite/clock", "full-digital"),
                           ("plugin:clock-radio-lite/clock", "digital-square"),
                           ("plugin:clock-radio-lite/wide-clock", "analog"),
-                          ("plugin:clock-radio-lite/wide-clock", "digital")})
-        self.assertEqual(len(swipe["cards"]), 5)
+                          ("plugin:clock-radio-lite/wide-clock", "digital"),
+                          ("plugin:clock-radio-lite/green-clock", None)})
+        self.assertEqual(len(swipe["cards"]), 6)
         for card in swipe["cards"]:
-            with self.subTest(face=card["face"]):
+            with self.subTest(face=card["name"]):
                 self.assertEqual(card["grid_options"], swipe["grid_options"])
                 self.assertEqual(card["palette"], "scheduled")
                 self.assertEqual(card["time_format"], "24")
@@ -108,7 +109,7 @@ class PluginTests(unittest.TestCase):
     def test_all_clock_cards_support_morning_alarm_indicator(self):
         definitions = {card["key"]: card for card in self.manifest["dashboard"]["cards"]}
         rules = []
-        for key in ("standby", "clock", "wide-clock"):
+        for key in ("standby", "clock", "wide-clock", "green-clock"):
             with self.subTest(card=key):
                 settings = {setting["key"]: setting for setting in definitions[key]["settings"]}
                 self.assertEqual(settings["alarm_entity"]["domains"], ["sensor"])
@@ -124,6 +125,26 @@ class PluginTests(unittest.TestCase):
                 self.assertEqual({op["type"] for op in ops}, {"text", "icon"})
                 self.assertEqual(next(op for op in ops if op["type"] == "text")["text"], "=alarmTime")
         self.assertEqual(len(set(rules)), 1)
+
+    def test_green_clock_palette_hands_and_date(self):
+        card = json.loads((ROOT / "assets/cards/green-clock.json").read_text())
+        self.assertEqual(card["fit"], "cover")
+        self.assertIn("now.hour >= 22 || now.hour < 7", card["let"]["night"])
+        self.assertIn("'#000000'", card["let"]["background"])
+        self.assertIn("'#9DBF83'", card["let"]["background"])
+        numerals = [op for op in card["ops"] if op.get("text") in ("12", "3", "6", "9")]
+        self.assertEqual([op["text"] for op in numerals], ["12", "3", "6", "9"])
+        self.assertTrue(all(op["weight"] == "light" and op["fill"] == "=numerals" for op in numerals))
+        groups = [op for op in card["ops"] if op["type"] == "group"]
+        self.assertEqual(len(groups), 3)
+        self.assertEqual(groups[-1]["visible"], "=config.seconds")
+        self.assertIn("date(now, 'EEE MMM')", json.dumps(card["ops"]))
+        settings = next(c["settings"] for c in self.manifest["dashboard"]["cards"] if c["key"] == "green-clock")
+        formats = next(s for s in settings if s["key"] == "time_format")
+        self.assertEqual(formats["default"], "24")
+        self.assertEqual({o["value"] for o in formats["options"]}, {"24", "12", "automatic"})
+        self.assertEqual(card["let"]["alarmTime"],
+                         "=config.time_format == '24' ? date(alarmAt, 'HH:mm') : config.time_format == '12' ? date(alarmAt, 'h:mm a') : time(alarmAt)")
 
     def test_clock_time_format_defaults_and_overrides(self):
         definitions = {card["key"]: card for card in self.manifest["dashboard"]["cards"]}
@@ -242,6 +263,7 @@ class PluginTests(unittest.TestCase):
             self.assertIn("assets/cards/standby.json", archive.namelist())
             self.assertIn("assets/cards/clock.json", archive.namelist())
             self.assertIn("assets/cards/wide-clock.json", archive.namelist())
+            self.assertIn("assets/cards/green-clock.json", archive.namelist())
             self.assertIn("assets/cards/widget.json", archive.namelist())
             self.assertIn("assets/cards/music-queue.json", archive.namelist())
             self.assertIn("assets/skins/standby.json", archive.namelist())
