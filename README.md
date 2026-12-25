@@ -70,9 +70,12 @@ weather entity, the clock still works. The media player follows the player
 selected in KS.
 
 The **Alarms** view displays the kiosk's built-in alarms, including disabled
-ones. Set and manage them directly in the Time Alarm card; these are not the
-Home Assistant-backed Clock Radio alarms. **Music Player** provides the native
-player and Music Library.
+ones. The Time Alarm card's plus sets the time and repeat days. For an alarm's
+tone or music, choose **Edit alarms, tone & music**, then select the alarm in
+KS's full-screen Alarms view. You can also tap an existing alarm's row on the
+card. The **Music** option appears when Music Assistant, Home Assistant or Sonos
+is configured. These are not Home Assistant-backed Clock Radio alarms.
+**Music Player** provides the native player and Music Library.
 
 You can still change any card's face, widget, time format and seconds in the
 editor. The new presets use **Clock colors > Red night (22:00 to 07:00)**, based
@@ -131,7 +134,7 @@ entity from Home Assistant and handles calendar and media data for its own cards
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.10.2`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.10.3`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

@@ -101,11 +101,14 @@ class PluginTests(unittest.TestCase):
 
         check_no_navigation(template)
         alarm_cards = views["alarms"]["sections"][0]["cards"]
-        self.assertEqual(alarm_cards[0]["type"], "time-alarm")
-        self.assertEqual(alarm_cards[0]["layout"], "list")
-        self.assertTrue(alarm_cards[0]["show_off"])
-        self.assertNotIn("alarms", alarm_cards[0])
-        self.assertEqual(alarm_cards[1],
+        self.assertEqual(alarm_cards[0]["type"], "button")
+        self.assertEqual(alarm_cards[0]["tap_action"],
+                         {"action": "url", "url_path": "ks://alarms"})
+        self.assertEqual(alarm_cards[1]["type"], "time-alarm")
+        self.assertEqual(alarm_cards[1]["layout"], "list")
+        self.assertTrue(alarm_cards[1]["show_off"])
+        self.assertNotIn("alarms", alarm_cards[1])
+        self.assertEqual(alarm_cards[2],
                          {"type": "separator", "separator_style": "space", "height": 40})
         music_cards = views["music"]["sections"][0]["cards"]
         self.assertEqual(music_cards[0]["tap_action"]["kiosk_action"]["type"], "music_library")

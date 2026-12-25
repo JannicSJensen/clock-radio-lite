@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.3
+
+- Add a shortcut from the Alarms view to KS's full alarm editor for choosing
+  an alarm tone or music.
+
 ## 0.10.2
 
 - Move the Clock view down toward the center on an Echo Show 8 with a

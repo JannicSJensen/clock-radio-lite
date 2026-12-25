@@ -234,6 +234,20 @@
           {
             "cards": [
               {
+                "type": "button",
+                "name": "Edit alarms, tone & music",
+                "icon": "mdi:alarm-cog",
+                "color": "#FF9F0A",
+                "tap_action": {
+                  "action": "url",
+                  "url_path": "ks://alarms"
+                },
+                "grid_options": {
+                  "columns": 12,
+                  "rows": 1
+                }
+              },
+              {
                 "type": "time-alarm",
                 "title": "Alarms",
                 "layout": "list",
