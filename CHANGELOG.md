@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.1
+
+- Remove the visible view headers and provide an empty swipe area below the
+  clock and widget for navigation between views.
+
 ## 0.9.0
 
 - Replace the clock's swipe instruction with a small `...` swipe area on every

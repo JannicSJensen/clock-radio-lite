@@ -39,7 +39,7 @@ class PluginTests(unittest.TestCase):
             ("widget", "widget", {"calendar", "date-calendar", "date", "weather", "none"}),
         ]
         for section, (key, field, values) in zip(sections, expected):
-            self.assertEqual(len(section["cards"]), 1)
+            self.assertEqual(len(section["cards"]), 2)
             swipe = section["cards"][0]
             self.assertEqual(swipe["type"], "swipe")
             self.assertTrue(swipe["loop"] and swipe["show_dots"])
@@ -58,13 +58,16 @@ class PluginTests(unittest.TestCase):
                                       {option["value"] for option in settings[option_field]["options"]})
                     if card.get("widget") == "weather":
                         self.assertNotIn("entity", card)
+            self.assertEqual(section["cards"][1],
+                             {"type": "separator", "separator_style": "space", "height": 40})
 
     def test_full_screen_clock_view_swipes_between_full_faces(self):
         template = json.loads((ROOT / "assets/templates/standby.json").read_text())
         view = next(view for view in template["views"] if view["path"] == "full-screen-clock")
         self.assertEqual(view["max_columns"], 1)
-        self.assertEqual(view["header"]["cards"], [{"type": "heading", "heading": "..."}])
+        self.assertNotIn("header", view)
         self.assertEqual(len(view["sections"]), 1)
+        self.assertEqual(len(view["sections"][0]["cards"]), 2)
         swipe = view["sections"][0]["cards"][0]
         self.assertEqual(swipe["type"], "swipe")
         self.assertTrue(swipe["loop"] and swipe["show_dots"])
@@ -75,13 +78,15 @@ class PluginTests(unittest.TestCase):
             with self.subTest(face=card["face"]):
                 self.assertEqual(card["type"], "plugin:clock-radio-lite/clock")
                 self.assertEqual(card["grid_options"], swipe["grid_options"])
+        self.assertEqual(view["sections"][0]["cards"][1],
+                         {"type": "separator", "separator_style": "space", "height": 40})
 
     def test_views_use_swipe_navigation_and_keep_native_actions(self):
         template = json.loads((ROOT / "assets/templates/standby.json").read_text())
         views = {view["path"]: view for view in template["views"]}
         for view in views.values():
             with self.subTest(view=view["path"]):
-                self.assertEqual(view["header"]["cards"], [{"type": "heading", "heading": "..."}])
+                self.assertNotIn("header", view)
 
         def check_no_navigation(value):
             if isinstance(value, dict):
