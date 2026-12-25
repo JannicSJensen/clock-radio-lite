@@ -51,9 +51,8 @@ Requires Kiosk Satellite **2026.12.30 or newer** and Android 7.0 or newer.
    carousel** and set its direction to **Horizontal**. This setting is off by
    default and is required to move between views.
 6. On the Clock and Full-screen Clock views, swipe the empty space below the
-   clock or widget to switch between **Clock**, **Full-screen Clock**, **Alarms**
-   and **Music**. On the other views, swipe outside controls. Swiping the clock
-   or widget itself changes that section's pages instead.
+   clock or widget to switch between **Clock** and **Full-screen Clock**.
+   Swiping the clock or widget itself changes that section's pages instead.
 7. In the dashboard editor, open **Dashboard settings > Close button** and
    turn off **Show close button**. This applies to every view. Kiosk Satellite
    does not carry this setting over from templates; the import file already
@@ -69,8 +68,9 @@ KS checks repository plugins for new releases. Updates require your review and
 from the template is your editable copy: updating the plugin updates its
 card and skin assets, but does not replace or migrate your dashboard.
 If you created a dashboard with an earlier version, create another from the
-updated template to get the new views. Your existing dashboard stays intact;
-updating the plugin alone does not change it.
+updated template or delete its Alarms and Music Player views in the dashboard
+editor. Your existing dashboard stays intact; updating the plugin alone does
+not change it.
 
 ## Clock views and settings
 
@@ -97,16 +97,7 @@ current temperature. Both fields are optional; the previews show example data.
 To show local conditions, edit the **Weather** page in the right Swipe card
 and set **Weather entity**. It shows the current conditions
 and today's high and low when the entity provides a daily forecast. Without a
-weather entity, the clock still works. The media player follows the player
-selected in KS.
-
-The **Alarms** view displays the kiosk's built-in alarms, including disabled
-ones. The Time Alarm card's plus sets the time and repeat days. For an alarm's
-tone or music, choose **Edit alarms, tone & music**, then select the alarm in
-KS's full-screen Alarms view. You can also tap an existing alarm's row on the
-card. The **Music** option appears when Music Assistant, Home Assistant or Sonos
-is configured. These are not Home Assistant-backed Clock Radio alarms.
-**Music Player** provides the native player and Music Library.
+weather entity, the clock still works.
 
 You can still change any card's face, widget, time format and seconds in the
 editor. The new presets use **Clock colors > Red night (22:00 to 07:00)**, based
@@ -139,25 +130,9 @@ separate vertical swipes. It doesn't reproduce the old app's alarm and snooze
 overlays.
 KS vector typography and layout differ from the web app, so the faces are not
 pixel-identical.
-KS remains responsible for alarm execution and its ringing, Snooze and Stop
-screens. Home Assistant-backed Clock Radio alarms are separate from the
-native alarms shown by KS.
-
-## Music
-
-The Music Player uses the player selected under KS **Settings > Media Player >
-Player**. Its native card shows artwork, playback controls and volume; tap the
-artwork or title for Now Playing. The queue card shows up to three tracks from
-the current item and lets you tap one to play. Some players, including Home
-Assistant speakers, do not provide a queue.
-
-Choose **Browse music** to open KS Music Library, where you can select a source
-and speaker, browse radio, search, play music and manage the queue. For Music
-Assistant, configure its server and token under **Settings > Media Player >
-Music Assistant**. Other supported sources include Home Assistant speakers and
-Sonos; available browsing and queue features depend on the source. Library
-browsing opens in KS's full-screen library rather than inside the dashboard.
-It does not import the original Clock Radio app's saved radio presets.
+Use Kiosk Satellite's built-in alarm and music features; the template no longer
+has separate views for them. The legacy music queue card remains available for
+existing dashboards.
 
 ## Privacy
 
@@ -169,7 +144,7 @@ and media data for its own cards.
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.15.0`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.16.0`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit
@@ -183,5 +158,5 @@ editing `assets/templates/standby.json`, regenerate it with
 After editing the combined vector card, regenerate the independent cards with
 `python3 tools/split_cards.py`.
 Creating a dashboard from the template is recommended. Designed against the
-[KS documentation](https://kiosksatellite.com/docs/native-dashboards/); layout,
-swiping and alarm controls still need checking on the target kiosk.
+[KS documentation](https://kiosksatellite.com/docs/native-dashboards/); layout
+and swiping still need checking on the target kiosk.

@@ -55,45 +55,6 @@
           { "type": "plugin:clock-radio-lite/wide-clock", "name": "Wide Digital", "face": "digital", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 12 } }
         ]
       }, { "type": "separator", "separator_style": "space", "height": 24 }] }]
-    },
-    {
-      "path": "alarms",
-      "title": "Alarms",
-      "icon": "mdi:alarm",
-      "max_columns": 1,
-      "sections": [{ "cards": [
-        {
-          "type": "button", "name": "Edit alarms, tone & music", "icon": "mdi:alarm-cog", "color": "#FF9F0A",
-          "tap_action": { "action": "url", "url_path": "ks://alarms" },
-          "grid_options": { "columns": 12, "rows": 1 }
-        },
-        {
-          "type": "time-alarm", "title": "Alarms", "layout": "list",
-          "show_off": true, "color": "#FF9F0A"
-        },
-        { "type": "separator", "separator_style": "space", "height": 40 }
-      ] }]
-    },
-    {
-      "path": "music",
-      "title": "Music Player",
-      "icon": "mdi:music",
-      "max_columns": 1,
-      "sections": [{ "cards": [
-        {
-          "type": "button", "name": "Browse music", "icon": "mdi:music-search", "color": "#2DD4BF",
-          "tap_action": { "action": "kiosk-action", "kiosk_action": { "type": "music_library" } },
-          "grid_options": { "columns": 12, "rows": 1 }
-        },
-        {
-          "type": "mini-media-player", "show_volume": true, "show_library": true,
-          "grid_options": { "columns": 12, "rows": 2 }
-        },
-        {
-          "type": "plugin:clock-radio-lite/music-queue",
-          "grid_options": { "columns": 12, "rows": 3 }
-        }
-      ] }]
     }
   ]
 }

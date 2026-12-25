@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.0
+
+- Remove the Alarms and Music Player views from newly created dashboards;
+  use Kiosk Satellite's built-in alarm and music features instead.
+
 ## 0.15.0
 
 - Add wide full-screen analog and digital clocks with the date, optional

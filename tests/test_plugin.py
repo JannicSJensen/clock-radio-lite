@@ -30,7 +30,7 @@ class PluginTests(unittest.TestCase):
         views = template["views"]
         self.assertFalse(template.get("docks"))
         self.assertEqual([view["path"] for view in views],
-                         ["clock", "full-screen-clock", "alarms", "music"])
+                         ["clock", "full-screen-clock"])
         self.assertEqual(views[0]["max_columns"], 2)
         self.assertEqual(views[0]["margins"]["top"], 64)
         sections = views[0]["sections"]
@@ -119,7 +119,7 @@ class PluginTests(unittest.TestCase):
                 offset = (weekday - day + 36) % 7
                 self.assertEqual((offset + day - 1) % 7, weekday % 7)
 
-    def test_views_use_swipe_navigation_and_keep_native_actions(self):
+    def test_views_use_swipe_navigation(self):
         template = json.loads((ROOT / "assets/templates/standby.json").read_text())
         views = {view["path"]: view for view in template["views"]}
         for view in views.values():
@@ -137,24 +137,10 @@ class PluginTests(unittest.TestCase):
                     check_no_navigation(child)
 
         check_no_navigation(template)
-        alarm_cards = views["alarms"]["sections"][0]["cards"]
-        self.assertEqual(alarm_cards[0]["type"], "button")
-        self.assertEqual(alarm_cards[0]["tap_action"],
-                         {"action": "url", "url_path": "ks://alarms"})
-        self.assertEqual(alarm_cards[1]["type"], "time-alarm")
-        self.assertEqual(alarm_cards[1]["layout"], "list")
-        self.assertTrue(alarm_cards[1]["show_off"])
-        self.assertNotIn("alarms", alarm_cards[1])
-        self.assertEqual(alarm_cards[2],
-                         {"type": "separator", "separator_style": "space", "height": 40})
-        music_cards = views["music"]["sections"][0]["cards"]
-        self.assertEqual(music_cards[0]["tap_action"]["kiosk_action"]["type"], "music_library")
-        self.assertEqual(music_cards[1]["type"], "mini-media-player")
-        self.assertNotIn("entity", music_cards[1])
-        self.assertTrue(music_cards[1]["show_volume"] and music_cards[1]["show_library"])
-        self.assertEqual(music_cards[2]["type"], "plugin:clock-radio-lite/music-queue")
 
     def test_music_queue_uses_followed_player_and_plays_selected_item(self):
+        definitions = {card["key"]: card for card in self.manifest["dashboard"]["cards"]}
+        self.assertEqual(definitions["music-queue"]["template"], "cards/music-queue.json")
         card = json.loads((ROOT / "assets/cards/music-queue.json").read_text())
         empty, queue = card["children"][1:]
         self.assertEqual(empty["visible"], "=len(player.queue ?? []) == 0")
