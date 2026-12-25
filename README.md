@@ -33,9 +33,10 @@ Requires Kiosk Satellite **2026.12.17 or newer** and Android 7.0 or newer.
 5. In **Settings > Native Dashboards > User Interface**, enable **Dashboard
    carousel** and set its direction to **Horizontal**. This setting is off by
    default and is required to move between views.
-6. Swipe the `...` indicator at the top of any view to switch between **Clock**,
-   **Alarms** and **Music**. Swiping the clock or widget itself changes that
-   section's pages instead.
+6. On the Clock view, swipe the empty space below the clock or widget to switch
+   between **Clock**, **Alarms** and **Music**. On the other views, swipe outside
+   controls. Swiping the clock or widget itself changes that section's pages
+   instead.
 
 If you installed the earlier developer ZIP, uninstall it before installing
 from GitHub: KS does not change a plugin's installation source in place.
@@ -73,8 +74,9 @@ on the kiosk's local time. Each card can also stay in **Day** or **Red night**.
 Existing cards without a color setting stay in Day mode.
 
 Both Swipe cards and their pages are nine rows tall. On a smaller screen,
-adjust the row count on both Swipe cards and every page to fit. On narrow
-screens KS may stack the sections; adjust the view's column widths if needed.
+adjust the row count on both Swipe cards and every page so the empty swipe
+areas below them remain visible. On narrow screens KS may stack the sections;
+adjust the view's column widths if needed.
 
 The faces use the original app's black background, white numerals and hands,
 orange seconds hand, red date/calendar accents, and dim weekend days. Clock
@@ -117,7 +119,7 @@ entity from Home Assistant and handles calendar and media data for its own cards
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.9.0`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.9.1`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

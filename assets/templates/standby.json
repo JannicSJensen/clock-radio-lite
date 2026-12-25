@@ -7,9 +7,6 @@
       "icon": "mdi:clock-outline",
       "max_columns": 2,
       "background": { "type": "color", "color": "#000000" },
-      "header": { "cards": [
-        { "type": "heading", "heading": "..." }
-      ] },
       "sections": [{ "cards": [{
         "type": "swipe",
         "show_dots": true,
@@ -22,7 +19,7 @@
           { "type": "plugin:clock-radio-lite/clock", "name": "Full Analog", "face": "full-analog", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
           { "type": "plugin:clock-radio-lite/clock", "name": "Full Digital", "face": "full-digital", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } }
         ]
-      }] }, { "cards": [{
+      }, { "type": "separator", "separator_style": "space", "height": 40 }] }, { "cards": [{
         "type": "swipe",
         "show_dots": true,
         "loop": true,
@@ -34,16 +31,13 @@
           { "type": "plugin:clock-radio-lite/widget", "name": "Weather", "widget": "weather", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } },
           { "type": "plugin:clock-radio-lite/widget", "name": "No widget", "widget": "none", "palette": "scheduled", "grid_options": { "columns": 12, "rows": 9 } }
         ]
-      }] }]
+      }, { "type": "separator", "separator_style": "space", "height": 40 }] }]
     },
     {
       "path": "alarms",
       "title": "Alarms",
       "icon": "mdi:alarm",
       "max_columns": 1,
-      "header": { "cards": [
-        { "type": "heading", "heading": "..." }
-      ] },
       "sections": [{ "cards": [
         {
           "type": "button", "name": "Manage alarms", "icon": "mdi:alarm", "color": "#FF9F0A",
@@ -63,9 +57,6 @@
       "title": "Music Player",
       "icon": "mdi:music",
       "max_columns": 1,
-      "header": { "cards": [
-        { "type": "heading", "heading": "..." }
-      ] },
       "sections": [{ "cards": [
         {
           "type": "button", "name": "Browse music", "icon": "mdi:music-search", "color": "#2DD4BF",

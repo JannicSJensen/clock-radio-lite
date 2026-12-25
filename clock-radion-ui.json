@@ -30,14 +30,6 @@
           "type": "color",
           "color": "#000000"
         },
-        "header": {
-          "cards": [
-            {
-              "type": "heading",
-              "heading": "..."
-            }
-          ]
-        },
         "sections": [
           {
             "cards": [
@@ -101,6 +93,11 @@
                     }
                   }
                 ]
+              },
+              {
+                "type": "separator",
+                "separator_style": "space",
+                "height": 40
               }
             ]
           },
@@ -166,6 +163,11 @@
                     }
                   }
                 ]
+              },
+              {
+                "type": "separator",
+                "separator_style": "space",
+                "height": 40
               }
             ]
           }
@@ -176,14 +178,6 @@
         "title": "Alarms",
         "icon": "mdi:alarm",
         "max_columns": 1,
-        "header": {
-          "cards": [
-            {
-              "type": "heading",
-              "heading": "..."
-            }
-          ]
-        },
         "sections": [
           {
             "cards": [
@@ -234,14 +228,6 @@
         "title": "Music Player",
         "icon": "mdi:music",
         "max_columns": 1,
-        "header": {
-          "cards": [
-            {
-              "type": "heading",
-              "heading": "..."
-            }
-          ]
-        },
         "sections": [
           {
             "cards": [

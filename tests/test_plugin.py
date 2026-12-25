@@ -38,7 +38,7 @@ class PluginTests(unittest.TestCase):
             ("widget", "widget", {"calendar", "date-calendar", "date", "weather", "none"}),
         ]
         for section, (key, field, values) in zip(sections, expected):
-            self.assertEqual(len(section["cards"]), 1)
+            self.assertEqual(len(section["cards"]), 2)
             swipe = section["cards"][0]
             self.assertEqual(swipe["type"], "swipe")
             self.assertTrue(swipe["loop"] and swipe["show_dots"])
@@ -57,13 +57,15 @@ class PluginTests(unittest.TestCase):
                                       {option["value"] for option in settings[option_field]["options"]})
                     if card.get("widget") == "weather":
                         self.assertNotIn("entity", card)
+            self.assertEqual(section["cards"][1],
+                             {"type": "separator", "separator_style": "space", "height": 40})
 
     def test_views_use_swipe_navigation_and_keep_native_actions(self):
         template = json.loads((ROOT / "assets/templates/standby.json").read_text())
         views = {view["path"]: view for view in template["views"]}
         for view in views.values():
             with self.subTest(view=view["path"]):
-                self.assertEqual(view["header"]["cards"], [{"type": "heading", "heading": "..."}])
+                self.assertNotIn("header", view)
 
         def check_no_navigation(value):
             if isinstance(value, dict):
