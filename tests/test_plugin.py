@@ -87,12 +87,12 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(view["spacing"], {"cards": 0, "sections": 0})
         self.assertNotIn("header", view)
         self.assertEqual(len(view["sections"]), 1)
-        self.assertEqual(len(view["sections"][0]["cards"]), 2)
-        swipe = view["sections"][0]["cards"][0]
+        self.assertEqual(len(view["sections"][0]["cards"]), 3)
+        swipe = next(card for card in view["sections"][0]["cards"] if card["type"] == "swipe")
         self.assertEqual(swipe["type"], "swipe")
         self.assertTrue(swipe["loop"])
         self.assertIs(swipe["show_dots"], False)
-        self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": 11})
+        self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": 10})
         self.assertEqual({(card["type"], card.get("face")) for card in swipe["cards"]},
                          {("plugin:clock-radio-lite/full-screen-clock", "full-analog"),
                           ("plugin:clock-radio-lite/full-screen-clock", "full-digital"),
@@ -113,8 +113,25 @@ class PluginTests(unittest.TestCase):
                 vector = asset.get("child", asset)
                 self.assertEqual(vector["view_box"], [960, 480])
                 self.assertEqual(vector["fit"], "contain")
-        self.assertEqual(view["sections"][0]["cards"][1],
+        self.assertEqual(view["sections"][0]["cards"][-1],
                          {"type": "separator", "separator_style": "space", "height": 9})
+
+    def test_full_screen_return_strip_is_outside_and_above_clock_carousel(self):
+        template = json.loads((ROOT / "assets/templates/standby.json").read_text())
+        view = next(v for v in template["views"] if v["path"] == "full-screen-clock")
+        strip, swipe, bottom = view["sections"][0]["cards"]
+        self.assertEqual(strip["type"], "separator")
+        self.assertEqual(strip["separator_style"], "line")
+        self.assertEqual(strip["name"], "Swipe to Clock")
+        self.assertEqual(strip["icon"], "mdi:gesture-swipe-horizontal")
+        self.assertEqual(strip["alignment"], "center")
+        self.assertEqual(swipe["type"], "swipe")
+        self.assertNotIn(strip, swipe["cards"])
+        for row_height, name_size in ((48, 13.5), (56, 14.5)):
+            strip_height = 2 * strip["spacing"] + max(22, name_size * 1.5)
+            self.assertGreaterEqual(strip_height, 48)
+            height = strip_height + swipe["grid_options"]["rows"] * row_height + bottom["height"]
+            self.assertLessEqual(height, 11 * row_height + 9)
 
     def test_full_screen_dials_are_round_or_square_without_clipping(self):
         card = split_cards()["full-screen-clock.json"]

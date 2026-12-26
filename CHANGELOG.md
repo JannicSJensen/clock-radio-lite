@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.18.14
+
+- Add a labelled, finger-sized "Swipe to Clock" strip above the full-screen
+  clock carousel, outside its page-swipe area.
+- Reserve one clock row for the return strip: match the Swipe card, all six
+  pages and card defaults at ten rows without enlarging the view.
+
 ## 0.18.13
 
 - Make Full Analog, Full Digital and Wide Analog dials circular, including

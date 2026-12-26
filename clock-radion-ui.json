@@ -231,12 +231,20 @@
           {
             "cards": [
               {
+                "type": "separator",
+                "separator_style": "line",
+                "name": "Swipe to Clock",
+                "icon": "mdi:gesture-swipe-horizontal",
+                "alignment": "center",
+                "spacing": 13
+              },
+              {
                 "type": "swipe",
                 "show_dots": false,
                 "loop": true,
                 "grid_options": {
                   "columns": 12,
-                  "rows": 11
+                  "rows": 10
                 },
                 "cards": [
                   {
@@ -247,7 +255,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 11
+                      "rows": 10
                     }
                   },
                   {
@@ -258,7 +266,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 11
+                      "rows": 10
                     }
                   },
                   {
@@ -269,7 +277,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 11
+                      "rows": 10
                     }
                   },
                   {
@@ -280,7 +288,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 11
+                      "rows": 10
                     }
                   },
                   {
@@ -291,7 +299,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 11
+                      "rows": 10
                     }
                   },
                   {
@@ -301,7 +309,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 11
+                      "rows": 10
                     }
                   }
                 ]
