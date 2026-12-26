@@ -1,5 +1,6 @@
 import hashlib
 import json
+import math
 import unittest
 import zipfile
 
@@ -37,7 +38,7 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(len(sections), 2)
         expected = [
             ("clock", "face", {"analog", "analog-round", "digital", "digital-square", "full-analog", "full-digital"}, 10),
-            ("widget", "widget", {"calendar", "date-calendar", "date", "large-date", "weather", "none"}, 5),
+            ("widget", "widget", {"calendar", "date-calendar", "date", "large-date", "weather", "none"}, 10),
         ]
         for section, (key, field, values, rows) in zip(sections, expected):
             swipe = next(card for card in section["cards"] if card["type"] == "swipe")
@@ -63,22 +64,21 @@ class PluginTests(unittest.TestCase):
                         self.assertNotIn("entity", card)
         self.assertEqual(sections[0]["cards"][1],
                          {"type": "separator", "separator_style": "space", "height": 40})
-        top, swipe, bottom = sections[1]["cards"]
-        self.assertEqual(top, {"type": "separator", "separator_style": "space", "height": 60})
-        self.assertEqual(bottom, {"type": "separator", "separator_style": "space", "height": 48})
-        # Center the widget and keep both view-swipe targets visible on an Echo Show 5.
-        rows = swipe["grid_options"]["rows"]
-        widget_height = rows * 48 + (rows - 1) * 6
-        screen_height = 480 * 160 / 195
-        widget_top = top["height"] + 6
-        self.assertLessEqual(widget_top + widget_height + 6 + bottom["height"], screen_height)
-        self.assertAlmostEqual(widget_top + widget_height / 2, screen_height / 2, delta=2)
+        # Matching card position and size centers the two square vector canvases together.
+        self.assertEqual(len(sections[0]["cards"]), 2)
+        self.assertEqual(len(sections[1]["cards"]), 2)
+        self.assertEqual(sections[0]["cards"][0]["grid_options"],
+                         sections[1]["cards"][0]["grid_options"])
+        self.assertEqual(sections[0]["cards"][1], sections[1]["cards"][1])
 
     def test_full_screen_clock_view_swipes_between_full_faces(self):
         template = json.loads((ROOT / "assets/templates/standby.json").read_text())
         view = next(view for view in template["views"] if view["path"] == "full-screen-clock")
         self.assertEqual(view["max_columns"], 1)
-        self.assertEqual(view["margins"], {"top": 0, "bottom": 0})
+        self.assertEqual(template["screen"], [788, 394])
+        self.assertEqual(view["ui_scale"], 100)
+        self.assertEqual(view["margins"], {"top": 0, "right": 0, "bottom": 0, "left": 0})
+        self.assertEqual(view["spacing"], {"cards": 6, "sections": 0})
         self.assertNotIn("header", view)
         self.assertEqual(len(view["sections"]), 1)
         self.assertEqual(len(view["sections"][0]["cards"]), 2)
@@ -88,29 +88,62 @@ class PluginTests(unittest.TestCase):
         self.assertIs(swipe["show_dots"], False)
         self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": 7})
         self.assertEqual({(card["type"], card.get("face")) for card in swipe["cards"]},
-                         {("plugin:clock-radio-lite/clock", "full-analog"),
-                          ("plugin:clock-radio-lite/clock", "full-digital"),
-                          ("plugin:clock-radio-lite/clock", "digital-square"),
+                         {("plugin:clock-radio-lite/full-screen-clock", "full-analog"),
+                          ("plugin:clock-radio-lite/full-screen-clock", "full-digital"),
+                          ("plugin:clock-radio-lite/full-screen-clock", "digital-square"),
                           ("plugin:clock-radio-lite/wide-clock", "analog"),
                           ("plugin:clock-radio-lite/wide-clock", "digital"),
                           ("plugin:clock-radio-lite/green-clock", None)})
         self.assertEqual(len(swipe["cards"]), 6)
+        definitions = {card["key"]: card for card in self.manifest["dashboard"]["cards"]}
         for card in swipe["cards"]:
             with self.subTest(face=card["name"]):
                 self.assertEqual(card["grid_options"], swipe["grid_options"])
                 self.assertEqual(card["palette"], "scheduled")
                 self.assertEqual(card["time_format"], "24")
+                definition = definitions[card["type"].split("/")[-1]]
+                asset = json.loads((ROOT / "assets" / definition["template"]).read_text())
+                vector = asset.get("child", asset)
+                self.assertEqual(vector["view_box"], [960, 480])
+                self.assertEqual(vector["fit"], "fill")
         self.assertEqual(view["sections"][0]["cards"][1],
                          {"type": "separator", "separator_style": "space", "height": 12})
         # KS compact grid: 48 dp rows and 6 dp gaps on a 960x480, 195 dpi panel.
         rows = swipe["grid_options"]["rows"]
         height = rows * 48 + (rows - 1) * 6 + 6 + view["sections"][0]["cards"][1]["height"]
         self.assertLessEqual(height, 480 * 160 / 195)
+        self.assertGreaterEqual((rows * 48 + (rows - 1) * 6) / (480 * 160 / 195), .94)
+
+    def test_full_screen_dials_fill_landscape_without_clipping(self):
+        card = split_cards()["full-screen-clock.json"]
+        scope = {
+            "radius": float(card["let"]["radius"][1:]),
+            "sin": lambda angle: math.sin(math.radians(angle)),
+            "cos": lambda angle: math.cos(math.radians(angle)),
+            "sqrt": math.sqrt,
+            "pow": pow,
+        }
+        rings = [op for op in card["ops"] if op["type"] == "repeat"]
+        self.assertEqual(len(rings), 2)
+        for ring in rings:
+            line = ring["ops"][0]
+            points = []
+            for item in ring["items"]:
+                scope["item"] = item
+                points.append(tuple(eval(line[key][1:], {"__builtins__": {}}, scope)
+                                    for key in ("x1", "y1")))
+            for axis, size in enumerate(card["view_box"]):
+                with self.subTest(ring=ring["visible"], axis=axis):
+                    low, high = min(p[axis] for p in points), max(p[axis] for p in points)
+                    self.assertGreater(low, size * .01)
+                    self.assertLess(high, size * .99)
+                    self.assertGreater(high - low, size * .95)
+                    self.assertAlmostEqual((low + high) / 2, size / 2)
 
     def test_wide_clock_uses_optional_live_weather_and_alarm(self):
         card = json.loads((ROOT / "assets/cards/wide-clock.json").read_text())
         self.assertEqual(card["view_box"], [960, 480])
-        self.assertEqual(card["fit"], "contain")
+        self.assertEqual(card["fit"], "fill")
         weather_ops = [op for op in card["ops"] if op.get("visible") == "=!analog && weatherReady"]
         self.assertEqual(len(weather_ops), 1)
         self.assertIn("entity.attributes.temperature", weather_ops[0]["text"])
@@ -123,7 +156,7 @@ class PluginTests(unittest.TestCase):
     def test_all_clock_cards_support_morning_alarm_indicator(self):
         definitions = {card["key"]: card for card in self.manifest["dashboard"]["cards"]}
         rules = []
-        for key in ("standby", "clock", "wide-clock", "green-clock"):
+        for key in ("standby", "clock", "full-screen-clock", "wide-clock", "green-clock"):
             with self.subTest(card=key):
                 settings = {setting["key"]: setting for setting in definitions[key]["settings"]}
                 self.assertEqual(settings["alarm_entity"]["domains"], ["sensor"])
@@ -146,7 +179,7 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(card["type"], "box")
         self.assertEqual(card["fill"], "=background")
         vector = card["child"]
-        self.assertEqual(vector["fit"], "contain")
+        self.assertEqual(vector["fit"], "fill")
         self.assertIn("now.hour >= 22 || now.hour < 7", card["let"]["night"])
         self.assertIn("'#000000'", card["let"]["background"])
         self.assertIn("'#9DBF83'", card["let"]["background"])
@@ -166,7 +199,7 @@ class PluginTests(unittest.TestCase):
 
     def test_clock_time_format_defaults_and_overrides(self):
         definitions = {card["key"]: card for card in self.manifest["dashboard"]["cards"]}
-        for key in ("standby", "clock", "wide-clock"):
+        for key in ("standby", "clock", "full-screen-clock", "wide-clock"):
             with self.subTest(card=key):
                 settings = {setting["key"]: setting for setting in definitions[key]["settings"]}
                 setting = settings["time_format"]
@@ -227,7 +260,8 @@ class PluginTests(unittest.TestCase):
         for name, card in split_cards().items():
             with self.subTest(name=name):
                 self.assertEqual(json.loads((ROOT / "assets/cards" / name).read_text()), card)
-                self.assertEqual(card["view_box"], [550, 550])
+                self.assertEqual(card["view_box"],
+                                 [960, 480] if name == "full-screen-clock.json" else [550, 550])
 
     def test_square_digital_and_large_date_render_independently(self):
         cards = split_cards()
@@ -266,6 +300,11 @@ class PluginTests(unittest.TestCase):
         self.assertIn("date(now, 'MMMM')", widget_ops)
         self.assertEqual(source["let"]["widget"], "=full ? 'none' : config.widget")
         self.assertEqual(source["let"]["center"], "=widget == 'none' ? 570 : 275")
+        date = [op for op in cards["widget.json"]["ops"][1]["ops"]
+                if op.get("visible") == "=widget == 'date'"]
+        self.assertEqual(len(date), 3)
+        self.assertTrue(all(op["align"] == "center" and op["x"] == 865 for op in date))
+        self.assertEqual(cards["widget.json"]["ops"][1]["translate"], [-590, 0])
 
     def test_import_file_matches_the_plugin_template(self):
         imported = json.loads((ROOT / "clock-radion-ui.json").read_text())
@@ -281,6 +320,7 @@ class PluginTests(unittest.TestCase):
             self.assertIn("assets/templates/standby.json", archive.namelist())
             self.assertIn("assets/cards/standby.json", archive.namelist())
             self.assertIn("assets/cards/clock.json", archive.namelist())
+            self.assertIn("assets/cards/full-screen-clock.json", archive.namelist())
             self.assertIn("assets/cards/wide-clock.json", archive.namelist())
             self.assertIn("assets/cards/green-clock.json", archive.namelist())
             self.assertIn("assets/cards/widget.json", archive.namelist())

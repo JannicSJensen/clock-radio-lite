@@ -14,29 +14,29 @@
   },
   "child": {
     "type": "vector",
-    "view_box": [960, 550],
-    "fit": "contain",
+    "view_box": [960, 480],
+    "fit": "fill",
     "ops": [
-    { "type": "text", "x": 480, "y": 130, "align": "center", "baseline": "middle", "size": 280, "weight": "light", "font": "system", "fill": "=numerals", "text": "12" },
-    { "type": "text", "x": 690, "y": 275, "align": "center", "baseline": "middle", "size": 280, "weight": "light", "font": "system", "fill": "=numerals", "text": "3" },
-    { "type": "text", "x": 480, "y": 420, "align": "center", "baseline": "middle", "size": 280, "weight": "light", "font": "system", "fill": "=numerals", "text": "6" },
-    { "type": "text", "x": 270, "y": 275, "align": "center", "baseline": "middle", "size": 280, "weight": "light", "font": "system", "fill": "=numerals", "text": "9" },
+    { "type": "text", "x": 480, "y": 120, "align": "center", "baseline": "middle", "size": 240, "weight": "light", "font": "system", "fill": "=numerals", "text": "12" },
+    { "type": "text", "x": 806, "y": 240, "align": "center", "baseline": "middle", "size": 240, "weight": "light", "font": "system", "fill": "=numerals", "text": "3" },
+    { "type": "text", "x": 480, "y": 360, "align": "center", "baseline": "middle", "size": 240, "weight": "light", "font": "system", "fill": "=numerals", "text": "6" },
+    { "type": "text", "x": 154, "y": 240, "align": "center", "baseline": "middle", "size": 240, "weight": "light", "font": "system", "fill": "=numerals", "text": "9" },
     {
-      "type": "group", "rotate": "=(now.hour % 12) * 30 + now.minute / 2", "origin": [480, 275],
-      "ops": [{ "type": "line", "x1": 480, "y1": 280, "x2": 480, "y2": 160, "stroke": "=hands", "width": 13, "cap": "round" }]
+      "type": "group", "rotate": "=(now.hour % 12) * 30 + now.minute / 2", "origin": [480, 240],
+      "ops": [{ "type": "line", "x1": 480, "y1": 245, "x2": 480, "y2": 125, "stroke": "=hands", "width": 13, "cap": "round" }]
     },
     {
-      "type": "group", "rotate": "=now.minute * 6 + seconds / 10", "origin": [480, 275],
-      "ops": [{ "type": "line", "x1": 480, "y1": 285, "x2": 480, "y2": 85, "stroke": "=hands", "width": 10, "cap": "round" }]
+      "type": "group", "rotate": "=now.minute * 6 + seconds / 10", "origin": [480, 240],
+      "ops": [{ "type": "line", "x1": 480, "y1": 250, "x2": 480, "y2": 50, "stroke": "=hands", "width": 10, "cap": "round" }]
     },
     {
-      "type": "group", "visible": "=config.seconds", "rotate": "=seconds * 6", "origin": [480, 275],
-      "ops": [{ "type": "line", "x1": 480, "y1": 62, "x2": 480, "y2": 320, "stroke": "=hands", "width": 3, "cap": "round" }]
+      "type": "group", "visible": "=config.seconds", "rotate": "=seconds * 6", "origin": [480, 240],
+      "ops": [{ "type": "line", "x1": 480, "y1": 27, "x2": 480, "y2": 285, "stroke": "=hands", "width": 3, "cap": "round" }]
     },
-    { "type": "circle", "cx": 480, "cy": 275, "r": 9, "fill": "=hands" },
-    { "type": "text", "x": 60, "y": 477, "baseline": "middle", "size": 27, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=date(now, 'EEE MMM') + ' ' + str(now.day)" },
-    { "type": "icon", "cx": 750, "cy": 477, "size": 27, "fill": "=numerals", "icon": "mdi:alarm", "visible": "=alarmReady" },
-    { "type": "text", "x": 772, "y": 477, "baseline": "middle", "size": 27, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=alarmTime", "visible": "=alarmReady" }
+    { "type": "circle", "cx": 480, "cy": 240, "r": 9, "fill": "=hands" },
+    { "type": "text", "x": 60, "y": 450, "baseline": "middle", "size": 27, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=date(now, 'EEE MMM') + ' ' + str(now.day)" },
+    { "type": "icon", "cx": 750, "cy": 450, "size": 27, "fill": "=numerals", "icon": "mdi:alarm", "visible": "=alarmReady" },
+    { "type": "text", "x": 772, "y": 450, "baseline": "middle", "size": 27, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=alarmTime", "visible": "=alarmReady" }
     ]
   }
 }

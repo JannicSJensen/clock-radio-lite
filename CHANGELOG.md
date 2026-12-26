@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.18.8
+
+- Fill the Echo Show 5's landscape display with all six full-screen clock
+  faces, including dedicated wide analog, digital and rounded-rectangle
+  digital artwork. Keep a small blank strip for view navigation.
+- Align the widget's card with the clock and center the Date text.
+
 ## 0.18.7
 
 - Center the widget vertically while keeping blank areas for view swipes.

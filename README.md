@@ -23,9 +23,10 @@ may differ. Clock and widget pages can be combined independently.
 
 ### Full-screen Clock view
 
-These previews approximate the layout on a 960×480 Echo Show 5 at 195 dpi with
-an example morning alarm. The dots are illustrative and are hidden in the
-template; swipe below the clock to change views.
+These older previews do not show the expanded landscape artwork introduced
+in 0.18.8. The full-screen template targets the Echo Show 5's 5.5-inch touch
+LCD (960×480 px, approximately 788×394 logical pixels at 195 dpi).
+The dots are hidden; swipe below the clock to change views.
 
 | Clock | Preview |
 | --- | --- |
@@ -77,9 +78,10 @@ not change it. To hide dots on an existing dashboard, edit each Swipe card and
 set **Page dots** to **Off**. To add Green Analog to an existing dashboard, add the
 **Clock Radio green analog** card to its Full-screen Clock Swipe card, or
 create a new dashboard from the updated template.
-To center the widget on an existing dashboard, set the widget Swipe card and
-each of its pages to 5 rows, with a 60 px space separator above and a 48 px
-space separator below.
+To align the widget with the clock on an existing dashboard, remove the space
+separator above the widget, set the widget Swipe card and each of its pages to
+the same number of rows as the clock (10 in the template), and set the space
+separator below it to 40 px.
 
 ## Clock views and settings
 
@@ -124,17 +126,23 @@ editor. The new presets use **Clock colors > Red night (22:00 to 07:00)**, based
 on the kiosk's local time. Each card can also stay in **Day** or **Red night**.
 Existing cards without a color setting stay in Day mode.
 
-The Clock view's clock Swipe card and pages are ten rows tall. Its widget Swipe
-card and pages are six rows tall, leaving a 60 px blank swipe area below the
-widget on an Echo Show 5. On an existing dashboard, set the widget Swipe card
-and **each of its six pages** to six rows and its separator to 60 px.
+The Clock view's clock and widget Swipe cards and their pages are ten rows
+tall, with a 40 px separator below each for view navigation. Keep both Swipe
+cards at the same height and vertical position to align their centers. On a
+shorter screen, reduce both Swipe cards and all their pages to the same number
+of rows if the separators are off-screen.
 The Full-screen Clock Swipe card and all six pages are seven rows tall, with a 12 px separator,
-to fit an Echo Show 5. Existing dashboards retain their old sizes: in the
-dashboard editor, set the Full-screen Clock Swipe card and **each of its six
-pages** to seven rows, and set the separator below it to 12 px. Adjust these
-sizes for other displays or UI scales, keeping the separator accessible for
-view navigation. The faces retain their proportions without cropping, so round
-clocks do not fill the width of a landscape display.
+to fill an Echo Show 5 while keeping a small view-navigation strip. The view
+uses 100% UI scale, zero margins and 6 px card spacing. All six faces fill their
+card area; the full analog dial is oval and the square digital ring becomes a
+rounded rectangle rather than leaving wide empty sides.
+Existing dashboards are not migrated: create one from the updated template or
+replace it from `clock-radion-ui.json`. To edit one manually, replace the first
+three Full-screen Clock pages with **Clock Radio full-screen clock**, selecting
+Full analog, Full digital and Full square digital. Keep Wide Analog, Wide
+Digital and Green Analog. Set the Swipe card and **all six pages** to seven
+rows, the separator below it to 12 px, and the view's UI scale, margins and card
+spacing as above. Adjust matching page sizes for other displays.
 On narrow screens KS may stack the Clock view's sections; adjust the view's
 column widths if needed.
 
@@ -170,7 +178,7 @@ and media data for its own cards.
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.7`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.8`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

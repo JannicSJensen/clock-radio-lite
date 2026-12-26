@@ -21,6 +21,10 @@
       "seconds": 120
     },
     "icon": "mdi:clock-outline",
+    "screen": [
+      788,
+      394
+    ],
     "views": [
       {
         "path": "clock",
@@ -124,17 +128,12 @@
           {
             "cards": [
               {
-                "type": "separator",
-                "separator_style": "space",
-                "height": 60
-              },
-              {
                 "type": "swipe",
                 "show_dots": false,
                 "loop": true,
                 "grid_options": {
                   "columns": 12,
-                  "rows": 5
+                  "rows": 10
                 },
                 "cards": [
                   {
@@ -144,7 +143,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 5
+                      "rows": 10
                     }
                   },
                   {
@@ -154,7 +153,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 5
+                      "rows": 10
                     }
                   },
                   {
@@ -164,7 +163,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 5
+                      "rows": 10
                     }
                   },
                   {
@@ -174,7 +173,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 5
+                      "rows": 10
                     }
                   },
                   {
@@ -184,7 +183,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 5
+                      "rows": 10
                     }
                   },
                   {
@@ -194,7 +193,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 5
+                      "rows": 10
                     }
                   }
                 ]
@@ -202,7 +201,7 @@
               {
                 "type": "separator",
                 "separator_style": "space",
-                "height": 48
+                "height": 40
               }
             ]
           }
@@ -213,9 +212,16 @@
         "title": "Full-screen Clock",
         "icon": "mdi:clock-outline",
         "max_columns": 1,
+        "ui_scale": 100,
         "margins": {
           "top": 0,
-          "bottom": 0
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "spacing": {
+          "cards": 6,
+          "sections": 0
         },
         "sections": [
           {
@@ -230,7 +236,7 @@
                 },
                 "cards": [
                   {
-                    "type": "plugin:clock-radio-lite/clock",
+                    "type": "plugin:clock-radio-lite/full-screen-clock",
                     "name": "Full Analog",
                     "face": "full-analog",
                     "palette": "scheduled",
@@ -241,7 +247,7 @@
                     }
                   },
                   {
-                    "type": "plugin:clock-radio-lite/clock",
+                    "type": "plugin:clock-radio-lite/full-screen-clock",
                     "name": "Full Digital",
                     "face": "full-digital",
                     "palette": "scheduled",
@@ -252,7 +258,7 @@
                     }
                   },
                   {
-                    "type": "plugin:clock-radio-lite/clock",
+                    "type": "plugin:clock-radio-lite/full-screen-clock",
                     "name": "Full Square Digital",
                     "face": "digital-square",
                     "palette": "scheduled",

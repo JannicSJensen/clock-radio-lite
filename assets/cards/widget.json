@@ -153,8 +153,9 @@
         },
         {
           "type": "text",
-          "x": 598,
+          "x": 865,
           "y": 105,
+          "align": "center",
           "baseline": "middle",
           "size": 44,
           "weight": "bold",
@@ -164,8 +165,9 @@
         },
         {
           "type": "text",
-          "x": 598,
+          "x": 865,
           "y": 275,
+          "align": "center",
           "baseline": "middle",
           "size": 240,
           "weight": "bold",
@@ -175,8 +177,9 @@
         },
         {
           "type": "text",
-          "x": 604,
+          "x": 865,
           "y": 455,
+          "align": "center",
           "baseline": "middle",
           "size": 43,
           "weight": "semibold",

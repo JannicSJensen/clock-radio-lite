@@ -146,9 +146,9 @@
         ]
       }]
     },
-    { "type": "text", "x": 598, "y": 105, "baseline": "middle", "size": 44, "weight": "bold", "fill": "=accent", "text": "=upper(date(now, 'EEEE'))", "visible": "=widget == 'date'" },
-    { "type": "text", "x": 598, "y": 275, "baseline": "middle", "size": 240, "weight": "bold", "fill": "=primary", "text": "=str(now.day)", "visible": "=widget == 'date'" },
-    { "type": "text", "x": 604, "y": 455, "baseline": "middle", "size": 43, "weight": "semibold", "fill": "=muted", "text": "=date(now, 'MMMM yyyy')", "visible": "=widget == 'date'" },
+    { "type": "text", "x": 865, "y": 105, "align": "center", "baseline": "middle", "size": 44, "weight": "bold", "fill": "=accent", "text": "=upper(date(now, 'EEEE'))", "visible": "=widget == 'date'" },
+    { "type": "text", "x": 865, "y": 275, "align": "center", "baseline": "middle", "size": 240, "weight": "bold", "fill": "=primary", "text": "=str(now.day)", "visible": "=widget == 'date'" },
+    { "type": "text", "x": 865, "y": 455, "align": "center", "baseline": "middle", "size": 43, "weight": "semibold", "fill": "=muted", "text": "=date(now, 'MMMM yyyy')", "visible": "=widget == 'date'" },
     { "type": "text", "x": 865, "y": 105, "align": "center", "baseline": "middle", "size": 52, "weight": "bold", "fill": "=accent", "text": "=upper(date(now, 'EEEE'))", "visible": "=widget == 'large-date'" },
     { "type": "text", "x": 865, "y": 275, "align": "center", "baseline": "middle", "size": 280, "weight": "bold", "fill": "=primary", "text": "=str(now.day)", "visible": "=widget == 'large-date'" },
     { "type": "text", "x": 865, "y": 455, "align": "center", "baseline": "middle", "size": 43, "weight": "semibold", "fill": "=muted", "text": "=date(now, 'MMMM yyyy')", "visible": "=widget == 'large-date'" },

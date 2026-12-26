@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "clock-radio-lite",
   "name": "Clock Radio Lite",
-  "version": "0.18.7",
+  "version": "0.18.8",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.30",
   "description": "Clock Radio-inspired native clock faces and calendar with the original colors.",
@@ -118,6 +118,43 @@
               { "value": "digital-square", "label": "Digital, square" },
               { "value": "full-analog", "label": "Full analog" },
               { "value": "full-digital", "label": "Full digital" }
+            ]
+          },
+          {
+            "key": "palette", "type": "select", "name": "Clock colors", "default": "day",
+            "options": [
+              { "value": "day", "label": "Day" },
+              { "value": "night", "label": "Red night" },
+              { "value": "scheduled", "label": "Red night (22:00 to 07:00)" }
+            ]
+          },
+          {
+            "key": "time_format", "type": "select", "name": "Time format", "default": "24",
+            "options": [
+              { "value": "automatic", "label": "Automatic (device)" },
+              { "value": "12", "label": "12-hour" },
+              { "value": "24", "label": "24-hour" }
+            ]
+          },
+          { "key": "seconds", "type": "switch", "name": "Show seconds", "default": true },
+          { "key": "alarm_entity", "type": "entity", "name": "Next alarm timestamp sensor", "domains": ["sensor"] }
+        ]
+      },
+      {
+        "key": "full-screen-clock",
+        "name": "Clock Radio full-screen clock",
+        "description": "Landscape analog and digital faces for the Echo Show 5.",
+        "icon": "mdi:clock-outline",
+        "group": "information",
+        "template": "cards/full-screen-clock.json",
+        "size": { "columns": 12, "rows": 7 },
+        "settings": [
+          {
+            "key": "face", "type": "select", "name": "Clock face", "default": "full-analog",
+            "options": [
+              { "value": "full-analog", "label": "Full analog" },
+              { "value": "full-digital", "label": "Full digital" },
+              { "value": "digital-square", "label": "Full square digital" }
             ]
           },
           {

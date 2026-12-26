@@ -2,7 +2,7 @@
   "type": "vector",
   "shell": false,
   "view_box": [960, 480],
-  "fit": "contain",
+  "fit": "fill",
   "let": {
     "analog": "=config.face == 'analog'",
     "seconds": "=config.seconds ? now.second : 0",
