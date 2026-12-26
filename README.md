@@ -52,9 +52,10 @@ Requires Kiosk Satellite **2026.12.30 or newer** and Android 7.0 or newer.
 5. In **Settings > Native Dashboards > User Interface**, enable **Dashboard
    carousel** and set its direction to **Horizontal**. This setting is off by
    default and is required to move between views.
-6. On the Clock and Full-screen Clock views, swipe the empty space below the
-   clock or widget to switch between **Clock** and **Full-screen Clock**.
-   Swiping the clock or widget itself changes that section's pages instead.
+6. On the Clock view, swipe the empty space below the widget to switch to
+   **Full-screen Clock**. Swipe the empty space below the full-screen clock to
+   return. Swiping the clock or widget itself changes that section's pages
+   instead.
 7. In the dashboard editor, open **Dashboard settings > Close button** and
    turn off **Show close button**. This applies to every view. Kiosk Satellite
    does not carry this setting over from templates; the import file already
@@ -120,8 +121,11 @@ editor. The new presets use **Clock colors > Red night (22:00 to 07:00)**, based
 on the kiosk's local time. Each card can also stay in **Day** or **Red night**.
 Existing cards without a color setting stay in Day mode.
 
-The Clock view's Swipe cards and their pages are ten rows tall. The Full-screen
-Clock Swipe card and all six pages are seven rows tall, with a 12 px separator,
+The Clock view's clock Swipe card and pages are ten rows tall. Its widget Swipe
+card and pages are six rows tall, leaving a 60 px blank swipe area below the
+widget on an Echo Show 5. On an existing dashboard, set the widget Swipe card
+and **each of its six pages** to six rows and its separator to 60 px.
+The Full-screen Clock Swipe card and all six pages are seven rows tall, with a 12 px separator,
 to fit an Echo Show 5. Existing dashboards retain their old sizes: in the
 dashboard editor, set the Full-screen Clock Swipe card and **each of its six
 pages** to seven rows, and set the separator below it to 12 px. Adjust these
@@ -163,7 +167,7 @@ and media data for its own cards.
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.5`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.6`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

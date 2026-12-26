@@ -36,17 +36,16 @@ class PluginTests(unittest.TestCase):
         sections = views[0]["sections"]
         self.assertEqual(len(sections), 2)
         expected = [
-            ("clock", "face", {"analog", "analog-round", "digital", "digital-square", "full-analog", "full-digital"}),
-            ("widget", "widget", {"calendar", "date-calendar", "date", "large-date", "weather", "none"}),
+            ("clock", "face", {"analog", "analog-round", "digital", "digital-square", "full-analog", "full-digital"}, 10, 40),
+            ("widget", "widget", {"calendar", "date-calendar", "date", "large-date", "weather", "none"}, 6, 60),
         ]
-        for section, (key, field, values) in zip(sections, expected):
+        for section, (key, field, values, rows, space) in zip(sections, expected):
             self.assertEqual(len(section["cards"]), 2)
             swipe = section["cards"][0]
             self.assertEqual(swipe["type"], "swipe")
             self.assertTrue(swipe["loop"])
             self.assertIs(swipe["show_dots"], False)
-            self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": 10})
-            self.assertEqual(definitions[key]["size"], swipe["grid_options"])
+            self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": rows})
             cards = swipe["cards"]
             self.assertEqual(len(cards), len(values))
             self.assertEqual({card[field] for card in cards}, values)
@@ -64,7 +63,11 @@ class PluginTests(unittest.TestCase):
                     if card.get("widget") == "weather":
                         self.assertNotIn("entity", card)
             self.assertEqual(section["cards"][1],
-                             {"type": "separator", "separator_style": "space", "height": 40})
+                             {"type": "separator", "separator_style": "space", "height": space})
+        # Keep the widget's blank swipe target visible on an Echo Show 5.
+        rows = sections[1]["cards"][0]["grid_options"]["rows"]
+        height = rows * 48 + (rows - 1) * 6 + 6 + sections[1]["cards"][1]["height"]
+        self.assertLessEqual(height, 480 * 160 / 195)
 
     def test_full_screen_clock_view_swipes_between_full_faces(self):
         template = json.loads((ROOT / "assets/templates/standby.json").read_text())

@@ -129,7 +129,7 @@
                 "loop": true,
                 "grid_options": {
                   "columns": 12,
-                  "rows": 10
+                  "rows": 6
                 },
                 "cards": [
                   {
@@ -139,7 +139,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 10
+                      "rows": 6
                     }
                   },
                   {
@@ -149,7 +149,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 10
+                      "rows": 6
                     }
                   },
                   {
@@ -159,7 +159,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 10
+                      "rows": 6
                     }
                   },
                   {
@@ -169,7 +169,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 10
+                      "rows": 6
                     }
                   },
                   {
@@ -179,7 +179,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 10
+                      "rows": 6
                     }
                   },
                   {
@@ -189,7 +189,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 10
+                      "rows": 6
                     }
                   }
                 ]
@@ -197,7 +197,7 @@
               {
                 "type": "separator",
                 "separator_style": "space",
-                "height": 40
+                "height": 60
               }
             ]
           }

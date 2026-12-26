@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.6
+
+- Shorten the widget Swipe card and make its blank view-navigation area larger
+  and visible on an Echo Show 5, while keeping the clock's size.
+
 ## 0.18.5
 
 - Hide Swipe card page dots on the clock, widget and full-screen clock.
