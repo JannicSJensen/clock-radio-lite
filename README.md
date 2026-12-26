@@ -138,34 +138,31 @@ tall, with a 40 px separator below each for view navigation. Keep both Swipe
 cards at the same height and vertical position to align their centers. On a
 shorter screen, reduce both Swipe cards and all their pages to the same number
 of rows if the separators are off-screen.
-The Full-screen Clock Swipe card and all six pages are eight rows tall, with a
-9 px separator. At KS's **Echo Show 5** viewport (787×393 logical pixels), the
-eight compact rows occupy 384 px and the navigation strip occupies the remaining
-9 px, without scrolling. The view uses 100% UI scale, zero margins and zero
+The device-tested Full-screen Clock sizing is **12 columns and 11 rows** for
+the Swipe card and **all six pages**. The full-screen card definitions use the
+same default size. The template retains a 9 px separator below the Swipe card
+for view navigation, 100% UI scale, zero margins and zero
 card spacing. All six faces scale proportionally inside their cards, rather
-than stretching to match a different aspect ratio. The analog dial is still
-oval and the square digital ring is still a rounded rectangle by design.
+than stretching to match a different aspect ratio. Full Analog, Full Digital
+and Wide Analog use circular dials sized to the available height, leaving
+space at the sides. Green Analog's numerals also follow a circle. The Full
+Square Digital ring remains a rounded rectangle by design.
 Existing dashboards are not migrated: create one from the updated template or
 replace it from `clock-radion-ui.json`. To edit one manually, replace the first
 three Full-screen Clock pages with **Clock Radio full-screen clock**, selecting
 Full analog, Full digital and Full square digital. Keep Wide Analog, Wide
-Digital and Green Analog. Set the Swipe card and **all six pages** to eight
+Digital and Green Analog. Set the Swipe card and **all six pages** to eleven
 rows, the separator below it to 9 px, and the view's UI scale, margins and card
 spacing as above. Adjust matching page sizes for other displays.
-In the remote editor, select **Viewport > Echo Show 5**, not **Created on** if
-that lists a larger screen such as 962×601. Replacing a dashboard from a file
-retains its creation size; selecting Echo Show 5 changes only the preview.
-The editor's Header, Footer and Add card/section controls make its canvas taller
-than 393 px. Check the live dashboard after closing the editor: those controls
-are not part of the clock view. Fixed grid rows do not automatically fill
-larger kiosk screens.
-For the live device's logical dimensions, choose **Viewport > This kiosk**.
-If it reports a taller landscape viewport, resize the Swipe card and all six
-pages together, leaving room for the 9 px navigation strip. For example, on a
-**960×480 logical** viewport at 100% UI scale, use nine rows with 4 px card
-spacing (432 px of rows + 32 px of row gaps + 4 px gap + 9 px separator).
-Do not use those settings just because the panel has 960×480 physical pixels.
-For the **962×601** viewport, use ten rows with 3 px card spacing instead.
+In the remote editor, choose **Viewport > This kiosk** for the live device's
+logical dimensions. The template retains the **Echo Show 5** preset
+(787×393 logical pixels) for preview; that preset and the panel's 960×480
+physical pixels do not determine the device-tested row count. Replacing a
+dashboard from a file retains its creation size; selecting a viewport changes
+only the preview. Check the live dashboard after closing the editor: its
+Header, Footer and Add card/section controls are not part of the clock view.
+For other displays, resize the Swipe card and all six pages together; fixed
+grid rows do not automatically fill every kiosk viewport.
 On narrow screens KS may stack the Clock view's sections; adjust the view's
 column widths if needed.
 
@@ -204,7 +201,7 @@ and media data for its own cards.
 Install JDK 17 and Android SDK build-tools and a platform (for example,
 `sdkmanager "platforms;android-35" "build-tools;35.0.0"`), with `ANDROID_HOME`
 pointing to the SDK. Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.12`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.13`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

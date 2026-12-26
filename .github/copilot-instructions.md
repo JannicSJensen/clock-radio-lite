@@ -18,6 +18,9 @@
 - Template-created dashboards are editable copies: plugin updates do not migrate
   existing dashboards. Layout, swiping and controls need verification on a
   target kiosk; browser screenshots show the earlier combined card.
+- The device-tested full-screen clock size is 12 columns by 11 rows. Keep its
+  Swipe card, all six pages and their manifest defaults matched; do not infer
+  the live row count from the Echo Show 5 editor preview's pixel dimensions.
 
 ## Development
 

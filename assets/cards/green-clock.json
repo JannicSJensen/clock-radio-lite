@@ -25,10 +25,10 @@
     "view_box": [960, 480],
     "fit": "contain",
     "ops": [
-    { "type": "text", "x": 480, "y": 120, "align": "center", "baseline": "middle", "size": 240, "weight": "light", "font": "system", "fill": "=numerals", "text": "12" },
-    { "type": "text", "x": 806, "y": 240, "align": "center", "baseline": "middle", "size": 240, "weight": "light", "font": "system", "fill": "=numerals", "text": "3" },
-    { "type": "text", "x": 480, "y": 360, "align": "center", "baseline": "middle", "size": 240, "weight": "light", "font": "system", "fill": "=numerals", "text": "6" },
-    { "type": "text", "x": 154, "y": 240, "align": "center", "baseline": "middle", "size": 240, "weight": "light", "font": "system", "fill": "=numerals", "text": "9" },
+    { "type": "text", "x": 480, "y": 90, "align": "center", "baseline": "middle", "size": 160, "weight": "light", "font": "system", "fill": "=numerals", "text": "12" },
+    { "type": "text", "x": 630, "y": 240, "align": "center", "baseline": "middle", "size": 160, "weight": "light", "font": "system", "fill": "=numerals", "text": "3" },
+    { "type": "text", "x": 480, "y": 390, "align": "center", "baseline": "middle", "size": 160, "weight": "light", "font": "system", "fill": "=numerals", "text": "6" },
+    { "type": "text", "x": 330, "y": 240, "align": "center", "baseline": "middle", "size": 160, "weight": "light", "font": "system", "fill": "=numerals", "text": "9" },
     {
       "type": "group", "rotate": "=(now.hour % 12) * 30 + now.minute / 2", "origin": [480, 240],
       "ops": [{ "type": "line", "x1": 480, "y1": 245, "x2": 480, "y2": 125, "stroke": "=hands", "width": 13, "cap": "round" }]

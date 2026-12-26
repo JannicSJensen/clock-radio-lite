@@ -236,7 +236,7 @@
                 "loop": true,
                 "grid_options": {
                   "columns": 12,
-                  "rows": 8
+                  "rows": 11
                 },
                 "cards": [
                   {
@@ -247,7 +247,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 8
+                      "rows": 11
                     }
                   },
                   {
@@ -258,7 +258,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 8
+                      "rows": 11
                     }
                   },
                   {
@@ -269,7 +269,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 8
+                      "rows": 11
                     }
                   },
                   {
@@ -280,7 +280,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 8
+                      "rows": 11
                     }
                   },
                   {
@@ -291,7 +291,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 8
+                      "rows": 11
                     }
                   },
                   {
@@ -301,7 +301,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 8
+                      "rows": 11
                     }
                   }
                 ]

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.18.13
+
+- Make Full Analog, Full Digital and Wide Analog dials circular, including
+  their tick marks and hand movements. Keep Full Square Digital unchanged.
+- Arrange Green Analog's large numerals on a circle and fit Full Digital's
+  time inside its circular seconds ring.
+- Use the device-tested 12-column, 11-row size for the full-screen Swipe card,
+  all six clock pages and the corresponding card defaults.
+- Regenerate the dashboard import and replace preview-based sizing guidance
+  with the confirmed live-device configuration.
+
 ## 0.18.12
 
 - Add a plugin-wide Language selector: follow Kiosk Satellite (default), or

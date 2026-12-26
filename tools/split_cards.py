@@ -7,13 +7,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def landscape_hand(group):
+def landscape_hand(group, stretch=False):
     line = copy.deepcopy(group["ops"][0])
     angle = group["rotate"][1:]
+    scale_x = (960 if stretch else 480) / 550
     for end in ("1", "2"):
         y = line[f"y{end}"]
         distance = f"({y[1:] if isinstance(y, str) else y} - 275)"
-        line[f"x{end}"] = f"=480 - {distance} * sin({angle}) * {960 / 550}"
+        line[f"x{end}"] = f"=480 - {distance} * sin({angle}) * {scale_x}"
         line[f"y{end}"] = f"=240 + {distance} * cos({angle}) * {480 / 550}"
     if "visible" in group:
         line["visible"] = group["visible"]
@@ -33,7 +34,7 @@ def full_screen_card(clock):
                 group = op["ops"][0]
                 if group["ops"][0]["type"] == "text":
                     continue
-                op["ops"] = [landscape_hand(group)]
+                op["ops"] = [landscape_hand(group, stretch=op.get("visible") == "=square")]
             elif op["type"] == "group":
                 op = landscape_hand(op)
             drawing.append(op)
@@ -43,8 +44,14 @@ def full_screen_card(clock):
             if key in op:
                 value = op[key]
                 op[key] = f"=({value[1:]}) * {scale}" if isinstance(value, str) else value * scale
-        if op.get("text") == "=clockTime":
-            op["size"] = "=len(clockTime) > 7 ? 140 : len(clockTime) > 5 ? 170 : 260"
+        if op.get("text") in ("12", "3", "6", "9"):
+            dx, dy = {"12": (0, -1), "3": (1, 0), "6": (0, 1), "9": (-1, 0)}[op["text"]]
+            op["x"] = 480 if not dx else f"=480 {'+' if dx > 0 else '-'} radius * 0.68 * {480 / 550}"
+            op["y"] = 240 if not dy else f"=240 {'+' if dy > 0 else '-'} radius * 0.68 * {480 / 550}"
+        elif op.get("text") == "=clockTime":
+            op["size"] = ("=len(clockTime) > 7 ? 140 : len(clockTime) > 5 ? 170 : 260"
+                          if op.get("visible") == "=square" else
+                          "=len(clockTime) > 7 ? 70 : len(clockTime) > 5 ? 90 : 130")
             op["y"] = 240
         elif op.get("text") == "=pad(seconds, 2)":
             op["y"] = 370
