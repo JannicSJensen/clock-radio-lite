@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.7
+
+- Center the widget vertically while keeping blank areas for view swipes.
+
 ## 0.18.6
 
 - Shorten the widget Swipe card and make its blank view-navigation area larger

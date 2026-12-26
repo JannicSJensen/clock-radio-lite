@@ -124,12 +124,17 @@
           {
             "cards": [
               {
+                "type": "separator",
+                "separator_style": "space",
+                "height": 60
+              },
+              {
                 "type": "swipe",
                 "show_dots": false,
                 "loop": true,
                 "grid_options": {
                   "columns": 12,
-                  "rows": 6
+                  "rows": 5
                 },
                 "cards": [
                   {
@@ -139,7 +144,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 6
+                      "rows": 5
                     }
                   },
                   {
@@ -149,7 +154,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 6
+                      "rows": 5
                     }
                   },
                   {
@@ -159,7 +164,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 6
+                      "rows": 5
                     }
                   },
                   {
@@ -169,7 +174,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 6
+                      "rows": 5
                     }
                   },
                   {
@@ -179,7 +184,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 6
+                      "rows": 5
                     }
                   },
                   {
@@ -189,7 +194,7 @@
                     "palette": "scheduled",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 6
+                      "rows": 5
                     }
                   }
                 ]
@@ -197,7 +202,7 @@
               {
                 "type": "separator",
                 "separator_style": "space",
-                "height": 60
+                "height": 48
               }
             ]
           }

@@ -36,12 +36,11 @@ class PluginTests(unittest.TestCase):
         sections = views[0]["sections"]
         self.assertEqual(len(sections), 2)
         expected = [
-            ("clock", "face", {"analog", "analog-round", "digital", "digital-square", "full-analog", "full-digital"}, 10, 40),
-            ("widget", "widget", {"calendar", "date-calendar", "date", "large-date", "weather", "none"}, 6, 60),
+            ("clock", "face", {"analog", "analog-round", "digital", "digital-square", "full-analog", "full-digital"}, 10),
+            ("widget", "widget", {"calendar", "date-calendar", "date", "large-date", "weather", "none"}, 5),
         ]
-        for section, (key, field, values, rows, space) in zip(sections, expected):
-            self.assertEqual(len(section["cards"]), 2)
-            swipe = section["cards"][0]
+        for section, (key, field, values, rows) in zip(sections, expected):
+            swipe = next(card for card in section["cards"] if card["type"] == "swipe")
             self.assertEqual(swipe["type"], "swipe")
             self.assertTrue(swipe["loop"])
             self.assertIs(swipe["show_dots"], False)
@@ -62,12 +61,18 @@ class PluginTests(unittest.TestCase):
                                       {option["value"] for option in settings[option_field]["options"]})
                     if card.get("widget") == "weather":
                         self.assertNotIn("entity", card)
-            self.assertEqual(section["cards"][1],
-                             {"type": "separator", "separator_style": "space", "height": space})
-        # Keep the widget's blank swipe target visible on an Echo Show 5.
-        rows = sections[1]["cards"][0]["grid_options"]["rows"]
-        height = rows * 48 + (rows - 1) * 6 + 6 + sections[1]["cards"][1]["height"]
-        self.assertLessEqual(height, 480 * 160 / 195)
+        self.assertEqual(sections[0]["cards"][1],
+                         {"type": "separator", "separator_style": "space", "height": 40})
+        top, swipe, bottom = sections[1]["cards"]
+        self.assertEqual(top, {"type": "separator", "separator_style": "space", "height": 60})
+        self.assertEqual(bottom, {"type": "separator", "separator_style": "space", "height": 48})
+        # Center the widget and keep both view-swipe targets visible on an Echo Show 5.
+        rows = swipe["grid_options"]["rows"]
+        widget_height = rows * 48 + (rows - 1) * 6
+        screen_height = 480 * 160 / 195
+        widget_top = top["height"] + 6
+        self.assertLessEqual(widget_top + widget_height + 6 + bottom["height"], screen_height)
+        self.assertAlmostEqual(widget_top + widget_height / 2, screen_height / 2, delta=2)
 
     def test_full_screen_clock_view_swipes_between_full_faces(self):
         template = json.loads((ROOT / "assets/templates/standby.json").read_text())

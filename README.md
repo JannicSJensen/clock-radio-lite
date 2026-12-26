@@ -52,7 +52,7 @@ Requires Kiosk Satellite **2026.12.30 or newer** and Android 7.0 or newer.
 5. In **Settings > Native Dashboards > User Interface**, enable **Dashboard
    carousel** and set its direction to **Horizontal**. This setting is off by
    default and is required to move between views.
-6. On the Clock view, swipe the empty space below the widget to switch to
+6. On the Clock view, swipe the empty space above or below the widget to switch to
    **Full-screen Clock**. Swipe the empty space below the full-screen clock to
    return. Swiping the clock or widget itself changes that section's pages
    instead.
@@ -77,6 +77,9 @@ not change it. To hide dots on an existing dashboard, edit each Swipe card and
 set **Page dots** to **Off**. To add Green Analog to an existing dashboard, add the
 **Clock Radio green analog** card to its Full-screen Clock Swipe card, or
 create a new dashboard from the updated template.
+To center the widget on an existing dashboard, set the widget Swipe card and
+each of its pages to 5 rows, with a 60 px space separator above and a 48 px
+space separator below.
 
 ## Clock views and settings
 
@@ -167,7 +170,7 @@ and media data for its own cards.
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.6`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.7`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit
