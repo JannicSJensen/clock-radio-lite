@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.18.16
+
+- Automatically show a mini-player in the Clock view's right-hand widget area
+  while the kiosk's followed player has an active track, including while paused.
+- Show artwork, track and artist, progress, supported previous/play-pause/next
+  controls and volume when available. Restore the selected widget when idle.
+- Add a per-widget switch to disable the automatic mini-player without changing
+  the independent clock/widget swipes or existing dashboard layout.
+
 ## 0.18.15
 
 - Remove the "Swipe to Clock" text from the full-screen return strip while

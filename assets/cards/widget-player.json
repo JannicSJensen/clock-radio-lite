@@ -1,0 +1,92 @@
+{
+  "type": "box",
+  "visible": "=mediaVisible",
+  "padding": 12,
+  "align": "center",
+  "child": {
+    "type": "column",
+    "align": "stretch",
+    "gap": 8,
+    "children": [
+      {
+        "type": "image",
+        "src": "=player.artwork",
+        "height": 88,
+        "fit": "contain",
+        "radius": 8,
+        "visible": "=player.artwork != null"
+      },
+      {
+        "type": "text",
+        "text": "=player.title ?? player.name ?? ''",
+        "size": 20,
+        "weight": "semibold",
+        "color": "=primary",
+        "align": "center",
+        "max_lines": 2
+      },
+      {
+        "type": "text",
+        "text": "=player.artist ?? ''",
+        "size": 16,
+        "color": "=muted",
+        "align": "center",
+        "max_lines": 1,
+        "visible": "=player.artist != null && player.artist != ''"
+      },
+      {
+        "type": "progress",
+        "value": "=player.progress ?? 0",
+        "height": 4,
+        "color": "=accent",
+        "track": "=dim",
+        "visible": "=player.duration != null"
+      },
+      {
+        "type": "row",
+        "justify": "center",
+        "gap": 12,
+        "children": [
+          {
+            "type": "box",
+            "width": 52,
+            "height": 52,
+            "align": "center",
+            "visible": "=len(player.commands) == 0 || contains(player.commands, 'previous')",
+            "tap": { "action": "player", "command": "previous" },
+            "child": { "type": "icon", "icon": "mdi:skip-previous", "size": 32, "color": "=primary" }
+          },
+          {
+            "type": "box",
+            "width": 52,
+            "height": 52,
+            "align": "center",
+            "visible": "=len(player.commands) == 0 || contains(player.commands, player.playing ? 'pause' : 'play')",
+            "tap": { "action": "player", "command": "play_pause" },
+            "child": { "type": "icon", "icon": "=player.playing ? 'mdi:pause' : 'mdi:play'", "size": 36, "color": "=accent" }
+          },
+          {
+            "type": "box",
+            "width": 52,
+            "height": 52,
+            "align": "center",
+            "visible": "=len(player.commands) == 0 || contains(player.commands, 'next')",
+            "tap": { "action": "player", "command": "next" },
+            "child": { "type": "icon", "icon": "mdi:skip-next", "size": 32, "color": "=primary" }
+          }
+        ]
+      },
+      {
+        "type": "slider",
+        "value": "=player.volume ?? 0",
+        "min": 0,
+        "max": 1,
+        "height": 28,
+        "color": "=accent",
+        "track": "=dim",
+        "visible": "=player.volume != null",
+        "on_change": { "action": "player", "command": "volume", "volume": "=value" }
+      }
+    ]
+  }
+}

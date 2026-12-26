@@ -85,6 +85,18 @@ def split_cards():
         {"type": "rect", "x": 0, "y": 0, "w": 550, "h": 550, "fill": "#000000"},
         {"type": "group", "translate": [-590, 0], "ops": widget["ops"][boundary:]},
     ]
+    widget.pop("shell")
+    variables = widget.pop("let")
+    variables["mediaVisible"] = "=config.mini_player != false && player.active"
+    widget["visible"] = "=!mediaVisible"
+    player = json.loads((ROOT / "assets/cards/widget-player.json").read_text(encoding="utf-8"))
+    widget = {
+        "type": "box",
+        "shell": False,
+        "fill": "#000000",
+        "let": variables,
+        "child": {"type": "stack", "children": [widget, player]},
+    }
     return {
         "clock.json": clock,
         "widget.json": widget,

@@ -333,7 +333,8 @@ class PluginTests(unittest.TestCase):
         for name, card in split_cards().items():
             with self.subTest(name=name):
                 self.assertEqual(json.loads((ROOT / "assets/cards" / name).read_text()), card)
-                self.assertEqual(card["view_box"],
+                vector = card["child"]["children"][0] if name == "widget.json" else card
+                self.assertEqual(vector["view_box"],
                                  [960, 480] if name == "full-screen-clock.json" else [550, 550])
 
     def test_square_digital_and_large_date_render_independently(self):
@@ -348,7 +349,7 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(square_time["text"], "=clockTime")
         self.assertEqual(square_time["size"],
                          "=len(clockTime) > 7 ? 90 : len(clockTime) > 5 ? 100 : 150")
-        widget = cards["widget.json"]["ops"][1]["ops"]
+        widget = cards["widget.json"]["child"]["children"][0]["ops"][1]["ops"]
         date = [op for op in widget if op.get("visible") == "=widget == 'large-date'"]
         self.assertEqual([op["text"] for op in date],
                          ["=upper(weekdayName)", "=str(now.day)", "=monthYear"])
@@ -366,18 +367,62 @@ class PluginTests(unittest.TestCase):
         source = json.loads((ROOT / "assets/cards/standby.json").read_text())
         cards = split_cards()
         clock_ops = json.dumps(cards["clock.json"]["ops"])
-        widget_ops = json.dumps(cards["widget.json"]["ops"])
+        widget = cards["widget.json"]["child"]["children"][0]
+        widget_ops = json.dumps(widget["ops"])
         self.assertNotIn("date(now", clock_ops)
         self.assertNotIn("EEEE, MMMM d", json.dumps(source["ops"]))
         self.assertIn("=upper(weekdayName)", widget_ops)
         self.assertIn("=monthYear", widget_ops)
         self.assertEqual(source["let"]["widget"], "=full ? 'none' : config.widget")
         self.assertEqual(source["let"]["center"], "=widget == 'none' ? 570 : 275")
-        date = [op for op in cards["widget.json"]["ops"][1]["ops"]
+        date = [op for op in widget["ops"][1]["ops"]
                 if op.get("visible") == "=widget == 'date'"]
         self.assertEqual(len(date), 3)
         self.assertTrue(all(op["align"] == "center" and op["x"] == 865 for op in date))
-        self.assertEqual(cards["widget.json"]["ops"][1]["translate"], [-590, 0])
+        self.assertEqual(widget["ops"][1]["translate"], [-590, 0])
+
+    def test_widget_automatically_replaces_content_with_current_player(self):
+        widget = split_cards()["widget.json"]
+        vector, player = widget["child"]["children"]
+        self.assertEqual(widget["let"]["mediaVisible"],
+                         "=config.mini_player != false && player.active")
+        self.assertEqual(vector["visible"], "=!mediaVisible")
+        self.assertEqual(player["visible"], "=mediaVisible")
+        self.assertEqual(player, json.loads((ROOT / "assets/cards/widget-player.json").read_text()))
+        self.assertEqual(vector["view_box"], [550, 550])
+        self.assertIs(widget["shell"], False)
+        definition = next(c for c in self.manifest["dashboard"]["cards"] if c["key"] == "widget")
+        setting = next(s for s in definition["settings"] if s["key"] == "mini_player")
+        self.assertIs(setting["default"], True)
+        self.assertEqual(setting["type"], "switch")
+        # No setting is saved in the template, so existing widget pages also opt in.
+        template = json.loads((ROOT / "assets/templates/standby.json").read_text())
+        for page in template["views"][0]["sections"][1]["cards"][0]["cards"]:
+            self.assertNotIn("mini_player", page)
+
+    def test_widget_player_controls_use_native_media_and_supported_commands(self):
+        player = json.loads((ROOT / "assets/cards/widget-player.json").read_text())
+        blocks = player["child"]["children"]
+        artwork, title, artist, progress, controls, volume = blocks
+        self.assertEqual(artwork["src"], "=player.artwork")
+        self.assertEqual(title["text"], "=player.title ?? player.name ?? ''")
+        self.assertEqual(artist["visible"], "=player.artist != null && player.artist != ''")
+        self.assertEqual(progress["visible"], "=player.duration != null")
+        self.assertEqual(progress["value"], "=player.progress ?? 0")
+        buttons = controls["children"]
+        self.assertEqual([b["tap"] for b in buttons],
+                         [{"action": "player", "command": c}
+                          for c in ("previous", "play_pause", "next")])
+        for button, command in zip(buttons, ("previous", "player.playing ? 'pause' : 'play'", "next")):
+            supported = command if command.startswith("player.") else repr(command)
+            self.assertEqual(button["visible"],
+                             f"=len(player.commands) == 0 || contains(player.commands, {supported})")
+            self.assertGreaterEqual(button["width"], 48)
+            self.assertGreaterEqual(button["height"], 48)
+        self.assertEqual(buttons[1]["child"]["icon"], "=player.playing ? 'mdi:pause' : 'mdi:play'")
+        self.assertEqual(volume["visible"], "=player.volume != null")
+        self.assertEqual(volume["on_change"],
+                         {"action": "player", "command": "volume", "volume": "=value"})
 
     def test_date_names_follow_plugin_language_with_ks_fallback(self):
         source = json.loads((ROOT / "assets/cards/standby.json").read_text())
@@ -399,8 +444,9 @@ class PluginTests(unittest.TestCase):
             with self.subTest(card=name):
                 card = json.loads((ROOT / "assets/cards" / name).read_text())
                 self.assertEqual(card["let"]["monthName"], source["let"]["monthName"])
-                self.assertNotIn("date(now, 'EEEE')", json.dumps(card["ops"]))
-                self.assertNotIn("date(now, 'MMMM", json.dumps(card["ops"]))
+                vector = card["child"]["children"][0] if name == "widget.json" else card
+                self.assertNotIn("date(now, 'EEEE')", json.dumps(vector["ops"]))
+                self.assertNotIn("date(now, 'MMMM", json.dumps(vector["ops"]))
         wide = json.loads((ROOT / "assets/cards/wide-clock.json").read_text())
         self.assertEqual(wide["let"]["weekdayShort"], source["let"]["weekdayShort"])
 

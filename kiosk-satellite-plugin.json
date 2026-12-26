@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "clock-radio-lite",
   "name": "Clock Radio Lite",
-  "version": "0.18.15",
+  "version": "0.18.16",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.30",
   "description": "Clock Radio-inspired native clock faces and calendar with the original colors.",
@@ -190,12 +190,13 @@
       {
         "key": "widget",
         "name": "Clock Radio widget",
-        "description": "A date, calendar or weather widget for an independent swipe section.",
+        "description": "A date, calendar or weather widget with automatic controls for the kiosk's current player.",
         "icon": "mdi:calendar",
         "group": "information",
         "template": "cards/widget.json",
         "size": { "columns": 12, "rows": 10 },
         "settings": [
+          { "key": "mini_player", "type": "switch", "name": "Show mini-player while media is active", "default": true },
           {
             "key": "widget", "type": "select", "name": "Clock widget", "default": "calendar",
             "options": [

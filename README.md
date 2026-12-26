@@ -90,6 +90,18 @@ separator below it to 40 px.
 The **Clock** view has two sections: six clock faces on the left and six
 widget choices on the right. Swipe either independently to combine any face
 with a calendar, date and calendar, date, large date, weather or an empty widget.
+When the kiosk's player has an active track, the right-hand area automatically
+shows a mini-player instead of the selected widget. It follows **Settings >
+Media Player > Player**, just like KS's built-in player, without a Home Assistant
+entity. Choose the kiosk's own player there to control music on this device.
+The mini-player shows available artwork, title, artist and progress, with
+supported previous, play/pause and next controls and a volume slider when
+available. It stays visible while paused so playback can be resumed, and the
+selected widget returns when the player clears its track. A stopped external
+player that retains a loaded track can keep it visible.
+Turn off **Show mini-player while media is active** on each widget page to keep
+that page's normal content. Existing widget cards gain this behavior after
+updating the plugin; no dashboard import is required.
 Choose **Square Digital** and **Large Date** for the rounded-square seconds
 ring and large centered date, or **Analog** and **Date and calendar** for the
 analog clock and Sunday-first calendar. Set both cards to **Red night** for red at any
@@ -214,7 +226,7 @@ and media data for its own cards.
 Install JDK 17 and Android SDK build-tools and a platform (for example,
 `sdkmanager "platforms;android-35" "build-tools;35.0.0"`), with `ANDROID_HOME`
 pointing to the SDK. Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.15`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.16`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

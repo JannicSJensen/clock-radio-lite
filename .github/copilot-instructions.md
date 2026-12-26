@@ -38,6 +38,9 @@
   vectors. After changing it, run `python3 tools/split_cards.py` and commit the
   generated card assets. The splitter locates its boundary using the widget's
   calendar heading operation; update it if that operation changes.
+- The generated widget wraps its vector and `assets/cards/widget-player.json`
+  in mutually exclusive layers. Regenerate after editing the mini-player too;
+  use KS's `player` context and actions, not a fixed Home Assistant entity.
 - After changing the dashboard template or relevant manifest fields, regenerate
   the tracked import file with
   `python3 tools/export_dashboard.py > clock-radion-ui.json`.
