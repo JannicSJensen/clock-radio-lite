@@ -125,6 +125,8 @@ You can still change any card's face, widget, time format and seconds in the
 editor. The new presets use **Clock colors > Red night (22:00 to 07:00)**, based
 on the kiosk's local time. Each card can also stay in **Day** or **Red night**.
 Existing cards without a color setting stay in Day mode.
+Calendar, date and weekday names are displayed in Danish regardless of the
+kiosk's language.
 
 The Clock view's clock and widget Swipe cards and their pages are ten rows
 tall, with a 40 px separator below each for view navigation. Keep both Swipe
@@ -194,7 +196,7 @@ and media data for its own cards.
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.10`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.11`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

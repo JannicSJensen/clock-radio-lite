@@ -25,6 +25,14 @@
     "monthOffset": "=(now.weekday - now.day + (compact ? 36 : 35)) % 7",
     "leap": "=now.year % 4 == 0 && (now.year % 100 != 0 || now.year % 400 == 0)",
     "monthDays": "=[31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][now.month - 1]",
+    "danishWeekdays": "=['mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag', 'søndag']",
+    "danishWeekdaysShort": "=['man', 'tir', 'ons', 'tor', 'fre', 'lør', 'søn']",
+    "danishMonths": "=['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december']",
+    "danishMonthsShort": "=['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']",
+    "weekdayName": "=danishWeekdays[now.weekday - 1]",
+    "weekdayShort": "=danishWeekdaysShort[now.weekday - 1]",
+    "monthName": "=danishMonths[now.month - 1]",
+    "monthShort": "=danishMonthsShort[now.month - 1]",
     "clockTime": "=config.time_format == '24' ? date(now, 'HH:mm') : config.time_format == '12' ? date(now, 'h:mm a') : time(now)",
     "alarmAt": "=state(config.alarm_entity)",
     "alarmReady": "=alarmAt != null && date(alarmAt, 'yyyy-MM-dd') != '' && minutes_until(alarmAt) >= 0 && days_until(alarmAt) >= 0 && days_until(alarmAt) <= 1 && num(date(alarmAt, 'HH')) < 12",
@@ -32,7 +40,7 @@
     "today": "=date(now, 'yyyy-MM-dd')",
     "weatherReady": "=widget == 'weather' && entity != null && !entity.unavailable",
     "weatherName": "=entity.attributes.friendly_name ?? entity.name",
-    "weatherHeading": "=weatherReady ? weatherName + ' · ' + date(now, 'yMMMd') : 'Weather'",
+    "weatherHeading": "=weatherReady ? weatherName + ' · ' + str(now.day) + '. ' + monthName + ' ' + str(now.year) : 'Weather'",
     "weatherUnit": "=entity.attributes.temperature_unit ?? '°'",
     "daily": "=weatherReady ? find(forecast, day => date(day.datetime, 'yyyy-MM-dd') == today) : null"
   },
@@ -59,7 +67,7 @@
           "size": "=compact ? 26 : 44",
           "weight": "semibold",
           "fill": "=accent",
-          "text": "=upper(date(now, 'MMMM'))",
+          "text": "=upper(monthName)",
           "visible": "=calendar"
         },
         {
@@ -84,7 +92,7 @@
               "size": "=compact ? 20 : 31",
               "weight": "semibold",
               "fill": "=(compact ? index == 0 || index == 6 : index >= 5) ? dim : primary",
-              "text": "=upper(slice(date((compact ? '2023-01-0' : '2024-01-0') + item + 'T12:00:00', 'EEE'), 0, 1))"
+              "text": "=compact ? ['SØ', 'MA', 'TI', 'ON', 'TO', 'FR', 'LØ'][index] : ['MA', 'TI', 'ON', 'TO', 'FR', 'LØ', 'SØ'][index]"
             }
           ]
         },
@@ -160,7 +168,7 @@
           "size": 44,
           "weight": "bold",
           "fill": "=accent",
-          "text": "=upper(date(now, 'EEEE'))",
+          "text": "=upper(weekdayName)",
           "visible": "=widget == 'date'"
         },
         {
@@ -184,7 +192,7 @@
           "size": 43,
           "weight": "semibold",
           "fill": "=muted",
-          "text": "=date(now, 'MMMM yyyy')",
+          "text": "=monthName + ' ' + str(now.year)",
           "visible": "=widget == 'date'"
         },
         {
@@ -196,7 +204,7 @@
           "size": 52,
           "weight": "bold",
           "fill": "=accent",
-          "text": "=upper(date(now, 'EEEE'))",
+          "text": "=upper(weekdayName)",
           "visible": "=widget == 'large-date'"
         },
         {
@@ -220,7 +228,7 @@
           "size": 43,
           "weight": "semibold",
           "fill": "=muted",
-          "text": "=date(now, 'MMMM yyyy')",
+          "text": "=monthName + ' ' + str(now.year)",
           "visible": "=widget == 'large-date'"
         },
         {
@@ -232,7 +240,7 @@
           "size": 42,
           "weight": "semibold",
           "fill": "=accent",
-          "text": "=date(now, 'EEE')",
+          "text": "=weekdayShort",
           "visible": "=compact"
         },
         {
@@ -243,7 +251,7 @@
           "size": 42,
           "weight": "semibold",
           "fill": "=primary",
-          "text": "=date(now, 'MMM')",
+          "text": "=monthShort",
           "visible": "=compact"
         },
         {

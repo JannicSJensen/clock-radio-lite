@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.11
+
+- Show Danish weekday and month names in calendars, date widgets and clock
+  cards regardless of the kiosk's language.
+
 ## 0.18.10
 
 - Preserve the proportions of all six full-screen clock faces when the kiosk

@@ -61,7 +61,7 @@ def split_cards():
     source = json.loads((ROOT / "assets/cards/standby.json").read_text(encoding="utf-8"))
     boundary = next(
         index for index, op in enumerate(source["ops"])
-        if op.get("visible") == "=calendar" and op.get("text") == "=upper(date(now, 'MMMM'))"
+        if op.get("visible") == "=calendar" and op.get("text") == "=upper(monthName)"
     )
     clock = copy.deepcopy(source)
     clock["view_box"] = [550, 550]

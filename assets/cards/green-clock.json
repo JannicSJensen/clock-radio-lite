@@ -4,6 +4,9 @@
   "fill": "=background",
   "let": {
     "seconds": "=config.seconds ? now.second : 0",
+    "danishWeekdaysShort": "=['man', 'tir', 'ons', 'tor', 'fre', 'lør', 'søn']",
+    "danishMonthsShort": "=['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec']",
+    "todayLabel": "=danishWeekdaysShort[now.weekday - 1] + ' ' + str(now.day) + '. ' + danishMonthsShort[now.month - 1]",
     "night": "=config.palette == 'night' || (config.palette == 'scheduled' && (now.hour >= 22 || now.hour < 7))",
     "background": "=night ? '#000000' : '#9DBF83'",
     "numerals": "=night ? '#8C1813' : '#101510'",
@@ -34,7 +37,7 @@
       "ops": [{ "type": "line", "x1": 480, "y1": 27, "x2": 480, "y2": 285, "stroke": "=hands", "width": 3, "cap": "round" }]
     },
     { "type": "circle", "cx": 480, "cy": 240, "r": 9, "fill": "=hands" },
-    { "type": "text", "x": 60, "y": 450, "baseline": "middle", "size": 27, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=date(now, 'EEE MMM') + ' ' + str(now.day)" },
+    { "type": "text", "x": 60, "y": 450, "baseline": "middle", "size": 27, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=todayLabel" },
     { "type": "icon", "cx": 750, "cy": 450, "size": 27, "fill": "=numerals", "icon": "mdi:alarm", "visible": "=alarmReady" },
     { "type": "text", "x": 772, "y": 450, "baseline": "middle", "size": 27, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=alarmTime", "visible": "=alarmReady" }
     ]
