@@ -1,8 +1,13 @@
 import hashlib
+import io
 import json
 import math
+import os
+import subprocess
+import tempfile
 import unittest
 import zipfile
+from pathlib import Path
 
 from tools.build import ROOT, build
 from tools.export_dashboard import export_dashboard
@@ -16,7 +21,7 @@ class PluginTests(unittest.TestCase):
     def test_manifest_assets_and_dashboard(self):
         manifest = self.manifest
         self.assertEqual(set(manifest["capabilities"]), {"dashboard.card", "dashboard.skin", "dashboard.template"})
-        self.assertNotIn("entryClass", manifest)
+        self.assertEqual(manifest["entryClass"], "io.github.jannicsjensen.clockradio.LanguageSettings")
         dashboard = manifest["dashboard"]
         for category, field in (("cards", "template"), ("skins", "skin"), ("templates", "template")):
             for entry in dashboard[category]:
@@ -190,8 +195,8 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(len(groups), 3)
         self.assertEqual(groups[-1]["visible"], "=config.seconds")
         self.assertIn("=todayLabel", json.dumps(vector["ops"]))
-        self.assertEqual(card["let"]["todayLabel"],
-                         "=danishWeekdaysShort[now.weekday - 1] + ' ' + str(now.day) + '. ' + danishMonthsShort[now.month - 1]")
+        self.assertIn("danish ? danishWeekdaysShort[now.weekday - 1]", card["let"]["todayLabel"])
+        self.assertIn(": date(now, 'EEE MMM') + ' ' + str(now.day)", card["let"]["todayLabel"])
         settings = next(c["settings"] for c in self.manifest["dashboard"]["cards"] if c["key"] == "green-clock")
         formats = next(s for s in settings if s["key"] == "time_format")
         self.assertEqual(formats["default"], "24")
@@ -224,8 +229,9 @@ class PluginTests(unittest.TestCase):
                          "['mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag', 'søndag']")
         labels = next(op for op in source["ops"] if op["type"] == "repeat"
                       and op["items"] == [1, 2, 3, 4, 5, 6, 7])
-        self.assertEqual(labels["ops"][0]["text"],
-                         "=compact ? ['SØ', 'MA', 'TI', 'ON', 'TO', 'FR', 'LØ'][index] : ['MA', 'TI', 'ON', 'TO', 'FR', 'LØ', 'SØ'][index]")
+        self.assertIn("danish ? (compact ? ['SØ', 'MA', 'TI', 'ON', 'TO', 'FR', 'LØ'][index] : ['MA', 'TI', 'ON', 'TO', 'FR', 'LØ', 'SØ'][index])",
+                      labels["ops"][0]["text"])
+        self.assertIn("(compact ? '2023-01-0' : '2024-01-0') + item", labels["ops"][0]["text"])
         for day in range(1, 32):
             for weekday in range(1, 8):
                 offset = (weekday - day + 36) % 7
@@ -282,7 +288,7 @@ class PluginTests(unittest.TestCase):
         widget = cards["widget.json"]["ops"][1]["ops"]
         date = [op for op in widget if op.get("visible") == "=widget == 'large-date'"]
         self.assertEqual([op["text"] for op in date],
-                         ["=upper(weekdayName)", "=str(now.day)", "=monthName + ' ' + str(now.year)"])
+                         ["=upper(weekdayName)", "=str(now.day)", "=monthYear"])
         self.assertTrue(all(op["align"] == "center" for op in date))
         for key in ("clock", "standby"):
             settings = next(card["settings"] for card in self.manifest["dashboard"]["cards"] if card["key"] == key)
@@ -301,7 +307,7 @@ class PluginTests(unittest.TestCase):
         self.assertNotIn("date(now", clock_ops)
         self.assertNotIn("EEEE, MMMM d", json.dumps(source["ops"]))
         self.assertIn("=upper(weekdayName)", widget_ops)
-        self.assertIn("=monthName + ' ' + str(now.year)", widget_ops)
+        self.assertIn("=monthYear", widget_ops)
         self.assertEqual(source["let"]["widget"], "=full ? 'none' : config.widget")
         self.assertEqual(source["let"]["center"], "=widget == 'none' ? 570 : 275")
         date = [op for op in cards["widget.json"]["ops"][1]["ops"]
@@ -310,13 +316,22 @@ class PluginTests(unittest.TestCase):
         self.assertTrue(all(op["align"] == "center" and op["x"] == 865 for op in date))
         self.assertEqual(cards["widget.json"]["ops"][1]["translate"], [-590, 0])
 
-    def test_date_names_are_danish_in_every_clock_and_widget(self):
+    def test_date_names_follow_plugin_language_with_ks_fallback(self):
         source = json.loads((ROOT / "assets/cards/standby.json").read_text())
         self.assertEqual(source["let"]["danishMonths"][1:],
                          "['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december']")
-        self.assertEqual(source["let"]["weekdayName"], "=danishWeekdays[now.weekday - 1]")
-        self.assertEqual(source["let"]["monthName"], "=danishMonths[now.month - 1]")
-        self.assertIn(" + '. ' + monthName + ' ' + str(now.year)", source["let"]["weatherHeading"])
+        for field, names, index, pattern in (
+            ("weekdayName", "Weekdays", "now.weekday", "EEEE"),
+            ("weekdayShort", "WeekdaysShort", "now.weekday", "EEE"),
+            ("monthName", "Months", "now.month", "MMMM"),
+            ("monthShort", "MonthsShort", "now.month", "MMM"),
+        ):
+            self.assertEqual(source["let"][field],
+                             f"=danish ? danish{names}[{index} - 1] : english ? english{names}[{index} - 1] : date(now, '{pattern}')")
+        self.assertEqual(source["let"]["monthYear"],
+                         "=danish || english ? monthName + ' ' + str(now.year) : date(now, 'MMMM yyyy')")
+        self.assertIn(": date(now, 'yMMMd')", source["let"]["todayDate"])
+        self.assertIn("weatherName + ' · ' + todayDate", source["let"]["weatherHeading"])
         for name in ("standby.json", "clock.json", "widget.json", "full-screen-clock.json"):
             with self.subTest(card=name):
                 card = json.loads((ROOT / "assets/cards" / name).read_text())
@@ -324,7 +339,33 @@ class PluginTests(unittest.TestCase):
                 self.assertNotIn("date(now, 'EEEE')", json.dumps(card["ops"]))
                 self.assertNotIn("date(now, 'MMMM", json.dumps(card["ops"]))
         wide = json.loads((ROOT / "assets/cards/wide-clock.json").read_text())
-        self.assertEqual(wide["let"]["weekdayShort"], "=danishWeekdaysShort[now.weekday - 1]")
+        self.assertEqual(wide["let"]["weekdayShort"], source["let"]["weekdayShort"])
+
+    def test_language_selector_is_shared_by_all_date_cards(self):
+        setting = next(s for s in self.manifest["settings"] if s["key"] == "language")
+        self.assertEqual(setting["type"], "select")
+        self.assertEqual(setting["default"], "Kiosk Satellite")
+        self.assertEqual(setting["options"], ["Kiosk Satellite", "English", "Danish"])
+        for definition in self.manifest["dashboard"]["cards"]:
+            if definition["key"] == "music-queue":
+                continue
+            with self.subTest(card=definition["key"]):
+                card = json.loads((ROOT / "assets" / definition["template"]).read_text())
+                self.assertEqual(card["let"]["language"], "=data.settings.language ?? 'automatic'")
+                self.assertEqual(card["let"]["danish"], "=language == 'da'")
+                self.assertEqual(card["let"]["english"], "=language == 'en'")
+                self.assertFalse(any(s["key"] == "language" for s in definition["settings"]))
+
+    def test_language_bridge_publishes_defaults_changes_and_restart(self):
+        java_home = os.environ.get("JAVA_HOME")
+        javac = str(Path(java_home) / "bin/javac") if java_home else "javac"
+        java = str(Path(java_home) / "bin/java") if java_home else "java"
+        sources = sorted((ROOT / "sdk/src").rglob("*.java")) + sorted((ROOT / "src").rglob("*.java"))
+        sources.append(ROOT / "tests/java/LanguageSettingsTest.java")
+        with tempfile.TemporaryDirectory(prefix="clock-radio-test-") as classes:
+            subprocess.run([javac, "--release", "8", "-Xlint:all", "-Werror",
+                            "-d", classes, *map(str, sources)], check=True)
+            subprocess.run([java, "-ea", "-cp", classes, "LanguageSettingsTest"], check=True)
 
     def test_import_file_matches_the_plugin_template(self):
         imported = json.loads((ROOT / "clock-radion-ui.json").read_text())
@@ -346,7 +387,11 @@ class PluginTests(unittest.TestCase):
             self.assertIn("assets/cards/widget.json", archive.namelist())
             self.assertIn("assets/cards/music-queue.json", archive.namelist())
             self.assertIn("assets/skins/standby.json", archive.namelist())
-            self.assertNotIn("plugin.jar", archive.namelist())
+            with zipfile.ZipFile(io.BytesIO(archive.read("plugin.jar"))) as code:
+                self.assertEqual(code.namelist(), ["classes.dex"])
+                dex = code.read("classes.dex")
+                self.assertTrue(dex.startswith(b"dex\n"))
+                self.assertIn(b"LanguageSettings", dex)
         checksum = package.with_suffix(".zip.sha256").read_text()
         self.assertEqual(checksum, f"{hashlib.sha256(package.read_bytes()).hexdigest()}  {package.name}\n")
         self.assertEqual((ROOT / "dist/kiosk-satellite-plugin.json").read_bytes(),

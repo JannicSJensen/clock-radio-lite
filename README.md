@@ -1,7 +1,8 @@
 # Clock Radio Lite
 
 A prototype native Kiosk Satellite bedside dashboard, separate from the
-Clock Radio app. This files-only plugin runs no executable plugin code.
+Clock Radio app. Kiosk Satellite draws the dashboard assets; a small Java
+settings bridge shares the plugin's language choice with its cards.
 
 ## Clock previews
 
@@ -125,8 +126,12 @@ You can still change any card's face, widget, time format and seconds in the
 editor. The new presets use **Clock colors > Red night (22:00 to 07:00)**, based
 on the kiosk's local time. Each card can also stay in **Day** or **Red night**.
 Existing cards without a color setting stay in Day mode.
-Calendar, date and weekday names are displayed in Danish regardless of the
-kiosk's language.
+In **Settings > Plugin Manager > Clock Radio Lite > Language**, choose
+**Kiosk Satellite** (the default) to follow KS's built-in language, or choose
+**Danish** or **English** to override weekday and month names across all plugin
+cards. This does not change KS's interface language or Home Assistant's weather
+condition text. After updating from 0.18.11, select **Danish** to keep Danish
+date names. Existing dashboards use the setting without needing to be recreated.
 
 The Clock view's clock and widget Swipe cards and their pages are ten rows
 tall, with a 40 px separator below each for view navigation. Keep both Swipe
@@ -188,21 +193,28 @@ existing dashboards.
 
 ## Privacy
 
-The plugin contains only dashboard assets and makes no network requests. KS
+The plugin's settings bridge makes no network requests and only publishes the
+chosen language to its own cards. KS
 contacts GitHub for installation and update checks. KS reads a selected weather
 entity and optional next-alarm sensor from Home Assistant and handles calendar
 and media data for its own cards.
 
 ## Development and releases
 
-Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.11`. The latter makes the ZIP, checksum and release
+Install JDK 17 and Android SDK build-tools and a platform (for example,
+`sdkmanager "platforms;android-35" "build-tools;35.0.0"`), with `ANDROID_HOME`
+pointing to the SDK. Run `python3 -m unittest discover -s tests -v` and
+`python3 tools/build.py 0.18.12`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit
 and push, then publish the matching `v`-prefixed tag as a GitHub release. The
 GitHub Actions workflow builds and attaches all three assets; KS requires
 Actions-uploaded assets for repository installation.
+
+`sdk/src` contains only the compile-time SDK 1 interface signatures used by the
+settings bridge, matching the [plugin SDK](https://github.com/jxlarrea/kiosk-satellite-plugins).
+They are not packaged; KS supplies the actual interfaces at runtime.
 
 `clock-radion-ui.json` is the importable version of the template. After
 editing `assets/templates/standby.json`, regenerate it with

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.18.12
+
+- Add a plugin-wide Language selector: follow Kiosk Satellite (default), or
+  override date names with Danish or English across all clock and widget cards.
+- Replace the always-Danish behavior with a small native settings bridge;
+  select Danish after updating to retain Danish date names.
+
 ## 0.18.11
 
 - Show Danish weekday and month names in calendars, date widgets and clock

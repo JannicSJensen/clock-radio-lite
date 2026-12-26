@@ -3,14 +3,24 @@
   "apiVersion": 1,
   "id": "clock-radio-lite",
   "name": "Clock Radio Lite",
-  "version": "0.18.11",
+  "version": "0.18.12",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.30",
   "description": "Clock Radio-inspired native clock faces and calendar with the original colors.",
   "author": "Jannic S. Jensen",
   "license": "MIT",
+  "entryClass": "io.github.jannicsjensen.clockradio.LanguageSettings",
   "capabilities": ["dashboard.skin", "dashboard.card", "dashboard.template"],
-  "settings": [],
+  "settings": [
+    {
+      "key": "language",
+      "type": "select",
+      "title": "Language",
+      "default": "Kiosk Satellite",
+      "options": ["Kiosk Satellite", "English", "Danish"],
+      "description": "Use Kiosk Satellite's language, or override weekday and month names for all Clock Radio Lite cards."
+    }
+  ],
   "dashboard": {
     "skins": [
       { "key": "standby", "name": "Clock Radio StandBy", "skin": "skins/standby.json" }

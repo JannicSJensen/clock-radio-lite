@@ -2,8 +2,10 @@
 
 ## Architecture
 
-- This is a files-only Kiosk Satellite native dashboard plugin, not the Clock
-  Radio app. `kiosk-satellite-plugin.json` registers its skin, card definitions,
+- This is a Kiosk Satellite native dashboard plugin, not the Clock Radio app.
+  A minimal Java bridge publishes the global language setting as
+  `data.settings.language`; KS still renders every card from JSON assets.
+  `kiosk-satellite-plugin.json` registers its skin, card definitions,
   settings and dashboard template; the corresponding JSON assets are drawn by
   Kiosk Satellite. Preserve the existing `standby` card for dashboards created
   with earlier versions.
@@ -20,6 +22,9 @@
 ## Development
 
 - Run all tests: `python3 -m unittest discover -s tests -v`.
+- Tests and builds require JDK 17 and an Android SDK with a platform and
+  build-tools, selected by `ANDROID_HOME`. `sdk/src` holds compile-only SDK 1
+  signatures; never package those interfaces in `plugin.jar`.
 - Run one test: `python3 -m unittest discover -s tests -p 'test_plugin.py' -k test_import_file_matches_the_plugin_template -v`.
 - Build the local package: `python3 tools/build.py VERSION`, where `VERSION`
   exactly matches the manifest version. Output goes to ignored `dist/`; the

@@ -5,8 +5,12 @@
   "fit": "contain",
   "let": {
     "analog": "=config.face == 'analog'",
+    "language": "=data.settings.language ?? 'automatic'",
+    "danish": "=language == 'da'",
+    "english": "=language == 'en'",
     "danishWeekdaysShort": "=['man', 'tir', 'ons', 'tor', 'fre', 'lør', 'søn']",
-    "weekdayShort": "=danishWeekdaysShort[now.weekday - 1]",
+    "englishWeekdaysShort": "=['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']",
+    "weekdayShort": "=danish ? danishWeekdaysShort[now.weekday - 1] : english ? englishWeekdaysShort[now.weekday - 1] : date(now, 'EEE')",
     "seconds": "=config.seconds ? now.second : 0",
     "night": "=config.palette == 'night' || (config.palette == 'scheduled' && (now.hour >= 22 || now.hour < 7))",
     "primary": "=night ? '#B31D16' : '#FFFFFF'",
