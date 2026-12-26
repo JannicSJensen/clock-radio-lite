@@ -39,7 +39,7 @@
             "cards": [
               {
                 "type": "swipe",
-                "show_dots": true,
+                "show_dots": false,
                 "loop": true,
                 "grid_options": {
                   "columns": 12,
@@ -125,7 +125,7 @@
             "cards": [
               {
                 "type": "swipe",
-                "show_dots": true,
+                "show_dots": false,
                 "loop": true,
                 "grid_options": {
                   "columns": 12,
@@ -217,7 +217,7 @@
             "cards": [
               {
                 "type": "swipe",
-                "show_dots": true,
+                "show_dots": false,
                 "loop": true,
                 "grid_options": {
                   "columns": 12,

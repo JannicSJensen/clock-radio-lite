@@ -43,7 +43,8 @@ class PluginTests(unittest.TestCase):
             self.assertEqual(len(section["cards"]), 2)
             swipe = section["cards"][0]
             self.assertEqual(swipe["type"], "swipe")
-            self.assertTrue(swipe["loop"] and swipe["show_dots"])
+            self.assertTrue(swipe["loop"])
+            self.assertIs(swipe["show_dots"], False)
             self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": 10})
             self.assertEqual(definitions[key]["size"], swipe["grid_options"])
             cards = swipe["cards"]
@@ -75,7 +76,8 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(len(view["sections"][0]["cards"]), 2)
         swipe = view["sections"][0]["cards"][0]
         self.assertEqual(swipe["type"], "swipe")
-        self.assertTrue(swipe["loop"] and swipe["show_dots"])
+        self.assertTrue(swipe["loop"])
+        self.assertIs(swipe["show_dots"], False)
         self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": 7})
         self.assertEqual({(card["type"], card.get("face")) for card in swipe["cards"]},
                          {("plugin:clock-radio-lite/clock", "full-analog"),

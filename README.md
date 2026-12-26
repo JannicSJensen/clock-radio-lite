@@ -24,8 +24,8 @@ may differ. Clock and widget pages can be combined independently.
 ### Full-screen Clock view
 
 These previews approximate the layout on a 960×480 Echo Show 5 at 195 dpi with
-an example morning alarm. The dots are illustrative; swipe below them to
-change views.
+an example morning alarm. The dots are illustrative and are hidden in the
+template; swipe below the clock to change views.
 
 | Clock | Preview |
 | --- | --- |
@@ -72,7 +72,8 @@ card and skin assets, but does not replace or migrate your dashboard.
 If you created a dashboard with an earlier version, create another from the
 updated template or delete its Alarms and Music Player views in the dashboard
 editor. Your existing dashboard stays intact; updating the plugin alone does
-not change it. To add Green Analog to an existing dashboard, add the
+not change it. To hide dots on an existing dashboard, edit each Swipe card and
+set **Page dots** to **Off**. To add Green Analog to an existing dashboard, add the
 **Clock Radio green analog** card to its Full-screen Clock Swipe card, or
 create a new dashboard from the updated template.
 
@@ -162,7 +163,7 @@ and media data for its own cards.
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.4`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.5`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

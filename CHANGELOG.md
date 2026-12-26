@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.5
+
+- Hide Swipe card page dots on the clock, widget and full-screen clock.
+
 ## 0.18.4
 
 - Enlarge the Square Digital time and seconds ring further.
