@@ -233,7 +233,6 @@
               {
                 "type": "separator",
                 "separator_style": "line",
-                "name": "Swipe to Clock",
                 "icon": "mdi:gesture-swipe-horizontal",
                 "alignment": "center",
                 "spacing": 13

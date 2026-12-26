@@ -122,7 +122,7 @@ class PluginTests(unittest.TestCase):
         strip, swipe, bottom = view["sections"][0]["cards"]
         self.assertEqual(strip["type"], "separator")
         self.assertEqual(strip["separator_style"], "line")
-        self.assertEqual(strip["name"], "Swipe to Clock")
+        self.assertNotIn("name", strip)
         self.assertEqual(strip["icon"], "mdi:gesture-swipe-horizontal")
         self.assertEqual(strip["alignment"], "center")
         self.assertEqual(swipe["type"], "swipe")

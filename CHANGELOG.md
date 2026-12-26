@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.15
+
+- Remove the "Swipe to Clock" text from the full-screen return strip while
+  retaining its swipe icon and touch area.
+
 ## 0.18.14
 
 - Add a labelled, finger-sized "Swipe to Clock" strip above the full-screen
