@@ -135,9 +135,9 @@ The Full-screen Clock Swipe card and all six pages are eight rows tall, with a
 9 px separator. At KS's **Echo Show 5** viewport (787×393 logical pixels), the
 eight compact rows occupy 384 px and the navigation strip occupies the remaining
 9 px, without scrolling. The view uses 100% UI scale, zero margins and zero
-card spacing. All six faces fill their
-card area; the full analog dial is oval and the square digital ring becomes a
-rounded rectangle rather than leaving wide empty sides.
+card spacing. All six faces scale proportionally inside their cards, rather
+than stretching to match a different aspect ratio. The analog dial is still
+oval and the square digital ring is still a rounded rectangle by design.
 Existing dashboards are not migrated: create one from the updated template or
 replace it from `clock-radion-ui.json`. To edit one manually, replace the first
 three Full-screen Clock pages with **Clock Radio full-screen clock**, selecting
@@ -152,6 +152,13 @@ The editor's Header, Footer and Add card/section controls make its canvas taller
 than 393 px. Check the live dashboard after closing the editor: those controls
 are not part of the clock view. Fixed grid rows do not automatically fill
 larger kiosk screens.
+For the live device's logical dimensions, choose **Viewport > This kiosk**.
+If it reports a taller landscape viewport, resize the Swipe card and all six
+pages together, leaving room for the 9 px navigation strip. For example, on a
+**960×480 logical** viewport at 100% UI scale, use nine rows with 4 px card
+spacing (432 px of rows + 32 px of row gaps + 4 px gap + 9 px separator).
+Do not use those settings just because the panel has 960×480 physical pixels.
+For the **962×601** viewport, use ten rows with 3 px card spacing instead.
 On narrow screens KS may stack the Clock view's sections; adjust the view's
 column widths if needed.
 
@@ -187,7 +194,7 @@ and media data for its own cards.
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.9`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.10`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

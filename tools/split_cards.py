@@ -23,7 +23,7 @@ def landscape_hand(group):
 def full_screen_card(clock):
     card = copy.deepcopy(clock)
     card["view_box"] = [960, 480]
-    card["fit"] = "fill"
+    card["fit"] = "contain"
     card["let"]["radius"] = "=262"
     drawing = []
     labels = []

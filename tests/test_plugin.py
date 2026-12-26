@@ -105,7 +105,7 @@ class PluginTests(unittest.TestCase):
                 asset = json.loads((ROOT / "assets" / definition["template"]).read_text())
                 vector = asset.get("child", asset)
                 self.assertEqual(vector["view_box"], [960, 480])
-                self.assertEqual(vector["fit"], "fill")
+                self.assertEqual(vector["fit"], "contain")
         self.assertEqual(view["sections"][0]["cards"][1],
                          {"type": "separator", "separator_style": "space", "height": 9})
         # KS Echo Show 5 preset: 787x393 logical pixels and 48-pixel compact rows.
@@ -145,7 +145,6 @@ class PluginTests(unittest.TestCase):
     def test_wide_clock_uses_optional_live_weather_and_alarm(self):
         card = json.loads((ROOT / "assets/cards/wide-clock.json").read_text())
         self.assertEqual(card["view_box"], [960, 480])
-        self.assertEqual(card["fit"], "fill")
         weather_ops = [op for op in card["ops"] if op.get("visible") == "=!analog && weatherReady"]
         self.assertEqual(len(weather_ops), 1)
         self.assertIn("entity.attributes.temperature", weather_ops[0]["text"])
@@ -181,7 +180,6 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(card["type"], "box")
         self.assertEqual(card["fill"], "=background")
         vector = card["child"]
-        self.assertEqual(vector["fit"], "fill")
         self.assertIn("now.hour >= 22 || now.hour < 7", card["let"]["night"])
         self.assertIn("'#000000'", card["let"]["background"])
         self.assertIn("'#9DBF83'", card["let"]["background"])

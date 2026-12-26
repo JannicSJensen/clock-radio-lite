@@ -5,7 +5,7 @@
     960,
     480
   ],
-  "fit": "fill",
+  "fit": "contain",
   "let": {
     "seconds": "=config.seconds ? now.second : 0",
     "full": "=config.face == 'full-analog' || config.face == 'full-digital'",

@@ -15,7 +15,7 @@
   "child": {
     "type": "vector",
     "view_box": [960, 480],
-    "fit": "fill",
+    "fit": "contain",
     "ops": [
     { "type": "text", "x": 480, "y": 120, "align": "center", "baseline": "middle", "size": 240, "weight": "light", "font": "system", "fill": "=numerals", "text": "12" },
     { "type": "text", "x": 806, "y": 240, "align": "center", "baseline": "middle", "size": 240, "weight": "light", "font": "system", "fill": "=numerals", "text": "3" },

@@ -42,6 +42,7 @@
       "title": "Full-screen Clock",
       "icon": "mdi:clock-outline",
       "max_columns": 1,
+      "background": { "type": "color", "color": "#000000" },
       "ui_scale": 100,
       "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
       "spacing": { "cards": 0, "sections": 0 },

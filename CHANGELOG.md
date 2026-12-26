@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.10
+
+- Preserve the proportions of all six full-screen clock faces when the kiosk
+  gives their cards an area that isn't exactly 2:1.
+
 ## 0.18.9
 
 - Match the Echo Show 5 preset's exact 787x393 logical viewport. Give every
