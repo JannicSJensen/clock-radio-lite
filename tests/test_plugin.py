@@ -75,10 +75,10 @@ class PluginTests(unittest.TestCase):
         template = json.loads((ROOT / "assets/templates/standby.json").read_text())
         view = next(view for view in template["views"] if view["path"] == "full-screen-clock")
         self.assertEqual(view["max_columns"], 1)
-        self.assertEqual(template["screen"], [788, 394])
+        self.assertEqual(template["screen"], [787, 393])
         self.assertEqual(view["ui_scale"], 100)
         self.assertEqual(view["margins"], {"top": 0, "right": 0, "bottom": 0, "left": 0})
-        self.assertEqual(view["spacing"], {"cards": 6, "sections": 0})
+        self.assertEqual(view["spacing"], {"cards": 0, "sections": 0})
         self.assertNotIn("header", view)
         self.assertEqual(len(view["sections"]), 1)
         self.assertEqual(len(view["sections"][0]["cards"]), 2)
@@ -86,7 +86,7 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(swipe["type"], "swipe")
         self.assertTrue(swipe["loop"])
         self.assertIs(swipe["show_dots"], False)
-        self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": 7})
+        self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": 8})
         self.assertEqual({(card["type"], card.get("face")) for card in swipe["cards"]},
                          {("plugin:clock-radio-lite/full-screen-clock", "full-analog"),
                           ("plugin:clock-radio-lite/full-screen-clock", "full-digital"),
@@ -107,12 +107,14 @@ class PluginTests(unittest.TestCase):
                 self.assertEqual(vector["view_box"], [960, 480])
                 self.assertEqual(vector["fit"], "fill")
         self.assertEqual(view["sections"][0]["cards"][1],
-                         {"type": "separator", "separator_style": "space", "height": 12})
-        # KS compact grid: 48 dp rows and 6 dp gaps on a 960x480, 195 dpi panel.
+                         {"type": "separator", "separator_style": "space", "height": 9})
+        # KS Echo Show 5 preset: 787x393 logical pixels and 48-pixel compact rows.
         rows = swipe["grid_options"]["rows"]
-        height = rows * 48 + (rows - 1) * 6 + 6 + view["sections"][0]["cards"][1]["height"]
-        self.assertLessEqual(height, 480 * 160 / 195)
-        self.assertGreaterEqual((rows * 48 + (rows - 1) * 6) / (480 * 160 / 195), .94)
+        gap = view["spacing"]["cards"]
+        clock_height = rows * 48 + (rows - 1) * gap
+        height = clock_height + gap + view["sections"][0]["cards"][1]["height"]
+        self.assertEqual(height, template["screen"][1])
+        self.assertGreaterEqual(clock_height / template["screen"][1], .97)
 
     def test_full_screen_dials_fill_landscape_without_clipping(self):
         card = split_cards()["full-screen-clock.json"]

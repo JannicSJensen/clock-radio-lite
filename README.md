@@ -25,7 +25,7 @@ may differ. Clock and widget pages can be combined independently.
 
 These older previews do not show the expanded landscape artwork introduced
 in 0.18.8. The full-screen template targets the Echo Show 5's 5.5-inch touch
-LCD (960×480 px, approximately 788×394 logical pixels at 195 dpi).
+LCD (960×480 px; KS's Echo Show 5 preset is 787×393 logical pixels).
 The dots are hidden; swipe below the clock to change views.
 
 | Clock | Preview |
@@ -131,18 +131,27 @@ tall, with a 40 px separator below each for view navigation. Keep both Swipe
 cards at the same height and vertical position to align their centers. On a
 shorter screen, reduce both Swipe cards and all their pages to the same number
 of rows if the separators are off-screen.
-The Full-screen Clock Swipe card and all six pages are seven rows tall, with a 12 px separator,
-to fill an Echo Show 5 while keeping a small view-navigation strip. The view
-uses 100% UI scale, zero margins and 6 px card spacing. All six faces fill their
+The Full-screen Clock Swipe card and all six pages are eight rows tall, with a
+9 px separator. At KS's **Echo Show 5** viewport (787×393 logical pixels), the
+eight compact rows occupy 384 px and the navigation strip occupies the remaining
+9 px, without scrolling. The view uses 100% UI scale, zero margins and zero
+card spacing. All six faces fill their
 card area; the full analog dial is oval and the square digital ring becomes a
 rounded rectangle rather than leaving wide empty sides.
 Existing dashboards are not migrated: create one from the updated template or
 replace it from `clock-radion-ui.json`. To edit one manually, replace the first
 three Full-screen Clock pages with **Clock Radio full-screen clock**, selecting
 Full analog, Full digital and Full square digital. Keep Wide Analog, Wide
-Digital and Green Analog. Set the Swipe card and **all six pages** to seven
-rows, the separator below it to 12 px, and the view's UI scale, margins and card
+Digital and Green Analog. Set the Swipe card and **all six pages** to eight
+rows, the separator below it to 9 px, and the view's UI scale, margins and card
 spacing as above. Adjust matching page sizes for other displays.
+In the remote editor, select **Viewport > Echo Show 5**, not **Created on** if
+that lists a larger screen such as 962×601. Replacing a dashboard from a file
+retains its creation size; selecting Echo Show 5 changes only the preview.
+The editor's Header, Footer and Add card/section controls make its canvas taller
+than 393 px. Check the live dashboard after closing the editor: those controls
+are not part of the clock view. Fixed grid rows do not automatically fill
+larger kiosk screens.
 On narrow screens KS may stack the Clock view's sections; adjust the view's
 column widths if needed.
 
@@ -178,7 +187,7 @@ and media data for its own cards.
 ## Development and releases
 
 Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.8`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.9`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

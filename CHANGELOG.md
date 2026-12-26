@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.18.9
+
+- Match the Echo Show 5 preset's exact 787x393 logical viewport. Give every
+  full-screen page eight gapless rows (384 px) and a 9 px view-navigation
+  strip, with no scrolling or large unused area on that preset.
+- Clarify that editor controls enlarge the preview canvas and that dashboards
+  created on a larger kiosk need the Echo Show 5 viewport selected.
+
 ## 0.18.8
 
 - Fill the Echo Show 5's landscape display with all six full-screen clock

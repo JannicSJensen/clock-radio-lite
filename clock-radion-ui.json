@@ -22,8 +22,8 @@
     },
     "icon": "mdi:clock-outline",
     "screen": [
-      788,
-      394
+      787,
+      393
     ],
     "views": [
       {
@@ -220,7 +220,7 @@
           "left": 0
         },
         "spacing": {
-          "cards": 6,
+          "cards": 0,
           "sections": 0
         },
         "sections": [
@@ -232,7 +232,7 @@
                 "loop": true,
                 "grid_options": {
                   "columns": 12,
-                  "rows": 7
+                  "rows": 8
                 },
                 "cards": [
                   {
@@ -243,7 +243,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 7
+                      "rows": 8
                     }
                   },
                   {
@@ -254,7 +254,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 7
+                      "rows": 8
                     }
                   },
                   {
@@ -265,7 +265,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 7
+                      "rows": 8
                     }
                   },
                   {
@@ -276,7 +276,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 7
+                      "rows": 8
                     }
                   },
                   {
@@ -287,7 +287,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 7
+                      "rows": 8
                     }
                   },
                   {
@@ -297,7 +297,7 @@
                     "time_format": "24",
                     "grid_options": {
                       "columns": 12,
-                      "rows": 7
+                      "rows": 8
                     }
                   }
                 ]
@@ -305,7 +305,7 @@
               {
                 "type": "separator",
                 "separator_style": "space",
-                "height": 12
+                "height": 9
               }
             ]
           }
