@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.4
+
+- Enlarge the Square Digital time and seconds ring further.
+
 ## 0.18.3
 
 - Enlarge the Square Digital clock and its time for easier reading.

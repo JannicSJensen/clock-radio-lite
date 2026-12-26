@@ -203,9 +203,9 @@
             {
               "type": "line",
               "x1": "=center",
-              "y1": "=275 - 240 / sqrt(sqrt(pow(sin(item * 6), 4) + pow(cos(item * 6), 4)))",
+              "y1": "=275 - 262 / sqrt(sqrt(pow(sin(item * 6), 4) + pow(cos(item * 6), 4)))",
               "x2": "=center",
-              "y2": "=293 - 240 / sqrt(sqrt(pow(sin(item * 6), 4) + pow(cos(item * 6), 4)))",
+              "y2": "=293 - 262 / sqrt(sqrt(pow(sin(item * 6), 4) + pow(cos(item * 6), 4)))",
               "stroke": "=config.seconds && item <= seconds ? secondColor : night ? '#210604' : dim",
               "width": 6,
               "cap": "butt"
@@ -401,7 +401,7 @@
       "y": 275,
       "align": "center",
       "baseline": "middle",
-      "size": "=len(clockTime) > 7 ? 80 : len(clockTime) > 5 ? 90 : 130",
+      "size": "=len(clockTime) > 7 ? 90 : len(clockTime) > 5 ? 100 : 150",
       "weight": "bold",
       "fill": "=primary",
       "text": "=clockTime",

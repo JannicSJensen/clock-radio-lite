@@ -230,7 +230,7 @@ class PluginTests(unittest.TestCase):
         square_time = next(op for op in clock["ops"] if op.get("visible") == "=square" and op["type"] == "text")
         self.assertEqual(square_time["text"], "=clockTime")
         self.assertEqual(square_time["size"],
-                         "=len(clockTime) > 7 ? 80 : len(clockTime) > 5 ? 90 : 130")
+                         "=len(clockTime) > 7 ? 90 : len(clockTime) > 5 ? 100 : 150")
         widget = cards["widget.json"]["ops"][1]["ops"]
         date = [op for op in widget if op.get("visible") == "=widget == 'large-date'"]
         self.assertEqual([op["text"] for op in date],

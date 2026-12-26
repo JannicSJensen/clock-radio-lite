@@ -65,9 +65,9 @@
         "ops": [{
           "type": "line",
           "x1": "=center",
-          "y1": "=275 - 240 / sqrt(sqrt(pow(sin(item * 6), 4) + pow(cos(item * 6), 4)))",
+          "y1": "=275 - 262 / sqrt(sqrt(pow(sin(item * 6), 4) + pow(cos(item * 6), 4)))",
           "x2": "=center",
-          "y2": "=293 - 240 / sqrt(sqrt(pow(sin(item * 6), 4) + pow(cos(item * 6), 4)))",
+          "y2": "=293 - 262 / sqrt(sqrt(pow(sin(item * 6), 4) + pow(cos(item * 6), 4)))",
           "stroke": "=config.seconds && item <= seconds ? secondColor : night ? '#210604' : dim",
           "width": 6,
           "cap": "butt"
@@ -124,7 +124,7 @@
     { "type": "circle", "cx": "=center", "cy": 275, "r": 3, "fill": "#000000", "visible": "=!digital" },
     { "type": "text", "x": "=center", "y": 260, "align": "center", "baseline": "middle", "size": "=full ? (len(clockTime) > 5 ? 100 : 150) : (len(clockTime) > 5 ? 66 : 91)", "weight": "bold", "fill": "=primary", "text": "=clockTime", "visible": "=digital && !square" },
     { "type": "text", "x": "=center", "y": "=full ? 356 : 330", "align": "center", "baseline": "middle", "size": 30, "weight": "medium", "fill": "=secondColor", "text": "=pad(seconds, 2)", "visible": "=digital && !square && config.seconds" },
-    { "type": "text", "x": "=center", "y": 275, "align": "center", "baseline": "middle", "size": "=len(clockTime) > 7 ? 80 : len(clockTime) > 5 ? 90 : 130", "weight": "bold", "fill": "=primary", "text": "=clockTime", "visible": "=square" },
+    { "type": "text", "x": "=center", "y": 275, "align": "center", "baseline": "middle", "size": "=len(clockTime) > 7 ? 90 : len(clockTime) > 5 ? 100 : 150", "weight": "bold", "fill": "=primary", "text": "=clockTime", "visible": "=square" },
     { "type": "icon", "cx": "=center - 235", "cy": 35, "size": 25, "fill": "=secondColor", "icon": "mdi:alarm", "visible": "=alarmReady" },
     { "type": "text", "x": "=center - 216", "y": 35, "baseline": "middle", "size": 24, "weight": "semibold", "fill": "=primary", "text": "=alarmTime", "visible": "=alarmReady" },
     { "type": "text", "x": 598, "y": "=compact ? 228 : 28", "size": "=compact ? 26 : 44", "weight": "semibold", "fill": "=accent", "text": "=upper(date(now, 'MMMM'))", "visible": "=calendar" },
