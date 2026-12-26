@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.3
+
+- Enlarge the Square Digital clock and its time for easier reading.
+
 ## 0.18.2
 
 - Size all full-screen clock pages for the shorter Echo Show 5 display and
