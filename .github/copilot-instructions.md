@@ -9,8 +9,8 @@
   settings and dashboard template; the corresponding JSON assets are drawn by
   Kiosk Satellite. Preserve the existing `standby` card for dashboards created
   with earlier versions.
-- The StandBy template has a clock view with independent clock and widget Swipe
-  sections, plus Alarms and Music Player views. Each swipe and its
+- The StandBy template has a Clock view with independent clock and widget Swipe
+  sections and a Full-screen Clock view. Each swipe and its
   pages have matching row sizes. View navigation requires KS's horizontal
   dashboard carousel; the full-screen return strip is outside the clock Swipe card.
   The skin supplies the dashboard palette, while the vector cards calculate their own clock colors,
@@ -18,11 +18,13 @@
 - Template-created dashboards are editable copies: plugin updates do not migrate
   existing dashboards. Layout, swiping and controls need verification on a
   target kiosk; browser screenshots show the earlier combined card.
-- The bare full-screen carousel was device-tested at 12 columns by 11 rows.
-  The template now reserves one row for a labelled 48 px return-swipe strip
-  above it; keep the Swipe card, all six pages and manifest defaults at ten
-  rows. The strip must be outside the Swipe card, so it does not change faces.
-  Do not infer the live row count from the Echo Show 5 editor preview.
+- The target is an Echo Show 8 (1st generation): 962x601 logical pixels,
+  1280x800 physical pixels at 1.33x scale. At 100% UI scale the regular grid's
+  ten rows are 560 px; keep each view's gesture strip at 40 px for a 600 px
+  footprint, with zero margins/spacing and no extra bottom separator.
+  The Clock view uses 60/40 columns and a 385x560 portrait widget; all
+  clock-only vectors use 962x560. Preserve uniform scaling of round geometry.
+  The return strip must be outside the Swipe card, so it does not change faces.
 
 ## Development
 

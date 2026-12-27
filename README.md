@@ -6,9 +6,9 @@ settings bridge shares the plugin's language choice with its cards.
 
 ## Clock previews
 
-These illustrative previews are generated from the current clock and widget
-vectors, not captured on a kiosk. Kiosk Satellite's fonts, sizing and layout
-may differ. Clock and widget pages can be combined independently.
+These older illustrative previews predate the Echo Show 8 layout and are not
+captured on a kiosk. Kiosk Satellite's fonts, sizing and layout may differ.
+Clock and widget pages can be combined independently.
 
 ### Clock view with widgets
 
@@ -24,9 +24,9 @@ may differ. Clock and widget pages can be combined independently.
 
 ### Full-screen Clock view
 
-These older previews do not show the expanded landscape artwork introduced
-in 0.18.8. The full-screen template targets the Echo Show 5's 5.5-inch touch
-LCD (960×480 px; KS's Echo Show 5 preset is 787×393 logical pixels).
+The template targets the **Amazon Echo Show 8 (1st generation)** at the
+reported **962×601 logical pixels** (1280×800 physical pixels at 1.33× scale).
+These older previews do not show its updated 962×560 clock-only artwork.
 The dots are hidden; swipe across the icon strip above the full-screen clock
 to return to the Clock view.
 
@@ -80,16 +80,20 @@ not change it. To hide dots on an existing dashboard, edit each Swipe card and
 set **Page dots** to **Off**. To add Green Analog to an existing dashboard, add the
 **Clock Radio green analog** card to its Full-screen Clock Swipe card, or
 create a new dashboard from the updated template.
-To align the widget with the clock on an existing dashboard, remove the space
-separator above the widget, set the widget Swipe card and each of its pages to
-the same number of rows as the clock (10 in the template), and set the space
-separator below it to 40 px.
+For the Echo Show 8 layout introduced in 0.18.17, create a new dashboard from
+the template or import `clock-radion-ui.json` as a new dashboard. Keep the old
+dashboard for comparison: updating the plugin does not change saved column
+widths, margins, spacing or navigation strips. Manual edits are described below.
 
 ## Clock views and settings
 
 The **Clock** view has two sections: six clock faces on the left and six
 widget choices on the right. Swipe either independently to combine any face
 with a calendar, date and calendar, date, large date, weather or an empty widget.
+Its **60/40 column split** gives the circular clock room to use almost all of
+the available height, with a tall date/calendar canvas on the right. Both
+sections have zero outer margins and spacing; the round faces scale uniformly,
+not into ovals.
 When the kiosk's player has an active track, the right-hand area automatically
 shows a mini-player instead of the selected widget. It follows **Settings >
 Media Player > Player**, just like KS's built-in player, without a Home Assistant
@@ -146,56 +150,51 @@ cards. This does not change KS's interface language or Home Assistant's weather
 condition text. After updating from 0.18.11, select **Danish** to keep Danish
 date names. Existing dashboards use the setting without needing to be recreated.
 
-The Clock view's clock and widget Swipe cards and their pages are ten rows
-tall, with a 40 px separator below each for view navigation. Keep both Swipe
-cards at the same height and vertical position to align their centers. On a
-shorter screen, reduce both Swipe cards and all their pages to the same number
-of rows if the separators are off-screen.
-The bare full-screen carousel was device-tested at **12 columns and 11 rows**.
-The template now reserves one row for a **48 px icon-only swipe strip** above
-the carousel, so the Swipe card and **all six pages** use **12 columns and
-10 rows**. This keeps the default view from getting taller and makes the
-return gesture easier to start. The strip is a separate, non-interactive
-Separator card without a text label: swipe it to change views, or swipe the
-clock to change faces.
-The full-screen card definitions use the same ten-row default size.
-The template retains a 9 px space below the Swipe card, 100% UI scale, zero
-margins and zero card spacing. All six faces scale proportionally inside their cards, rather
-than stretching to match a different aspect ratio. Full Analog, Full Digital
-and Wide Analog use circular dials sized to the available height, leaving
-space at the sides. Green Analog's numerals also follow a circle. The Full
-Square Digital ring remains a rounded rectangle by design.
-Existing dashboards are not migrated: create one from the updated template or
-replace it from `clock-radion-ui.json`. To edit one manually, replace the first
-three Full-screen Clock pages with **Clock Radio full-screen clock**, selecting
-Full analog, Full digital and Full square digital. Keep Wide Analog, Wide
-Digital and Green Analog. Set the Swipe card and **all six pages** to ten
-rows. Add a Separator **above** the Swipe card with **Style > Line**, no name,
+Both views use **100% UI scale**, zero margins on all four sides and zero card
+and section spacing. Every Swipe card and all of its pages use **12 columns
+and 10 rows**. On the Echo Show 8's regular grid, ten rows are **560 logical
+pixels**. A 40 px gesture strip brings each view to **600 px**, within the
+601 px viewport. Extra margins, spacing or a bottom separator can make it
+taller again.
+
+The Clock view keeps a **40 px space separator below each Swipe card** for
+view navigation. Its column widths are **60% clock / 40% widget**
+(`column_widths: [3, 2]`); the sections are in columns 0 and 1. Keep the clock
+and widget Swipe cards at the same height and vertical position. The date
+and calendar artwork uses a 385×560 portrait canvas rather than a square.
+
+The Full-screen Clock view has a **40 px icon-only return strip above** its
+Swipe card and no separator below it. The strip is a separate, non-interactive
+Separator card: swipe it to change views, or swipe the clock to change faces.
+To edit an existing strip, use **Style > Line**, no name,
 **Icon > mdi:gesture-swipe-horizontal**, **Alignment > Center** and
-**Spacing > 13 px** (48 px total at the default text scale). Keep the space
-separator below it at 9 px and the view's UI scale,
-margins and card spacing as above. Put the return strip before the Swipe card
-in the section's card list, not inside its pages. Updating the plugin alone
-does not add this strip to an existing dashboard; import `clock-radion-ui.json`,
-create a new dashboard from the template, or apply these edits manually.
-Adjust matching page sizes for other displays.
+**Spacing > 9 px** (40 px total at the default text scale). Keep it before the
+Swipe card in the section's card list, not inside its pages.
+
+All six clock-only faces now use a **962×560 canvas**, matching their card
+area after the return strip rather than the old 960×480 aspect ratio.
+Full Analog, Full Digital and Wide Analog have circular dials sized to the
+available height, naturally leaving space at the sides. Green Analog's
+numerals also follow a circle. Full Square Digital keeps its rounded
+rectangle by design.
+
+For older dashboards, use **Clock Radio full-screen clock** for the first
+three Full-screen Clock pages, selecting Full analog, Full digital and Full
+square digital; keep Wide Analog, Wide Digital and Green Analog. Apply the
+view settings, column widths, ten-row sizes and gesture strips above, or create
+a new dashboard from the template. The legacy combined StandBy card is unchanged.
+
 In the remote editor, choose **Viewport > This kiosk** for the live device's
-logical dimensions. The template retains the **Echo Show 5** preset
-(787×393 logical pixels) for preview; that preset and the panel's 960×480
-physical pixels do not determine the device-tested row count. Replacing a
-dashboard from a file retains its creation size; selecting a viewport changes
-only the preview. Check the live dashboard after closing the editor: its
+logical dimensions. The template now uses the Echo Show 8's reported
+**962×601 logical viewport**, not its 1280×800 physical panel resolution.
+Replacing a dashboard from a file retains its creation size; selecting a
+viewport changes only the preview. Check the live dashboard after closing the editor: its
 Header, Footer and Add card/section controls are not part of the clock view.
-For other displays, resize the Swipe card and all six pages together; fixed
-grid rows do not automatically fill every kiosk viewport.
+For other displays, resize each Swipe card and all its pages together; fixed
+grid rows do not automatically fill every kiosk viewport. On a shorter screen,
+reduce matching row counts so the gesture strips stay on-screen.
 On narrow screens KS may stack the Clock view's sections; adjust the view's
 column widths if needed.
-
-The Clock view has no extra top margin by default, to improve positioning on
-Echo Show 5. Existing dashboards retain their previous margin: open the Clock
-view's **View settings > Margins > Top** and change it from 64 to 0.
-Adjust this fixed offset as needed for your screen; it does not automatically
-center the layout.
 
 Most faces use the original app's black background, white numerals and hands,
 orange seconds hand, red date/calendar accents, and dim weekend days. Clock
@@ -226,7 +225,7 @@ and media data for its own cards.
 Install JDK 17 and Android SDK build-tools and a platform (for example,
 `sdkmanager "platforms;android-35" "build-tools;35.0.0"`), with `ANDROID_HOME`
 pointing to the SDK. Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.16`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.17`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

@@ -22,29 +22,29 @@
   },
   "child": {
     "type": "vector",
-    "view_box": [960, 480],
+    "view_box": [962, 560],
     "fit": "contain",
     "ops": [
-    { "type": "text", "x": 480, "y": 90, "align": "center", "baseline": "middle", "size": 160, "weight": "light", "font": "system", "fill": "=numerals", "text": "12" },
-    { "type": "text", "x": 630, "y": 240, "align": "center", "baseline": "middle", "size": 160, "weight": "light", "font": "system", "fill": "=numerals", "text": "3" },
-    { "type": "text", "x": 480, "y": 390, "align": "center", "baseline": "middle", "size": 160, "weight": "light", "font": "system", "fill": "=numerals", "text": "6" },
-    { "type": "text", "x": 330, "y": 240, "align": "center", "baseline": "middle", "size": 160, "weight": "light", "font": "system", "fill": "=numerals", "text": "9" },
+    { "type": "text", "x": 481, "y": 103, "align": "center", "baseline": "middle", "size": 184, "weight": "light", "font": "system", "fill": "=numerals", "text": "12" },
+    { "type": "text", "x": 658, "y": 280, "align": "center", "baseline": "middle", "size": 184, "weight": "light", "font": "system", "fill": "=numerals", "text": "3" },
+    { "type": "text", "x": 481, "y": 457, "align": "center", "baseline": "middle", "size": 184, "weight": "light", "font": "system", "fill": "=numerals", "text": "6" },
+    { "type": "text", "x": 304, "y": 280, "align": "center", "baseline": "middle", "size": 184, "weight": "light", "font": "system", "fill": "=numerals", "text": "9" },
     {
-      "type": "group", "rotate": "=(now.hour % 12) * 30 + now.minute / 2", "origin": [480, 240],
-      "ops": [{ "type": "line", "x1": 480, "y1": 245, "x2": 480, "y2": 125, "stroke": "=hands", "width": 13, "cap": "round" }]
+      "type": "group", "rotate": "=(now.hour % 12) * 30 + now.minute / 2", "origin": [481, 280],
+      "ops": [{ "type": "line", "x1": 481, "y1": 286, "x2": 481, "y2": 146, "stroke": "=hands", "width": 15, "cap": "round" }]
     },
     {
-      "type": "group", "rotate": "=now.minute * 6 + seconds / 10", "origin": [480, 240],
-      "ops": [{ "type": "line", "x1": 480, "y1": 250, "x2": 480, "y2": 50, "stroke": "=hands", "width": 10, "cap": "round" }]
+      "type": "group", "rotate": "=now.minute * 6 + seconds / 10", "origin": [481, 280],
+      "ops": [{ "type": "line", "x1": 481, "y1": 292, "x2": 481, "y2": 58, "stroke": "=hands", "width": 12, "cap": "round" }]
     },
     {
-      "type": "group", "visible": "=config.seconds", "rotate": "=seconds * 6", "origin": [480, 240],
-      "ops": [{ "type": "line", "x1": 480, "y1": 27, "x2": 480, "y2": 285, "stroke": "=hands", "width": 3, "cap": "round" }]
+      "type": "group", "visible": "=config.seconds", "rotate": "=seconds * 6", "origin": [481, 280],
+      "ops": [{ "type": "line", "x1": 481, "y1": 32, "x2": 481, "y2": 333, "stroke": "=hands", "width": 3.5, "cap": "round" }]
     },
-    { "type": "circle", "cx": 480, "cy": 240, "r": 9, "fill": "=hands" },
-    { "type": "text", "x": 60, "y": 450, "baseline": "middle", "size": 27, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=todayLabel" },
-    { "type": "icon", "cx": 750, "cy": 450, "size": 27, "fill": "=numerals", "icon": "mdi:alarm", "visible": "=alarmReady" },
-    { "type": "text", "x": 772, "y": 450, "baseline": "middle", "size": 27, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=alarmTime", "visible": "=alarmReady" }
+    { "type": "circle", "cx": 481, "cy": 280, "r": 10.5, "fill": "=hands" },
+    { "type": "text", "x": 24, "y": 526, "baseline": "middle", "size": 30, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=todayLabel" },
+    { "type": "icon", "cx": 750, "cy": 526, "size": 30, "fill": "=numerals", "icon": "mdi:alarm", "visible": "=alarmReady" },
+    { "type": "text", "x": 775, "y": 526, "baseline": "middle", "size": 30, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=alarmTime", "visible": "=alarmReady" }
     ]
   }
 }

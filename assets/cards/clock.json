@@ -13,7 +13,7 @@
     "digital": "=config.face == 'digital' || config.face == 'full-digital' || square",
     "widget": "=full ? 'none' : config.widget",
     "center": "=275",
-    "radius": "=config.face == 'analog-round' ? 215 : config.face == 'full-analog' ? 252 : 230",
+    "radius": "=268",
     "night": "=config.palette == 'night' || (config.palette == 'scheduled' && (now.hour >= 22 || now.hour < 7))",
     "primary": "=night ? '#B31D16' : '#FFFFFF'",
     "accent": "=night ? primary : '#FF3B30'",
@@ -272,7 +272,7 @@
     {
       "type": "text",
       "x": "=center",
-      "y": 120,
+      "y": "=275 - radius * 0.68",
       "align": "center",
       "baseline": "middle",
       "size": 94,
@@ -296,7 +296,7 @@
     {
       "type": "text",
       "x": "=center",
-      "y": 430,
+      "y": "=275 + radius * 0.68",
       "align": "center",
       "baseline": "middle",
       "size": 94,
@@ -391,10 +391,10 @@
     {
       "type": "text",
       "x": "=center",
-      "y": 260,
+      "y": 275,
       "align": "center",
       "baseline": "middle",
-      "size": "=len(clockTime) > 5 ? 66 : 91",
+      "size": "=len(clockTime) > 7 ? 90 : len(clockTime) > 5 ? 110 : 150",
       "weight": "bold",
       "fill": "=primary",
       "text": "=clockTime",
@@ -403,7 +403,7 @@
     {
       "type": "text",
       "x": "=center",
-      "y": "=full ? 356 : 330",
+      "y": 375,
       "align": "center",
       "baseline": "middle",
       "size": 30,

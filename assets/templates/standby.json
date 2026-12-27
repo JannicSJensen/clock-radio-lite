@@ -1,15 +1,18 @@
 {
   "icon": "mdi:clock-outline",
-  "screen": [787, 393],
+  "screen": [962, 601],
   "views": [
     {
       "path": "clock",
       "title": "Clock",
       "icon": "mdi:clock-outline",
       "max_columns": 2,
-      "margins": { "top": 0 },
+      "column_widths": [3, 2],
+      "ui_scale": 100,
+      "margins": { "top": 0, "right": 0, "bottom": 0, "left": 0 },
+      "spacing": { "cards": 0, "sections": 0 },
       "background": { "type": "color", "color": "#000000" },
-      "sections": [{ "cards": [{
+      "sections": [{ "column": 0, "cards": [{
         "type": "swipe",
         "show_dots": false,
         "loop": true,
@@ -22,7 +25,7 @@
           { "type": "plugin:clock-radio-lite/clock", "name": "Full Analog", "face": "full-analog", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 10 } },
           { "type": "plugin:clock-radio-lite/clock", "name": "Full Digital", "face": "full-digital", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 10 } }
         ]
-      }, { "type": "separator", "separator_style": "space", "height": 40 }] }, { "cards": [
+      }, { "type": "separator", "separator_style": "space", "height": 40 }] }, { "column": 1, "cards": [
         { "type": "swipe",
         "show_dots": false,
         "loop": true,
@@ -51,7 +54,7 @@
         "separator_style": "line",
         "icon": "mdi:gesture-swipe-horizontal",
         "alignment": "center",
-        "spacing": 13
+        "spacing": 9
       }, {
         "type": "swipe",
         "show_dots": false,
@@ -65,7 +68,7 @@
           { "type": "plugin:clock-radio-lite/wide-clock", "name": "Wide Digital", "face": "digital", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 10 } },
           { "type": "plugin:clock-radio-lite/green-clock", "name": "Green Analog", "palette": "scheduled", "time_format": "24", "grid_options": { "columns": 12, "rows": 10 } }
         ]
-      }, { "type": "separator", "separator_style": "space", "height": 9 }] }]
+      }] }]
     }
   ]
 }

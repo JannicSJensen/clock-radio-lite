@@ -70,7 +70,7 @@ class PluginTests(unittest.TestCase):
                         self.assertNotIn("entity", card)
         self.assertEqual(sections[0]["cards"][1],
                          {"type": "separator", "separator_style": "space", "height": 40})
-        # Matching card position and size centers the two square vector canvases together.
+        # Matching card position and height centers the clock and portrait widget together.
         self.assertEqual(len(sections[0]["cards"]), 2)
         self.assertEqual(len(sections[1]["cards"]), 2)
         self.assertEqual(sections[0]["cards"][0]["grid_options"],
@@ -81,13 +81,13 @@ class PluginTests(unittest.TestCase):
         template = json.loads((ROOT / "assets/templates/standby.json").read_text())
         view = next(view for view in template["views"] if view["path"] == "full-screen-clock")
         self.assertEqual(view["max_columns"], 1)
-        self.assertEqual(template["screen"], [787, 393])
+        self.assertEqual(template["screen"], [962, 601])
         self.assertEqual(view["ui_scale"], 100)
         self.assertEqual(view["margins"], {"top": 0, "right": 0, "bottom": 0, "left": 0})
         self.assertEqual(view["spacing"], {"cards": 0, "sections": 0})
         self.assertNotIn("header", view)
         self.assertEqual(len(view["sections"]), 1)
-        self.assertEqual(len(view["sections"][0]["cards"]), 3)
+        self.assertEqual(len(view["sections"][0]["cards"]), 2)
         swipe = next(card for card in view["sections"][0]["cards"] if card["type"] == "swipe")
         self.assertEqual(swipe["type"], "swipe")
         self.assertTrue(swipe["loop"])
@@ -111,15 +111,13 @@ class PluginTests(unittest.TestCase):
                 self.assertEqual(definition["size"], swipe["grid_options"])
                 asset = json.loads((ROOT / "assets" / definition["template"]).read_text())
                 vector = asset.get("child", asset)
-                self.assertEqual(vector["view_box"], [960, 480])
+                self.assertEqual(vector["view_box"], [962, 560])
                 self.assertEqual(vector["fit"], "contain")
-        self.assertEqual(view["sections"][0]["cards"][-1],
-                         {"type": "separator", "separator_style": "space", "height": 9})
 
     def test_full_screen_return_strip_is_outside_and_above_clock_carousel(self):
         template = json.loads((ROOT / "assets/templates/standby.json").read_text())
         view = next(v for v in template["views"] if v["path"] == "full-screen-clock")
-        strip, swipe, bottom = view["sections"][0]["cards"]
+        strip, swipe = view["sections"][0]["cards"]
         self.assertEqual(strip["type"], "separator")
         self.assertEqual(strip["separator_style"], "line")
         self.assertNotIn("name", strip)
@@ -129,9 +127,62 @@ class PluginTests(unittest.TestCase):
         self.assertNotIn(strip, swipe["cards"])
         for row_height, name_size in ((48, 13.5), (56, 14.5)):
             strip_height = 2 * strip["spacing"] + max(22, name_size * 1.5)
-            self.assertGreaterEqual(strip_height, 48)
-            height = strip_height + swipe["grid_options"]["rows"] * row_height + bottom["height"]
-            self.assertLessEqual(height, 11 * row_height + 9)
+            self.assertGreaterEqual(strip_height, 40)
+            height = strip_height + swipe["grid_options"]["rows"] * row_height
+            self.assertLessEqual(height, 601)
+
+    def test_echo_show_8_views_fit_without_changing_independent_swipes(self):
+        template = json.loads((ROOT / "assets/templates/standby.json").read_text())
+        width, height = template["screen"]
+        clock, full = template["views"]
+        self.assertEqual(clock["column_widths"], [3, 2])
+        self.assertEqual([s["column"] for s in clock["sections"]], [0, 1])
+        for view in (clock, full):
+            self.assertEqual(view["ui_scale"], 100)
+            self.assertEqual(view["margins"], dict.fromkeys(("top", "right", "bottom", "left"), 0))
+            self.assertEqual(view["spacing"], {"cards": 0, "sections": 0})
+            for section in view["sections"]:
+                footprint = 0
+                for card in section["cards"]:
+                    if card["type"] == "swipe":
+                        footprint += card["grid_options"]["rows"] * 56
+                    else:
+                        footprint += card.get("height", 2 * card.get("spacing", 0) + 22)
+                self.assertLessEqual(footprint, height)
+                self.assertGreaterEqual(footprint, height - 1)
+        widths = [width * weight / sum(clock["column_widths"]) for weight in clock["column_widths"]]
+        self.assertAlmostEqual(widths[0], 577.2)
+        self.assertAlmostEqual(widths[1], 384.8)
+        self.assertGreaterEqual(min(widths), 240)  # KS must retain the requested columns.
+        widget = split_cards()["widget.json"]["child"]["children"][0]
+        scale = min(widths[1] / widget["view_box"][0], 560 / widget["view_box"][1])
+        self.assertGreater(scale * widget["view_box"][1], 559)
+
+    def test_clock_view_round_dial_uses_available_height(self):
+        card = split_cards()["clock.json"]
+        radius = float(card["let"]["radius"][1:])
+        center = float(card["let"]["center"][1:])
+        ring = next(op for op in card["ops"] if op.get("visible") == "=!square")
+        line = ring["ops"][0]["ops"][0]
+        scope = {"center": center, "radius": radius}
+        x = eval(line["x1"][1:], {"__builtins__": {}}, scope)
+        y = eval(line["y1"][1:], {"__builtins__": {}}, scope)
+        distances = []
+        for item in ring["items"]:
+            angle = math.radians(item * 6)
+            point = (center + (x - center) * math.cos(angle) - (y - center) * math.sin(angle),
+                     center + (x - center) * math.sin(angle) + (y - center) * math.cos(angle))
+            distances.append(math.hypot(point[0] - center, point[1] - center))
+        self.assertTrue(all(abs(d - radius) < 1e-6 for d in distances))
+        self.assertGreater(2 * radius / card["view_box"][1], .97)
+        self.assertLess(radius + 3, center)
+        numerals = [op for op in card["ops"] if op.get("text") in ("12", "3", "6", "9")]
+        numeral_distances = []
+        for op in numerals:
+            x, y = (eval(op[key][1:], {"__builtins__": {}}, scope)
+                    if isinstance(op[key], str) else op[key] for key in ("x", "y"))
+            numeral_distances.append(math.hypot(x - center, y - center))
+        self.assertTrue(all(abs(d - numeral_distances[0]) < 1e-6 for d in numeral_distances))
 
     def test_full_screen_dials_are_round_or_square_without_clipping(self):
         card = split_cards()["full-screen-clock.json"]
@@ -160,9 +211,9 @@ class PluginTests(unittest.TestCase):
                         self.assertGreater(high - low, size * .95)
                     self.assertAlmostEqual((low + high) / 2, size / 2)
             if ring["visible"] == "=!square":
-                radius = scope["radius"] * 480 / 550
+                radius = scope["radius"] * card["view_box"][1] / 550
                 for point in points:
-                    self.assertAlmostEqual(math.hypot(point[0] - 480, point[1] - 240), radius)
+                    self.assertAlmostEqual(math.hypot(point[0] - 481, point[1] - 280), radius)
         hands = [op for op in card["ops"] if op["type"] == "line"]
         self.assertEqual(len(hands), 3)
         for second in range(60):
@@ -173,7 +224,7 @@ class PluginTests(unittest.TestCase):
                                                    ("x1", "y1", 1))):
                 with self.subTest(second=second, hand=hand["visible"], length=length):
                     point = tuple(eval(hand[key][1:], {"__builtins__": {}}, scope) for key in (x, y))
-                    self.assertAlmostEqual(math.hypot(point[0] - 480, point[1] - 240), radius * length)
+                    self.assertAlmostEqual(math.hypot(point[0] - 481, point[1] - 280), radius * length)
 
     def test_wide_analog_dial_is_circular(self):
         card = json.loads((ROOT / "assets/cards/wide-clock.json").read_text())
@@ -188,7 +239,7 @@ class PluginTests(unittest.TestCase):
             point = tuple(eval(ring["ops"][0][key][1:], {"__builtins__": {}}, scope)
                           for key in ("x1", "y1"))
             points.append(point)
-            self.assertAlmostEqual(math.hypot(point[0] - 480, point[1] - 240), 222)
+            self.assertAlmostEqual(math.hypot(point[0] - 481, point[1] - 280), 259)
         self.assertAlmostEqual(max(p[0] for p in points) - min(p[0] for p in points),
                                max(p[1] for p in points) - min(p[1] for p in points))
 
@@ -196,7 +247,7 @@ class PluginTests(unittest.TestCase):
         for name in ("full-screen-clock.json", "wide-clock.json", "green-clock.json"):
             with self.subTest(card=name):
                 card = json.loads((ROOT / "assets/cards" / name).read_text())
-                scope = {"radius": 262}
+                scope = {"radius": 268}
                 numerals = [op for op in card.get("child", card)["ops"]
                             if op.get("text") in ("12", "3", "6", "9")]
                 self.assertEqual(len(numerals), 4)
@@ -204,15 +255,15 @@ class PluginTests(unittest.TestCase):
                 for numeral in numerals:
                     x, y = (eval(numeral[key][1:], {"__builtins__": {}}, scope)
                             if isinstance(numeral[key], str) else numeral[key] for key in ("x", "y"))
-                    distances.append(math.hypot(x - 480, y - 240))
+                    distances.append(math.hypot(x - 481, y - 280))
                     self.assertGreater(y - numeral["size"] / 2, 0)
-                    self.assertLess(y + numeral["size"] / 2, 480)
+                    self.assertLess(y + numeral["size"] / 2, 560)
                 for distance in distances[1:]:
                     self.assertAlmostEqual(distance, distances[0])
 
     def test_wide_clock_uses_optional_live_weather_and_alarm(self):
         card = json.loads((ROOT / "assets/cards/wide-clock.json").read_text())
-        self.assertEqual(card["view_box"], [960, 480])
+        self.assertEqual(card["view_box"], [962, 560])
         weather_ops = [op for op in card["ops"] if op.get("visible") == "=!analog && weatherReady"]
         self.assertEqual(len(weather_ops), 1)
         self.assertIn("entity.attributes.temperature", weather_ops[0]["text"])
@@ -335,7 +386,8 @@ class PluginTests(unittest.TestCase):
                 self.assertEqual(json.loads((ROOT / "assets/cards" / name).read_text()), card)
                 vector = card["child"]["children"][0] if name == "widget.json" else card
                 self.assertEqual(vector["view_box"],
-                                 [960, 480] if name == "full-screen-clock.json" else [550, 550])
+                                 {"clock.json": [550, 550], "widget.json": [385, 560],
+                                  "full-screen-clock.json": [962, 560]}[name])
 
     def test_square_digital_and_large_date_render_independently(self):
         cards = split_cards()
@@ -378,8 +430,28 @@ class PluginTests(unittest.TestCase):
         date = [op for op in widget["ops"][1]["ops"]
                 if op.get("visible") == "=widget == 'date'"]
         self.assertEqual(len(date), 3)
-        self.assertTrue(all(op["align"] == "center" and op["x"] == 865 for op in date))
-        self.assertEqual(widget["ops"][1]["translate"], [-590, 0])
+        self.assertTrue(all(op["align"] == "center" and op["x"] == 192.5 for op in date))
+        self.assertNotIn("translate", widget["ops"][1])
+
+    def test_portrait_date_uses_height_without_stretching_calendar_circles(self):
+        vector = split_cards()["widget.json"]["child"]["children"][0]
+        self.assertEqual(vector["fit"], "contain")
+        self.assertEqual(vector["view_box"], [385, 560])
+        ops = vector["ops"][1]["ops"]
+        for choice in ("date", "large-date"):
+            labels = [op for op in ops if op.get("visible") == f"=widget == '{choice}'"]
+            self.assertEqual([op["y"] for op in labels], [70, 280, 500])
+            self.assertTrue(all(op["x"] == 192.5 for op in labels))
+            number = labels[1]
+            self.assertGreaterEqual(number["size"], 240)
+            self.assertGreater(number["y"] - number["size"] / 2, 90)
+            self.assertLess(number["y"] + number["size"] / 2, 465)
+            self.assertIn("len(monthYear)", labels[2]["size"])
+        calendar = next(op for op in ops if op["type"] == "repeat" and len(op["items"]) == 31)
+        group = calendar["ops"][0]
+        self.assertEqual(group["ops"][0]["type"], "circle")
+        self.assertNotIn("scale", group)
+        self.assertIn("compact ? 346 : 194", group["translate"])
 
     def test_widget_automatically_replaces_content_with_current_player(self):
         widget = split_cards()["widget.json"]
@@ -389,7 +461,7 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(vector["visible"], "=!mediaVisible")
         self.assertEqual(player["visible"], "=mediaVisible")
         self.assertEqual(player, json.loads((ROOT / "assets/cards/widget-player.json").read_text()))
-        self.assertEqual(vector["view_box"], [550, 550])
+        self.assertEqual(vector["view_box"], [385, 560])
         self.assertIs(widget["shell"], False)
         definition = next(c for c in self.manifest["dashboard"]["cards"] if c["key"] == "widget")
         setting = next(s for s in definition["settings"] if s["key"] == "mini_player")

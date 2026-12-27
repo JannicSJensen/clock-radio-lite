@@ -2,8 +2,8 @@
   "type": "vector",
   "shell": false,
   "view_box": [
-    960,
-    480
+    962,
+    560
   ],
   "fit": "contain",
   "let": {
@@ -13,7 +13,7 @@
     "digital": "=config.face == 'digital' || config.face == 'full-digital' || square",
     "widget": "=full ? 'none' : config.widget",
     "center": "=275",
-    "radius": "=262",
+    "radius": "=268",
     "night": "=config.palette == 'night' || (config.palette == 'scheduled' && (now.hour >= 22 || now.hour < 7))",
     "primary": "=night ? '#B31D16' : '#FFFFFF'",
     "accent": "=night ? primary : '#FF3B30'",
@@ -58,8 +58,8 @@
       "type": "rect",
       "x": 0,
       "y": 0,
-      "w": 960,
-      "h": 480,
+      "w": 962,
+      "h": 560,
       "fill": "#000000"
     },
     {
@@ -130,10 +130,10 @@
       "ops": [
         {
           "type": "line",
-          "x1": "=480 - (275 - radius - 275) * sin(item * 6) * 0.8727272727272727",
-          "y1": "=240 + (275 - radius - 275) * cos(item * 6) * 0.8727272727272727",
-          "x2": "=480 - (275 - radius + (item % 15 == 0 ? 34 : item % 5 == 0 ? 23 : 8) - 275) * sin(item * 6) * 0.8727272727272727",
-          "y2": "=240 + (275 - radius + (item % 15 == 0 ? 34 : item % 5 == 0 ? 23 : 8) - 275) * cos(item * 6) * 0.8727272727272727",
+          "x1": "=481.0 - (275 - radius - 275) * sin(item * 6) * 1.018181818181818",
+          "y1": "=280.0 + (275 - radius - 275) * cos(item * 6) * 1.018181818181818",
+          "x2": "=481.0 - (275 - radius + (item % 15 == 0 ? 34 : item % 5 == 0 ? 23 : 8) - 275) * sin(item * 6) * 1.018181818181818",
+          "y2": "=280.0 + (275 - radius + (item % 15 == 0 ? 34 : item % 5 == 0 ? 23 : 8) - 275) * cos(item * 6) * 1.018181818181818",
           "stroke": "=digital ? (config.seconds && item <= seconds ? secondColor : night ? '#210604' : dim) : item % 5 == 0 ? primary : dim",
           "width": "=item % 5 == 0 ? 5 : 2"
         }
@@ -207,10 +207,10 @@
       "ops": [
         {
           "type": "line",
-          "x1": "=480 - (275 - 262 / sqrt(sqrt(pow(sin(item * 6), 4) + pow(cos(item * 6), 4))) - 275) * sin(item * 6) * 1.7454545454545454",
-          "y1": "=240 + (275 - 262 / sqrt(sqrt(pow(sin(item * 6), 4) + pow(cos(item * 6), 4))) - 275) * cos(item * 6) * 0.8727272727272727",
-          "x2": "=480 - (293 - 262 / sqrt(sqrt(pow(sin(item * 6), 4) + pow(cos(item * 6), 4))) - 275) * sin(item * 6) * 1.7454545454545454",
-          "y2": "=240 + (293 - 262 / sqrt(sqrt(pow(sin(item * 6), 4) + pow(cos(item * 6), 4))) - 275) * cos(item * 6) * 0.8727272727272727",
+          "x1": "=481.0 - (275 - 262 / sqrt(sqrt(pow(sin(item * 6), 4) + pow(cos(item * 6), 4))) - 275) * sin(item * 6) * 1.749090909090909",
+          "y1": "=280.0 + (275 - 262 / sqrt(sqrt(pow(sin(item * 6), 4) + pow(cos(item * 6), 4))) - 275) * cos(item * 6) * 1.018181818181818",
+          "x2": "=481.0 - (293 - 262 / sqrt(sqrt(pow(sin(item * 6), 4) + pow(cos(item * 6), 4))) - 275) * sin(item * 6) * 1.749090909090909",
+          "y2": "=280.0 + (293 - 262 / sqrt(sqrt(pow(sin(item * 6), 4) + pow(cos(item * 6), 4))) - 275) * cos(item * 6) * 1.018181818181818",
           "stroke": "=config.seconds && item <= seconds ? secondColor : night ? '#210604' : dim",
           "width": 6,
           "cap": "butt"
@@ -219,10 +219,10 @@
     },
     {
       "type": "line",
-      "x1": "=480 - (267 - 275) * sin((now.hour % 12) * 30 + now.minute / 2) * 0.8727272727272727",
-      "y1": "=240 + (267 - 275) * cos((now.hour % 12) * 30 + now.minute / 2) * 0.8727272727272727",
-      "x2": "=480 - (275 - radius * 0.54 - 275) * sin((now.hour % 12) * 30 + now.minute / 2) * 0.8727272727272727",
-      "y2": "=240 + (275 - radius * 0.54 - 275) * cos((now.hour % 12) * 30 + now.minute / 2) * 0.8727272727272727",
+      "x1": "=481.0 - (267 - 275) * sin((now.hour % 12) * 30 + now.minute / 2) * 1.018181818181818",
+      "y1": "=280.0 + (267 - 275) * cos((now.hour % 12) * 30 + now.minute / 2) * 1.018181818181818",
+      "x2": "=481.0 - (275 - radius * 0.54 - 275) * sin((now.hour % 12) * 30 + now.minute / 2) * 1.018181818181818",
+      "y2": "=280.0 + (275 - radius * 0.54 - 275) * cos((now.hour % 12) * 30 + now.minute / 2) * 1.018181818181818",
       "stroke": "=primary",
       "width": 13,
       "cap": "round",
@@ -230,10 +230,10 @@
     },
     {
       "type": "line",
-      "x1": "=480 - (267 - 275) * sin(now.minute * 6 + seconds / 10) * 0.8727272727272727",
-      "y1": "=240 + (267 - 275) * cos(now.minute * 6 + seconds / 10) * 0.8727272727272727",
-      "x2": "=480 - (275 - radius * 0.84 - 275) * sin(now.minute * 6 + seconds / 10) * 0.8727272727272727",
-      "y2": "=240 + (275 - radius * 0.84 - 275) * cos(now.minute * 6 + seconds / 10) * 0.8727272727272727",
+      "x1": "=481.0 - (267 - 275) * sin(now.minute * 6 + seconds / 10) * 1.018181818181818",
+      "y1": "=280.0 + (267 - 275) * cos(now.minute * 6 + seconds / 10) * 1.018181818181818",
+      "x2": "=481.0 - (275 - radius * 0.84 - 275) * sin(now.minute * 6 + seconds / 10) * 1.018181818181818",
+      "y2": "=280.0 + (275 - radius * 0.84 - 275) * cos(now.minute * 6 + seconds / 10) * 1.018181818181818",
       "stroke": "=primary",
       "width": 11,
       "cap": "round",
@@ -241,18 +241,18 @@
     },
     {
       "type": "line",
-      "x1": "=480 - (275 - radius - 275) * sin(seconds * 6) * 0.8727272727272727",
-      "y1": "=240 + (275 - radius - 275) * cos(seconds * 6) * 0.8727272727272727",
-      "x2": "=480 - (275 + radius * 0.26 - 275) * sin(seconds * 6) * 0.8727272727272727",
-      "y2": "=240 + (275 + radius * 0.26 - 275) * cos(seconds * 6) * 0.8727272727272727",
+      "x1": "=481.0 - (275 - radius - 275) * sin(seconds * 6) * 1.018181818181818",
+      "y1": "=280.0 + (275 - radius - 275) * cos(seconds * 6) * 1.018181818181818",
+      "x2": "=481.0 - (275 + radius * 0.26 - 275) * sin(seconds * 6) * 1.018181818181818",
+      "y2": "=280.0 + (275 + radius * 0.26 - 275) * cos(seconds * 6) * 1.018181818181818",
       "stroke": "=secondColor",
       "width": 3,
       "visible": "=config.seconds && !digital"
     },
     {
       "type": "text",
-      "x": 480,
-      "y": "=240 - radius * 0.68 * 0.8727272727272727",
+      "x": 481.0,
+      "y": "=280.0 - radius * 0.68 * 1.018181818181818",
       "align": "center",
       "baseline": "middle",
       "size": 94,
@@ -263,8 +263,8 @@
     },
     {
       "type": "text",
-      "x": "=480 + radius * 0.68 * 0.8727272727272727",
-      "y": 240,
+      "x": "=481.0 + radius * 0.68 * 1.018181818181818",
+      "y": 280.0,
       "align": "center",
       "baseline": "middle",
       "size": 94,
@@ -275,8 +275,8 @@
     },
     {
       "type": "text",
-      "x": 480,
-      "y": "=240 + radius * 0.68 * 0.8727272727272727",
+      "x": 481.0,
+      "y": "=280.0 + radius * 0.68 * 1.018181818181818",
       "align": "center",
       "baseline": "middle",
       "size": 94,
@@ -287,8 +287,8 @@
     },
     {
       "type": "text",
-      "x": "=480 - radius * 0.68 * 0.8727272727272727",
-      "y": 240,
+      "x": "=481.0 - radius * 0.68 * 1.018181818181818",
+      "y": 280.0,
       "align": "center",
       "baseline": "middle",
       "size": 94,
@@ -299,8 +299,8 @@
     },
     {
       "type": "circle",
-      "cx": "=(center) * 1.7454545454545454",
-      "cy": 240.0,
+      "cx": "=(center) * 1.749090909090909",
+      "cy": 279.99999999999994,
       "r": 10,
       "fill": "=secondColor",
       "stroke": "=primary",
@@ -309,19 +309,19 @@
     },
     {
       "type": "circle",
-      "cx": "=(center) * 1.7454545454545454",
-      "cy": 240.0,
+      "cx": "=(center) * 1.749090909090909",
+      "cy": 279.99999999999994,
       "r": 3,
       "fill": "#000000",
       "visible": "=!digital"
     },
     {
       "type": "text",
-      "x": "=(center) * 1.7454545454545454",
-      "y": 240,
+      "x": "=(center) * 1.749090909090909",
+      "y": 280.0,
       "align": "center",
       "baseline": "middle",
-      "size": "=len(clockTime) > 7 ? 70 : len(clockTime) > 5 ? 90 : 130",
+      "size": "=len(clockTime) > 7 ? 90 : len(clockTime) > 5 ? 110 : 150",
       "weight": "bold",
       "fill": "=primary",
       "text": "=clockTime",
@@ -329,8 +329,8 @@
     },
     {
       "type": "text",
-      "x": "=(center) * 1.7454545454545454",
-      "y": 370,
+      "x": "=(center) * 1.749090909090909",
+      "y": 420.0,
       "align": "center",
       "baseline": "middle",
       "size": 30,
@@ -341,8 +341,8 @@
     },
     {
       "type": "text",
-      "x": "=(center) * 1.7454545454545454",
-      "y": 240,
+      "x": "=(center) * 1.749090909090909",
+      "y": 280.0,
       "align": "center",
       "baseline": "middle",
       "size": "=len(clockTime) > 7 ? 140 : len(clockTime) > 5 ? 170 : 260",
@@ -353,8 +353,8 @@
     },
     {
       "type": "icon",
-      "cx": "=(center - 235) * 1.7454545454545454",
-      "cy": 30.545454545454543,
+      "cx": "=(center - 235) * 1.749090909090909",
+      "cy": 35.63636363636363,
       "size": 25,
       "fill": "=secondColor",
       "icon": "mdi:alarm",
@@ -362,8 +362,8 @@
     },
     {
       "type": "text",
-      "x": "=(center - 216) * 1.7454545454545454",
-      "y": 30.545454545454543,
+      "x": "=(center - 216) * 1.749090909090909",
+      "y": 35.63636363636363,
       "baseline": "middle",
       "size": 24,
       "weight": "semibold",

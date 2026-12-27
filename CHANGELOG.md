@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.18.17
+
+- Target the Echo Show 8 (1st generation) at 962×601 logical pixels.
+- Use a 60/40 clock/widget split with zero margins and spacing. Keep the
+  independent swipes, matching ten-row pages and 40 px gesture strips.
+- Enlarge the Clock view's circular dials and digital text, and redesign the
+  date/calendar widgets for a tall 385×560 canvas without stretching circles.
+- Resize all six clock-only faces to 962×560 with uniform round geometry.
+  Keep the icon-only return strip at 40 px and remove the extra bottom space,
+  so both views occupy 600 logical pixels on the regular grid.
+- Regenerate the importable dashboard. Existing saved layouts need the new
+  template/import or manual edits; the legacy combined StandBy card is unchanged.
+
 ## 0.18.16
 
 - Automatically show a mini-player in the Clock view's right-hand widget area
