@@ -2,7 +2,7 @@
 
 A prototype native Kiosk Satellite bedside dashboard, separate from the
 Clock Radio app. Kiosk Satellite draws the dashboard assets; a small Java
-settings bridge shares the plugin's language choice with its cards.
+bridge shares the language choice and the kiosk's next alarm with its cards.
 
 ## Clock previews
 
@@ -116,14 +116,14 @@ faces. Green Analog has a green daytime background with dark numerals and
 light hands; its scheduled night palette is red on black. The wide and Green
 Analog faces show the date; wide digital can also show the current temperature.
 
-To show the next morning alarm on each full-screen face, edit each page in
-the Full-screen Clock Swipe card and select its **Next alarm timestamp
-sensor**. Kiosk Satellite does not expose its native alarms directly to
-plugin cards: use the kiosk's Home Assistant ESPHome **Next alarm** sensor,
-which can include Android alarms from other apps. The icon and time appear
-when that next alarm is upcoming and falls before noon today or tomorrow.
+Clock faces automatically follow the kiosk's own next alarm, without Home
+Assistant. To use another source instead, edit the clock page and select its
+**Next alarm timestamp sensor**. The kiosk's Home Assistant ESPHome **Next
+alarm** sensor can include Android alarms from other apps; a selected sensor
+always takes precedence, even when unavailable. The icon and time appear
+when the next alarm is upcoming and falls before noon today or tomorrow.
 They are hidden if it is missing, unavailable, invalid, in the past or at
-another time. The sensor only reports the next alarm overall, so an earlier
+another time. Each source reports the next alarm overall, so an earlier
 afternoon or evening alarm can hide a later morning alarm. Set **Weather
 entity** on Wide Digital to show its current temperature.
 
@@ -214,18 +214,18 @@ existing dashboards.
 
 ## Privacy
 
-The plugin's settings bridge makes no network requests and only publishes the
-chosen language to its own cards. KS
-contacts GitHub for installation and update checks. KS reads a selected weather
-entity and optional next-alarm sensor from Home Assistant and handles calendar
-and media data for its own cards.
+The plugin's bridge makes no network requests. It uses the `host.read`
+capability to follow the kiosk's own next alarm and publishes it and the chosen
+language to its cards. KS contacts GitHub for installation and update checks.
+KS reads a selected weather entity and optional next-alarm sensor from Home
+Assistant and handles calendar and media data for its own cards.
 
 ## Development and releases
 
 Install JDK 17 and Android SDK build-tools and a platform (for example,
 `sdkmanager "platforms;android-35" "build-tools;35.0.0"`), with `ANDROID_HOME`
 pointing to the SDK. Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.17`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.18`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit
@@ -234,7 +234,7 @@ GitHub Actions workflow builds and attaches all three assets; KS requires
 Actions-uploaded assets for repository installation.
 
 `sdk/src` contains only the compile-time SDK 1 interface signatures used by the
-settings bridge, matching the [plugin SDK](https://github.com/jxlarrea/kiosk-satellite-plugins).
+bridge, matching the [plugin SDK](https://github.com/jxlarrea/kiosk-satellite-plugins).
 They are not packaged; KS supplies the actual interfaces at runtime.
 
 `clock-radion-ui.json` is the importable version of the template. After

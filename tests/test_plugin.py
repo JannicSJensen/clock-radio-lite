@@ -21,7 +21,7 @@ class PluginTests(unittest.TestCase):
 
     def test_manifest_assets_and_dashboard(self):
         manifest = self.manifest
-        self.assertEqual(set(manifest["capabilities"]), {"dashboard.card", "dashboard.skin", "dashboard.template"})
+        self.assertEqual(set(manifest["capabilities"]), {"dashboard.card", "dashboard.skin", "dashboard.template", "host.read"})
         self.assertEqual(manifest["entryClass"], "io.github.jannicsjensen.clockradio.LanguageSettings")
         dashboard = manifest["dashboard"]
         for category, field in (("cards", "template"), ("skins", "skin"), ("templates", "template")):
@@ -281,7 +281,8 @@ class PluginTests(unittest.TestCase):
                 settings = {setting["key"]: setting for setting in definitions[key]["settings"]}
                 self.assertEqual(settings["alarm_entity"]["domains"], ["sensor"])
                 card = json.loads((ROOT / "assets" / definitions[key]["template"]).read_text())
-                self.assertEqual(card["let"]["alarmAt"], "=state(config.alarm_entity)")
+                self.assertEqual(card["let"]["alarmAt"],
+                                 "=config.alarm_entity ? state(config.alarm_entity) : data.alarm.next")
                 ready = card["let"]["alarmReady"]
                 rules.append(ready)
                 self.assertIn("date(alarmAt, 'yyyy-MM-dd') != ''", ready)

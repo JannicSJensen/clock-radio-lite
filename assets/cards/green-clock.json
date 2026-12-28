@@ -16,7 +16,7 @@
     "background": "=night ? '#000000' : '#9DBF83'",
     "numerals": "=night ? '#8C1813' : '#101510'",
     "hands": "=night ? '#B31D16' : '#FFFFFF'",
-    "alarmAt": "=state(config.alarm_entity)",
+    "alarmAt": "=config.alarm_entity ? state(config.alarm_entity) : data.alarm.next",
     "alarmReady": "=alarmAt != null && date(alarmAt, 'yyyy-MM-dd') != '' && minutes_until(alarmAt) >= 0 && days_until(alarmAt) >= 0 && days_until(alarmAt) <= 1 && num(date(alarmAt, 'HH')) < 12",
     "alarmTime": "=config.time_format == '24' ? date(alarmAt, 'HH:mm') : config.time_format == '12' ? date(alarmAt, 'h:mm a') : time(alarmAt)"
   },

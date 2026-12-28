@@ -3,14 +3,14 @@
   "apiVersion": 1,
   "id": "clock-radio-lite",
   "name": "Clock Radio Lite",
-  "version": "0.18.17",
+  "version": "0.18.18",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.30",
   "description": "Clock Radio-inspired native clock faces and calendar with the original colors.",
   "author": "Jannic S. Jensen",
   "license": "MIT",
   "entryClass": "io.github.jannicsjensen.clockradio.LanguageSettings",
-  "capabilities": ["dashboard.skin", "dashboard.card", "dashboard.template"],
+  "capabilities": ["dashboard.skin", "dashboard.card", "dashboard.template", "host.read"],
   "settings": [
     {
       "key": "language",

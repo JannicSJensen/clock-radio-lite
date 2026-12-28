@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.18
+
+- Show the kiosk's own next alarm on clock faces without Home Assistant.
+  A selected next-alarm sensor still takes precedence.
+
 ## 0.18.17
 
 - Target the Echo Show 8 (1st generation) at 962×601 logical pixels.
