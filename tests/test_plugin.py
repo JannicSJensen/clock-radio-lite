@@ -7,6 +7,7 @@ import os
 import subprocess
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 from types import SimpleNamespace
@@ -29,6 +30,16 @@ class PluginTests(unittest.TestCase):
             for entry in dashboard[category]:
                 self.assertIsInstance(json.loads((ROOT / "assets" / entry[field]).read_text()), dict)
         self.assertIn(dashboard["templates"][0]["skin"], {skin["key"] for skin in dashboard["skins"]})
+
+    def test_new_clock_preview_images_match_card_canvases(self):
+        readme = (ROOT / "README.md").read_text()
+        for card in ("flip-clock", "heart-clock", "stacked-clock", "stacked-full-clock"):
+            with self.subTest(card=card):
+                image = f"docs/screenshots/{card}.svg"
+                self.assertIn(f"]({image})", readme)
+                svg = ET.parse(ROOT / image).getroot()
+                vector = json.loads((ROOT / "assets/cards" / f"{card}.json").read_text())
+                self.assertEqual(svg.attrib["viewBox"], f"0 0 {' '.join(map(str, vector['view_box']))}")
 
     def test_clock_and_widget_can_be_swiped_independently(self):
         manifest_dashboard = self.manifest["dashboard"]
