@@ -298,6 +298,35 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(text["size"], "=len(alarmTime) > 5 ? 22 : 32")
         self.assertEqual(icon["visible"], text["visible"])
 
+    def test_wide_digital_details_follow_time_size(self):
+        card = json.loads((ROOT / "assets/cards/wide-clock.json").read_text())
+        clock = next(op for op in card["ops"] if op.get("text") == "=clockTime")
+        date = [op for op in card["ops"] if op.get("text") in
+                ("=upper(weekdayShort)", "=str(now.day)")]
+        weather = next(op for op in card["ops"] if op.get("visible") == "=!analog && weatherReady")
+        icon = next(op for op in card["ops"] if op.get("icon") == "mdi:alarm")
+        alarm = next(op for op in card["ops"] if op.get("text") == "=alarmTime")
+        self.assertEqual(clock["size"], "=timeSize")
+        self.assertEqual(card["let"]["timeSize"],
+                         "=len(clockTime) > 7 ? 145 : len(clockTime) > 5 ? 160 : 245")
+        self.assertEqual([op["y"] for op in date], ["=analog ? 280 : dateY"] * 2)
+        self.assertEqual(icon["cy"], "=analog ? 280 : alarmY")
+        self.assertEqual(alarm["y"], icon["cy"])
+        self.assertEqual(weather["y"], "=(dateY + alarmY) / 2")
+        for value, size in (("10:12", 245), ("6:12 AM", 160), ("12:12 AM", 145)):
+            scope = {"timeSize": size}
+            date_y = eval(card["let"]["dateY"][1:], {"__builtins__": {}}, scope)
+            alarm_y = eval(card["let"]["alarmY"][1:], {"__builtins__": {}}, scope)
+            temperature_y = eval(weather["y"][1:], {"__builtins__": {}},
+                                 {"dateY": date_y, "alarmY": alarm_y})
+            with self.subTest(time=value):
+                self.assertGreaterEqual(temperature_y - date_y, 32)
+                self.assertGreaterEqual(alarm_y - temperature_y, (32 + icon["size"]) / 2)
+                self.assertLess(date_y, clock["y"])
+                self.assertGreater(alarm_y, clock["y"])
+        self.assertEqual(eval(card["let"]["dateY"][1:], {}, {"timeSize": 245}), 196)
+        self.assertEqual(eval(card["let"]["alarmY"][1:], {}, {"timeSize": 245}), 347)
+
     def test_full_screen_square_alarm_is_centered_below_time(self):
         card = split_cards()["full-screen-clock.json"]
         icon = next(op for op in card["ops"] if op.get("icon") == "mdi:alarm")

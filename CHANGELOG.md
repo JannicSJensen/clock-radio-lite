@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.29
+
+- Align the Wide Digital date and alarm with the top and bottom of the time.
+
 ## 0.18.28
 
 - Center the alarm below the time on the small Square Digital clock.

@@ -18,6 +18,9 @@
     "secondColor": "=night ? primary : '#FF9F0A'",
     "dim": "=night ? '#440B08' : '#636366'",
     "clockTime": "=config.time_format == '24' ? date(now, 'HH:mm') : config.time_format == '12' ? date(now, 'h:mm a') : time(now)",
+    "timeSize": "=len(clockTime) > 7 ? 145 : len(clockTime) > 5 ? 160 : 245",
+    "dateY": "=196 + (245 - timeSize) * 0.4",
+    "alarmY": "=347 - (245 - timeSize) * 0.18",
     "alarmAt": "=config.alarm_entity ? state(config.alarm_entity) : data.alarm.next",
     "alarmReady": "=alarmAt != null && date(alarmAt, 'yyyy-MM-dd') != '' && minutes_until(alarmAt) >= 0 && days_until(alarmAt) >= 0 && days_until(alarmAt) <= 1 && num(date(alarmAt, 'HH')) < 12",
     "alarmTime": "=config.time_format == '24' ? date(alarmAt, 'HH:mm') : config.time_format == '12' ? date(alarmAt, 'h:mm a') : time(alarmAt)",
@@ -59,11 +62,11 @@
     },
     { "type": "circle", "cx": 481, "cy": 280, "r": 12, "fill": "=secondColor", "stroke": "=primary", "width": 3.5, "visible": "=analog" },
     { "type": "circle", "cx": 481, "cy": 280, "r": 3.5, "fill": "#000000", "visible": "=analog" },
-    { "type": "text", "x": 48, "y": 280, "baseline": "middle", "size": "=len(clockTime) > 7 ? 145 : len(clockTime) > 5 ? 160 : 245", "weight": "bold", "fill": "=primary", "text": "=clockTime", "visible": "=!analog" },
-    { "type": "text", "x": "=analog ? 748 : 782", "y": "=analog ? 280 : 180", "baseline": "middle", "size": 32, "weight": "semibold", "fill": "=accent", "text": "=upper(weekdayShort)" },
-    { "type": "text", "x": "=analog ? 842 : 872", "y": "=analog ? 280 : 180", "baseline": "middle", "size": 32, "weight": "semibold", "fill": "=primary", "text": "=str(now.day)" },
-    { "type": "text", "x": 782, "y": 230, "baseline": "middle", "size": 32, "weight": "semibold", "fill": "=primary", "text": "=str(round(entity.attributes.temperature)) + weatherUnit", "visible": "=!analog && weatherReady" },
-    { "type": "icon", "cx": "=analog ? 45 : 798", "cy": "=analog ? 280 : 330", "size": 35, "fill": "=secondColor", "icon": "mdi:alarm", "visible": "=alarmReady" },
-    { "type": "text", "x": "=analog ? 70 : 824", "y": "=analog ? 280 : 330", "baseline": "middle", "size": "=len(alarmTime) > 5 ? 22 : 32", "weight": "semibold", "fill": "=primary", "text": "=alarmTime", "visible": "=alarmReady" }
+    { "type": "text", "x": 48, "y": 280, "baseline": "middle", "size": "=timeSize", "weight": "bold", "fill": "=primary", "text": "=clockTime", "visible": "=!analog" },
+    { "type": "text", "x": "=analog ? 748 : 782", "y": "=analog ? 280 : dateY", "baseline": "middle", "size": 32, "weight": "semibold", "fill": "=accent", "text": "=upper(weekdayShort)" },
+    { "type": "text", "x": "=analog ? 842 : 872", "y": "=analog ? 280 : dateY", "baseline": "middle", "size": 32, "weight": "semibold", "fill": "=primary", "text": "=str(now.day)" },
+    { "type": "text", "x": 782, "y": "=(dateY + alarmY) / 2", "baseline": "middle", "size": 32, "weight": "semibold", "fill": "=primary", "text": "=str(round(entity.attributes.temperature)) + weatherUnit", "visible": "=!analog && weatherReady" },
+    { "type": "icon", "cx": "=analog ? 45 : 798", "cy": "=analog ? 280 : alarmY", "size": 35, "fill": "=secondColor", "icon": "mdi:alarm", "visible": "=alarmReady" },
+    { "type": "text", "x": "=analog ? 70 : 824", "y": "=analog ? 280 : alarmY", "baseline": "middle", "size": "=len(alarmTime) > 5 ? 22 : 32", "weight": "semibold", "fill": "=primary", "text": "=alarmTime", "visible": "=alarmReady" }
   ]
 }
