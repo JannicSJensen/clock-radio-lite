@@ -1,0 +1,57 @@
+{
+  "type": "vector",
+  "shell": false,
+  "view_box": [962, 560],
+  "fit": "contain",
+  "let": {
+    "night": "=config.palette == 'night' || (config.palette == 'scheduled' && (now.hour >= 22 || now.hour < 7))",
+    "themeIndex": "=config.theme == 'ivory' ? 1 : config.theme == 'cream' ? 2 : config.theme == 'sky' ? 3 : config.theme == 'matcha' ? 4 : config.theme == 'sakura' ? 5 : config.theme == 'lilac' ? 6 : config.theme == 'peach' ? 7 : config.theme == 'honey' ? 8 : 0",
+    "background": "=night ? '#000000' : ['#08090C', '#F6F5F1', '#FAF1E4', '#D8F1F7', '#EBF7D4', '#FCE1E9', '#EFDBFA', '#FFE1D2', '#FFF1CC'][themeIndex]",
+    "panel": "=night ? '#170504' : ['#1D1F24', '#FFFFFF', '#E4C9A5', '#A4D4E4', '#BFDB9F', '#F3B9C9', '#D6B2EC', '#F8B29D', '#F5D681'][themeIndex]",
+    "ink": "=night ? '#B31D16' : themeIndex == 0 ? '#FFFFFF' : '#272429'",
+    "seam": "=night ? '#070101' : mix(panel, '#000000', 0.3)",
+    "automatic12": "=date(now, 'a') != '' && contains(lower(time(now)), lower(date(now, 'a')))",
+    "twelve": "=config.time_format == '12' || (config.time_format != '24' && automatic12)",
+    "hour": "=twelve ? str(now.hour % 12 == 0 ? 12 : now.hour % 12) : pad(now.hour, 2)",
+    "previousHour": "=twelve ? str((now.hour + 23) % 12 == 0 ? 12 : (now.hour + 23) % 12) : pad((now.hour + 23) % 24, 2)",
+    "minute": "=pad(now.minute, 2)",
+    "previousMinute": "=pad((now.minute + 59) % 60, 2)",
+    "alarmAt": "=config.alarm_entity ? state(config.alarm_entity) : data.alarm.next",
+    "alarmReady": "=alarmAt != null && date(alarmAt, 'yyyy-MM-dd') != '' && minutes_until(alarmAt) >= 0 && days_until(alarmAt) >= 0 && days_until(alarmAt) <= 1 && num(date(alarmAt, 'HH')) < 12",
+    "alarmTime": "=config.time_format == '24' ? date(alarmAt, 'HH:mm') : config.time_format == '12' ? date(alarmAt, 'h:mm a') : time(alarmAt)"
+  },
+  "channels": {
+    "hourFlip": { "follow": "=now.hour % 2", "duration": 450 },
+    "minuteFlip": { "follow": "=now.minute % 2", "duration": 450 }
+  },
+  "ops": [
+    { "type": "rect", "x": 0, "y": 0, "w": 962, "h": 560, "fill": "=background" },
+    { "type": "rect", "x": 90, "y": 100, "w": 380, "h": 360, "r": 24, "fill": "=panel" },
+    { "type": "rect", "x": 492, "y": 100, "w": 380, "h": 360, "r": 24, "fill": "=panel" },
+    { "type": "text", "x": 280, "y": 280, "align": "center", "baseline": "middle", "size": 250, "weight": "bold", "fill": "=ink", "text": "=hour" },
+    { "type": "text", "x": 682, "y": 280, "align": "center", "baseline": "middle", "size": 250, "weight": "bold", "fill": "=ink", "text": "=minute" },
+    {
+      "type": "group",
+      "visible": "=abs(anim.hourFlip - (now.hour % 2)) > 0.001",
+      "clip": { "x": 90, "y": "=100 + 180 * (1 - abs(anim.hourFlip - (now.hour % 2)))", "w": 380, "h": "=180 * abs(anim.hourFlip - (now.hour % 2))" },
+      "ops": [
+        { "type": "rect", "x": 90, "y": 100, "w": 380, "h": 360, "r": 24, "fill": "=panel" },
+        { "type": "text", "x": 280, "y": 280, "align": "center", "baseline": "middle", "size": 250, "weight": "bold", "fill": "=ink", "text": "=previousHour" }
+      ]
+    },
+    {
+      "type": "group",
+      "visible": "=abs(anim.minuteFlip - (now.minute % 2)) > 0.001",
+      "clip": { "x": 492, "y": "=100 + 180 * (1 - abs(anim.minuteFlip - (now.minute % 2)))", "w": 380, "h": "=180 * abs(anim.minuteFlip - (now.minute % 2))" },
+      "ops": [
+        { "type": "rect", "x": 492, "y": 100, "w": 380, "h": 360, "r": 24, "fill": "=panel" },
+        { "type": "text", "x": 682, "y": 280, "align": "center", "baseline": "middle", "size": 250, "weight": "bold", "fill": "=ink", "text": "=previousMinute" }
+      ]
+    },
+    { "type": "line", "x1": 90, "y1": 280, "x2": 470, "y2": 280, "stroke": "=seam", "width": 3 },
+    { "type": "line", "x1": 492, "y1": 280, "x2": 872, "y2": 280, "stroke": "=seam", "width": 3 },
+    { "type": "text", "x": 113, "y": 430, "baseline": "middle", "size": 26, "weight": "semibold", "fill": "=ink", "text": "=date(now, 'a')", "visible": "=twelve" },
+    { "type": "icon", "cx": 439, "cy": 513, "size": 28, "fill": "=ink", "icon": "mdi:alarm", "visible": "=alarmReady" },
+    { "type": "text", "x": 459, "y": 513, "baseline": "middle", "size": 26, "weight": "semibold", "fill": "=ink", "text": "=alarmTime", "visible": "=alarmReady" }
+  ]
+}

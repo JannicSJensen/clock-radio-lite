@@ -87,7 +87,7 @@ widths, margins, spacing or navigation strips. Manual edits are described below.
 
 ## Clock views and settings
 
-The **Clock** view has two sections: six clock faces on the left and six
+The **Clock** view has two sections: seven clock faces on the left and six
 widget choices on the right. Swipe either independently to combine any face
 with a calendar, date and calendar, date, large date, weather or an empty widget.
 Its **60/40 column split** gives the circular clock room to use almost all of
@@ -111,10 +111,17 @@ ring and large centered date, or **Analog** and **Date and calendar** for the
 analog clock and Sunday-first calendar. Set both cards to **Red night** for red at any
 time, or leave them scheduled for red from 22:00 to 07:00. The
 **Full-screen Clock** view has its own swipe section for the full analog,
-full digital, square digital, wide analog, wide digital and Green Analog
-faces. Green Analog has a green daytime background with dark numerals and
+full digital, square digital, wide analog, wide digital, Green Analog and
+Flip Clock faces. Green Analog has a green daytime background with dark numerals and
 light hands; its scheduled night palette is red on black. The wide and Green
 Analog faces show the date; wide digital can also show the current temperature.
+
+**Flip Clock** shows the hours and minutes on split-flap panels with a short
+animated transition. Edit the card to choose Black, Ivory, Cream, Sky, Matcha,
+Sakura, Lilac, Peach or Honey, and optionally schedule red night colors. The
+same card works in either swipe section. Existing dashboards can add the
+**Clock Radio flip clock** card to each Swipe card, or use a new dashboard from
+the updated template.
 
 Clock faces automatically follow the kiosk's own next alarm, without Home
 Assistant. To use another source instead, edit the clock page and select its
@@ -171,7 +178,7 @@ To edit an existing strip, use **Style > Line**, no name,
 **Spacing > 9 px** (40 px total at the default text scale). Keep it before the
 Swipe card in the section's card list, not inside its pages.
 
-All six clock-only faces now use a **962×560 canvas**, matching their card
+All seven full-screen clock faces use a **962×560 canvas**, matching their card
 area after the return strip rather than the old 960×480 aspect ratio.
 Full Analog, Full Digital and Wide Analog have circular dials sized to the
 available height, naturally leaving space at the sides. Green Analog's
@@ -225,7 +232,7 @@ Assistant and handles calendar and media data for its own cards.
 Install JDK 17 and Android SDK build-tools and a platform (for example,
 `sdkmanager "platforms;android-35" "build-tools;35.0.0"`), with `ANDROID_HOME`
 pointing to the SDK. Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.18`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.19`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

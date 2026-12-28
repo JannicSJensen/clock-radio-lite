@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.19
+
+- Add a split-flap clock to both Clock and Full-screen Clock swipes, with nine
+  color themes, animated changes, optional red night colors and morning alarm.
+- Existing dashboards can add the new flip clock card without replacing their layout.
+
 ## 0.18.18
 
 - Show the kiosk's own next alarm on clock faces without Home Assistant.

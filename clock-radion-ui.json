@@ -128,6 +128,17 @@
                       "columns": 12,
                       "rows": 10
                     }
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/flip-clock",
+                    "name": "Flip Clock",
+                    "theme": "black",
+                    "palette": "scheduled",
+                    "time_format": "24",
+                    "grid_options": {
+                      "columns": 12,
+                      "rows": 10
+                    }
                   }
                 ]
               },
@@ -318,6 +329,17 @@
                   {
                     "type": "plugin:clock-radio-lite/green-clock",
                     "name": "Green Analog",
+                    "palette": "scheduled",
+                    "time_format": "24",
+                    "grid_options": {
+                      "columns": 12,
+                      "rows": 10
+                    }
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/flip-clock",
+                    "name": "Flip Clock",
+                    "theme": "black",
                     "palette": "scheduled",
                     "time_format": "24",
                     "grid_options": {

@@ -53,10 +53,11 @@ class PluginTests(unittest.TestCase):
             self.assertIs(swipe["show_dots"], False)
             self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": rows})
             cards = swipe["cards"]
-            self.assertEqual(len(cards), len(values))
-            self.assertEqual({card[field] for card in cards}, values)
+            ordinary_cards = [card for card in cards if card["type"] != "plugin:clock-radio-lite/flip-clock"]
+            self.assertEqual(len(ordinary_cards), len(values))
+            self.assertEqual({card[field] for card in ordinary_cards}, values)
             settings = {setting["key"]: setting for setting in definitions[key]["settings"]}
-            for card in cards:
+            for card in ordinary_cards:
                 with self.subTest(name=card["name"]):
                     self.assertEqual(card["type"], f"plugin:clock-radio-lite/{key}")
                     self.assertEqual(card["grid_options"], swipe["grid_options"])
@@ -68,6 +69,12 @@ class PluginTests(unittest.TestCase):
                                       {option["value"] for option in settings[option_field]["options"]})
                     if card.get("widget") == "weather":
                         self.assertNotIn("entity", card)
+            flip_cards = [card for card in cards if card["type"] == "plugin:clock-radio-lite/flip-clock"]
+            self.assertEqual(len(flip_cards), 1 if key == "clock" else 0)
+            for card in flip_cards:
+                self.assertEqual(card["grid_options"], swipe["grid_options"])
+                self.assertEqual(card["palette"], "scheduled")
+                self.assertEqual(card["time_format"], "24")
         self.assertEqual(sections[0]["cards"][1],
                          {"type": "separator", "separator_style": "space", "height": 40})
         # Matching card position and height centers the clock and portrait widget together.
@@ -99,8 +106,9 @@ class PluginTests(unittest.TestCase):
                           ("plugin:clock-radio-lite/full-screen-clock", "digital-square"),
                           ("plugin:clock-radio-lite/wide-clock", "analog"),
                           ("plugin:clock-radio-lite/wide-clock", "digital"),
-                          ("plugin:clock-radio-lite/green-clock", None)})
-        self.assertEqual(len(swipe["cards"]), 6)
+                          ("plugin:clock-radio-lite/green-clock", None),
+                          ("plugin:clock-radio-lite/flip-clock", None)})
+        self.assertEqual(len(swipe["cards"]), 7)
         definitions = {card["key"]: card for card in self.manifest["dashboard"]["cards"]}
         for card in swipe["cards"]:
             with self.subTest(face=card["name"]):
@@ -276,7 +284,7 @@ class PluginTests(unittest.TestCase):
     def test_all_clock_cards_support_morning_alarm_indicator(self):
         definitions = {card["key"]: card for card in self.manifest["dashboard"]["cards"]}
         rules = []
-        for key in ("standby", "clock", "full-screen-clock", "wide-clock", "green-clock"):
+        for key in ("standby", "clock", "full-screen-clock", "wide-clock", "green-clock", "flip-clock"):
             with self.subTest(card=key):
                 settings = {setting["key"]: setting for setting in definitions[key]["settings"]}
                 self.assertEqual(settings["alarm_entity"]["domains"], ["sensor"])
@@ -294,6 +302,38 @@ class PluginTests(unittest.TestCase):
                 self.assertEqual({op["type"] for op in ops}, {"text", "icon"})
                 self.assertEqual(next(op for op in ops if op["type"] == "text")["text"], "=alarmTime")
         self.assertEqual(len(set(rules)), 1)
+
+    def test_flip_clock_themes_time_and_transitions(self):
+        definition = next(c for c in self.manifest["dashboard"]["cards"] if c["key"] == "flip-clock")
+        settings = {s["key"]: s for s in definition["settings"]}
+        themes = [o["value"] for o in settings["theme"]["options"]]
+        self.assertEqual(themes, ["black", "ivory", "cream", "sky", "matcha",
+                                  "sakura", "lilac", "peach", "honey"])
+        self.assertEqual(settings["time_format"]["default"], "24")
+        self.assertEqual({o["value"] for o in settings["time_format"]["options"]},
+                         {"24", "12", "automatic"})
+        card = json.loads((ROOT / "assets" / definition["template"]).read_text())
+        self.assertEqual(card["view_box"], [962, 560])
+        self.assertEqual(card["fit"], "contain")
+        for index, theme in enumerate(themes[1:], 1):
+            self.assertIn(f"config.theme == '{theme}' ? {index}", card["let"]["themeIndex"])
+        for key in ("background", "panel"):
+            self.assertEqual(len(card["let"][key].split("['", 1)[1].split("']", 1)[0].split("', '")), 9)
+        self.assertIn("config.palette == 'scheduled'", card["let"]["night"])
+        self.assertIn("config.time_format == '12'", card["let"]["twelve"])
+        self.assertIn("automatic12", card["let"]["twelve"])
+        self.assertIn("time(now)", card["let"]["automatic12"])
+        self.assertIn("now.hour % 12", card["let"]["hour"])
+        self.assertIn("pad(now.hour, 2)", card["let"]["hour"])
+        self.assertIn("pad(now.minute, 2)", card["let"]["minute"])
+        self.assertIn("(now.minute + 59) % 60", card["let"]["previousMinute"])
+        self.assertIn("(now.hour + 23) % 24", card["let"]["previousHour"])
+        for field in ("hour", "minute"):
+            self.assertEqual(card["channels"][field + "Flip"]["follow"], f"=now.{field} % 2")
+            flap = next(op for op in card["ops"] if op.get("type") == "group"
+                        and f"anim.{field}Flip" in op.get("visible", ""))
+            self.assertIn("clip", flap)
+            self.assertEqual(flap["ops"][1]["text"], f"=previous{field.title()}")
 
     def test_green_clock_palette_hands_and_date(self):
         card = json.loads((ROOT / "assets/cards/green-clock.json").read_text())
@@ -529,7 +569,7 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(setting["default"], "Kiosk Satellite")
         self.assertEqual(setting["options"], ["Kiosk Satellite", "English", "Danish"])
         for definition in self.manifest["dashboard"]["cards"]:
-            if definition["key"] == "music-queue":
+            if definition["key"] in ("music-queue", "flip-clock"):
                 continue
             with self.subTest(card=definition["key"]):
                 card = json.loads((ROOT / "assets" / definition["template"]).read_text())
@@ -566,6 +606,7 @@ class PluginTests(unittest.TestCase):
             self.assertIn("assets/cards/full-screen-clock.json", archive.namelist())
             self.assertIn("assets/cards/wide-clock.json", archive.namelist())
             self.assertIn("assets/cards/green-clock.json", archive.namelist())
+            self.assertIn("assets/cards/flip-clock.json", archive.namelist())
             self.assertIn("assets/cards/widget.json", archive.namelist())
             self.assertIn("assets/cards/music-queue.json", archive.namelist())
             self.assertIn("assets/skins/standby.json", archive.namelist())
