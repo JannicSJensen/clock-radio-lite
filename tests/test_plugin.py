@@ -298,6 +298,33 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(text["size"], "=len(alarmTime) > 5 ? 22 : 32")
         self.assertEqual(icon["visible"], text["visible"])
 
+    def test_full_screen_square_alarm_is_centered_below_time(self):
+        card = split_cards()["full-screen-clock.json"]
+        icon = next(op for op in card["ops"] if op.get("icon") == "mdi:alarm")
+        text = next(op for op in card["ops"] if op.get("text") == "=alarmTime")
+        clock = next(op for op in card["ops"]
+                     if op.get("text") == "=clockTime" and op.get("visible") == "=square")
+        self.assertEqual(icon["cy"], text["y"])
+        self.assertEqual(text["align"], "=square ? 'center' : 'start'")
+        self.assertEqual(text["baseline"], "middle")
+        self.assertEqual(icon["visible"], text["visible"])
+        for value in ("06:00", "6:00 AM", "12:00 PM"):
+            scope = {"alarmTime": value, "len": len}
+            x_icon = eval(icon["cx"].split("?", 1)[1].split(":", 1)[0].strip(),
+                          {"__builtins__": {}}, scope)
+            x_text = eval(text["x"].split("?", 1)[1].split(":", 1)[0].strip(),
+                          {"__builtins__": {}}, scope)
+            estimated_width = len(value) * 14
+            left = x_icon - icon["size"] / 2
+            right = x_text + estimated_width / 2
+            with self.subTest(alarm=value):
+                self.assertAlmostEqual((left + right) / 2, card["view_box"][0] / 2)
+                self.assertAlmostEqual(x_text - estimated_width / 2 - (x_icon + icon["size"] / 2), 8)
+        self.assertGreater(430, clock["y"] + 260 / 2)
+        self.assertLess(430 + icon["size"] / 2, card["view_box"][1])
+        self.assertIn(": (center - 235) *", icon["cx"])
+        self.assertIn(": (center - 216) *", text["x"])
+
     def test_alarm_enabled_clock_cards_support_morning_alarm_indicator(self):
         definitions = {card["key"]: card for card in self.manifest["dashboard"]["cards"]}
         rules = []

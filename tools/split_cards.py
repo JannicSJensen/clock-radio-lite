@@ -59,6 +59,14 @@ def full_screen_card(clock):
             op["y"] = height / 2
         elif op.get("text") == "=pad(seconds, 2)":
             op["y"] = height * .75
+        elif op.get("icon") == "mdi:alarm":
+            # Vector text has no width measurement; estimate the time's width to center the pair.
+            op["cx"] = f"=square ? {width / 2} - (len(alarmTime) * 14 + 8) / 2 : {op['cx'][1:]}"
+            op["cy"] = f"=square ? 430 : {op['cy']}"
+        elif op.get("text") == "=alarmTime":
+            op["x"] = f"=square ? {width / 2 + 16.5} : {op['x'][1:]}"
+            op["y"] = f"=square ? 430 : {op['y']}"
+            op["align"] = "=square ? 'center' : 'start'"
         labels.append(op)
     card["ops"] = [
         {"type": "rect", "x": 0, "y": 0, "w": width, "h": height, "fill": "#000000"},

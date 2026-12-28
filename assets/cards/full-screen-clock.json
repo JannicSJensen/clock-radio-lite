@@ -353,8 +353,8 @@
     },
     {
       "type": "icon",
-      "cx": "=(center - 235) * 1.749090909090909",
-      "cy": 35.63636363636363,
+      "cx": "=square ? 481.0 - (len(alarmTime) * 14 + 8) / 2 : (center - 235) * 1.749090909090909",
+      "cy": "=square ? 430 : 35.63636363636363",
       "size": 25,
       "fill": "=secondColor",
       "icon": "mdi:alarm",
@@ -362,14 +362,15 @@
     },
     {
       "type": "text",
-      "x": "=(center - 216) * 1.749090909090909",
-      "y": 35.63636363636363,
+      "x": "=square ? 497.5 : (center - 216) * 1.749090909090909",
+      "y": "=square ? 430 : 35.63636363636363",
       "baseline": "middle",
       "size": 24,
       "weight": "semibold",
       "fill": "=primary",
       "text": "=alarmTime",
-      "visible": "=alarmReady"
+      "visible": "=alarmReady",
+      "align": "=square ? 'center' : 'start'"
     }
   ]
 }

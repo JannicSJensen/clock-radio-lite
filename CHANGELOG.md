@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.23
+
+- Center the alarm indicator below the time on Full Square Digital.
+
 ## 0.18.22
 
 - Align the Wide Digital alarm icon and time on the same line.
