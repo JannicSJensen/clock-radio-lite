@@ -1,0 +1,20 @@
+{
+  "type": "vector",
+  "shell": false,
+  "view_box": [560, 560],
+  "fit": "contain",
+  "let": {
+    "night": "=config.palette == 'night' || (config.palette == 'scheduled' && (now.hour >= 22 || now.hour < 7))",
+    "hourColor": "=night ? '#B31D16' : '#FF9562'",
+    "minuteColor": "=night ? '#741410' : '#668396'",
+    "automatic12": "=date(now, 'a') != '' && contains(lower(time(now)), lower(date(now, 'a')))",
+    "twelve": "=config.time_format == '12' || (config.time_format != '24' && automatic12)",
+    "hour": "=twelve ? pad((now.hour + 11) % 12 + 1, 2) : pad(now.hour, 2)",
+    "minute": "=pad(now.minute, 2)"
+  },
+  "ops": [
+    { "type": "rect", "x": 0, "y": 0, "w": 560, "h": 560, "fill": "#000000" },
+    { "type": "text", "x": 280, "y": 140, "align": "center", "baseline": "middle", "size": 310, "weight": "bold", "font": "system", "fill": "=hourColor", "text": "=hour" },
+    { "type": "text", "x": 280, "y": 420, "align": "center", "baseline": "middle", "size": 310, "weight": "bold", "font": "system", "fill": "=minuteColor", "text": "=minute" }
+  ]
+}

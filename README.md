@@ -87,7 +87,7 @@ widths, margins, spacing or navigation strips. Manual edits are described below.
 
 ## Clock views and settings
 
-The **Clock** view has two sections: seven clock faces on the left and six
+The **Clock** view has two sections: eight clock faces on the left and six
 widget choices on the right. Swipe either independently to combine any face
 with a calendar, date and calendar, date, large date, weather or an empty widget.
 Its **60/40 column split** gives the circular clock room to use almost all of
@@ -112,7 +112,7 @@ analog clock and Sunday-first calendar. Set both cards to **Red night** for red 
 time, or leave them scheduled for red from 22:00 to 07:00. The
 **Full-screen Clock** view has its own swipe section for the full analog,
 full digital, square digital, wide analog, wide digital, Green Analog,
-Flip Clock and Heart Tunnel faces. Green Analog has a green daytime background with dark numerals and
+Flip Clock, Heart Tunnel and Stacked Numerals faces. Green Analog has a green daytime background with dark numerals and
 light hands; its scheduled night palette is red on black. The wide and Green
 Analog faces show the date; wide digital can also show the current temperature.
 
@@ -130,7 +130,14 @@ night colors; select **Theme** under **Night colors** to keep the chosen theme
 at night. Existing dashboards can add **Clock Radio heart tunnel** to the
 Full-screen Clock Swipe card or use a new dashboard from the template.
 
-Clock faces automatically follow the kiosk's own next alarm, without Home
+**Stacked Numerals** displays the hour above the minute in orange and blue,
+or in red at night. It uses the device's available font and shows no other
+indicators. In 12-hour mode both rows remain two digits, without an AM/PM
+label. On an existing dashboard, add **Clock Radio stacked numerals** to the
+Clock Swipe card and **Clock Radio full-screen stacked numerals** to the
+Full-screen Clock Swipe card, or create one from the updated template.
+
+Other clock faces automatically follow the kiosk's own next alarm, without Home
 Assistant. To use another source instead, edit the clock page and select its
 **Next alarm timestamp sensor**. The kiosk's Home Assistant ESPHome **Next
 alarm** sensor can include Android alarms from other apps; a selected sensor
@@ -185,8 +192,9 @@ To edit an existing strip, use **Style > Line**, no name,
 **Spacing > 9 px** (40 px total at the default text scale). Keep it before the
 Swipe card in the section's card list, not inside its pages.
 
-All eight full-screen clock faces use a **962×560 canvas**, matching their card
-area after the return strip rather than the old 960×480 aspect ratio.
+All nine full-screen faces use a **962×560 canvas**, matching their card area
+after the return strip rather than the old 960×480 aspect ratio. Stacked
+Numerals centers the same proportions in both views.
 Full Analog, Full Digital and Wide Analog have circular dials sized to the
 available height, naturally leaving space at the sides. Green Analog's
 numerals also follow a circle. Full Square Digital keeps its rounded
@@ -239,7 +247,7 @@ Assistant and handles calendar and media data for its own cards.
 Install JDK 17 and Android SDK build-tools and a platform (for example,
 `sdkmanager "platforms;android-35" "build-tools;35.0.0"`), with `ANDROID_HOME`
 pointing to the SDK. Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.20`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.21`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

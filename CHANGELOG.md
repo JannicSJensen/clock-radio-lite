@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.21
+
+- Add a minimal stacked-numerals clock to both Clock and Full-screen Clock
+  swipes, with 12/24-hour options and scheduled red night colors.
+
 ## 0.18.20
 
 - Add a full-screen heart tunnel clock with seven themes, optional animation,

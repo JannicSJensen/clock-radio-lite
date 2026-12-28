@@ -54,7 +54,8 @@ class PluginTests(unittest.TestCase):
             self.assertIs(swipe["show_dots"], False)
             self.assertEqual(swipe["grid_options"], {"columns": 12, "rows": rows})
             cards = swipe["cards"]
-            ordinary_cards = [card for card in cards if card["type"] != "plugin:clock-radio-lite/flip-clock"]
+            extra_types = {"plugin:clock-radio-lite/flip-clock", "plugin:clock-radio-lite/stacked-clock"}
+            ordinary_cards = [card for card in cards if card["type"] not in extra_types]
             self.assertEqual(len(ordinary_cards), len(values))
             self.assertEqual({card[field] for card in ordinary_cards}, values)
             settings = {setting["key"]: setting for setting in definitions[key]["settings"]}
@@ -70,12 +71,13 @@ class PluginTests(unittest.TestCase):
                                       {option["value"] for option in settings[option_field]["options"]})
                     if card.get("widget") == "weather":
                         self.assertNotIn("entity", card)
-            flip_cards = [card for card in cards if card["type"] == "plugin:clock-radio-lite/flip-clock"]
-            self.assertEqual(len(flip_cards), 1 if key == "clock" else 0)
-            for card in flip_cards:
-                self.assertEqual(card["grid_options"], swipe["grid_options"])
-                self.assertEqual(card["palette"], "scheduled")
-                self.assertEqual(card["time_format"], "24")
+            for extra_type in extra_types:
+                extra_cards = [card for card in cards if card["type"] == extra_type]
+                self.assertEqual(len(extra_cards), 1 if key == "clock" else 0)
+                for card in extra_cards:
+                    self.assertEqual(card["grid_options"], swipe["grid_options"])
+                    self.assertEqual(card["palette"], "scheduled")
+                    self.assertEqual(card["time_format"], "24")
         self.assertEqual(sections[0]["cards"][1],
                          {"type": "separator", "separator_style": "space", "height": 40})
         # Matching card position and height centers the clock and portrait widget together.
@@ -109,8 +111,9 @@ class PluginTests(unittest.TestCase):
                           ("plugin:clock-radio-lite/wide-clock", "digital"),
                           ("plugin:clock-radio-lite/green-clock", None),
                           ("plugin:clock-radio-lite/flip-clock", None),
-                          ("plugin:clock-radio-lite/heart-clock", None)})
-        self.assertEqual(len(swipe["cards"]), 8)
+                          ("plugin:clock-radio-lite/heart-clock", None),
+                          ("plugin:clock-radio-lite/stacked-full-clock", None)})
+        self.assertEqual(len(swipe["cards"]), 9)
         definitions = {card["key"]: card for card in self.manifest["dashboard"]["cards"]}
         for card in swipe["cards"]:
             with self.subTest(face=card["name"]):
@@ -283,7 +286,7 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(settings["alarm_entity"]["domains"], ["sensor"])
         self.assertEqual({o["value"] for o in settings["face"]["options"]}, {"analog", "digital"})
 
-    def test_all_clock_cards_support_morning_alarm_indicator(self):
+    def test_alarm_enabled_clock_cards_support_morning_alarm_indicator(self):
         definitions = {card["key"]: card for card in self.manifest["dashboard"]["cards"]}
         rules = []
         for key in ("standby", "clock", "full-screen-clock", "wide-clock", "green-clock", "flip-clock", "heart-clock"):
@@ -304,6 +307,47 @@ class PluginTests(unittest.TestCase):
                 self.assertEqual({op["type"] for op in ops}, {"text", "icon"})
                 self.assertEqual(next(op for op in ops if op["type"] == "text")["text"], "=alarmTime")
         self.assertEqual(len(set(rules)), 1)
+
+    def test_stacked_clock_has_only_two_large_time_rows(self):
+        definitions = {c["key"]: c for c in self.manifest["dashboard"]["cards"]}
+        definition = definitions["stacked-clock"]
+        settings = {s["key"]: s for s in definition["settings"]}
+        self.assertEqual(definitions["stacked-full-clock"]["settings"], definition["settings"])
+        self.assertEqual(set(settings), {"palette", "time_format"})
+        self.assertEqual(settings["time_format"]["default"], "24")
+        self.assertEqual({o["value"] for o in settings["time_format"]["options"]}, {"24", "12", "automatic"})
+        card = json.loads((ROOT / "assets" / definition["template"]).read_text())
+        self.assertEqual(card["view_box"], [560, 560])
+        self.assertEqual(card["fit"], "contain")
+        self.assertIn("config.palette == 'scheduled'", card["let"]["night"])
+        self.assertIn("config.time_format == '12'", card["let"]["twelve"])
+        self.assertIn("automatic12", card["let"]["twelve"])
+        self.assertIn("time(now)", card["let"]["automatic12"])
+        self.assertEqual(card["let"]["hour"], "=twelve ? pad((now.hour + 11) % 12 + 1, 2) : pad(now.hour, 2)")
+        self.assertEqual(card["let"]["minute"], "=pad(now.minute, 2)")
+        twelve_expr, twentyfour_expr = card["let"]["hour"][1:].split("?", 1)[1].split(":", 1)
+        for value in range(24):
+            scope = {"now": SimpleNamespace(hour=value), "pad": lambda number, width: str(number).zfill(width)}
+            with self.subTest(hour=value):
+                self.assertEqual(eval(twelve_expr.strip(), {"__builtins__": {}}, scope),
+                                 str(value % 12 or 12).zfill(2))
+                self.assertEqual(eval(twentyfour_expr.strip(), {"__builtins__": {}}, scope),
+                                 str(value).zfill(2))
+        self.assertEqual([op["type"] for op in card["ops"]], ["rect", "text", "text"])
+        hour, minute = card["ops"][1:]
+        self.assertEqual([hour["text"], minute["text"]], ["=hour", "=minute"])
+        self.assertEqual([hour["fill"], minute["fill"]], ["=hourColor", "=minuteColor"])
+        self.assertEqual([hour["x"], minute["x"]], [280, 280])
+        self.assertLess(hour["y"], minute["y"])
+        self.assertGreaterEqual(hour["size"], 300)
+        self.assertEqual(hour["size"], minute["size"])
+        full = json.loads((ROOT / "assets" / definitions["stacked-full-clock"]["template"]).read_text())
+        self.assertEqual(full["view_box"], [962, 560])
+        self.assertEqual(full["fit"], "contain")
+        self.assertEqual(full["let"], card["let"])
+        self.assertEqual([op["text"] for op in full["ops"][1:]], ["=hour", "=minute"])
+        for small_op, full_op in zip(card["ops"][1:], full["ops"][1:]):
+            self.assertEqual({**small_op, "x": 481}, full_op)
 
     def test_heart_clock_themes_and_pulsing(self):
         definitions = {c["key"]: c for c in self.manifest["dashboard"]["cards"]}
@@ -606,7 +650,7 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(setting["default"], "Kiosk Satellite")
         self.assertEqual(setting["options"], ["Kiosk Satellite", "English", "Danish"])
         for definition in self.manifest["dashboard"]["cards"]:
-            if definition["key"] in ("music-queue", "flip-clock", "heart-clock"):
+            if definition["key"] in ("music-queue", "flip-clock", "heart-clock", "stacked-clock", "stacked-full-clock"):
                 continue
             with self.subTest(card=definition["key"]):
                 card = json.loads((ROOT / "assets" / definition["template"]).read_text())
@@ -645,6 +689,8 @@ class PluginTests(unittest.TestCase):
             self.assertIn("assets/cards/green-clock.json", archive.namelist())
             self.assertIn("assets/cards/flip-clock.json", archive.namelist())
             self.assertIn("assets/cards/heart-clock.json", archive.namelist())
+            self.assertIn("assets/cards/stacked-clock.json", archive.namelist())
+            self.assertIn("assets/cards/stacked-full-clock.json", archive.namelist())
             self.assertIn("assets/cards/widget.json", archive.namelist())
             self.assertIn("assets/cards/music-queue.json", archive.namelist())
             self.assertIn("assets/skins/standby.json", archive.namelist())
