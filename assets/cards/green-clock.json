@@ -18,7 +18,8 @@
     "hands": "=night ? '#B31D16' : '#FFFFFF'",
     "alarmAt": "=config.alarm_entity ? state(config.alarm_entity) : data.alarm.next",
     "alarmReady": "=alarmAt != null && date(alarmAt, 'yyyy-MM-dd') != '' && minutes_until(alarmAt) >= 0 && days_until(alarmAt) >= 0 && days_until(alarmAt) <= 1 && num(date(alarmAt, 'HH')) < 12",
-    "alarmTime": "=config.time_format == '24' ? date(alarmAt, 'HH:mm') : config.time_format == '12' ? date(alarmAt, 'h:mm a') : time(alarmAt)"
+    "alarmTime": "=config.time_format == '24' ? date(alarmAt, 'HH:mm') : config.time_format == '12' ? date(alarmAt, 'h:mm a') : time(alarmAt)",
+    "alarmWidth": "=alarmReady ? len(alarmTime) * 15 + (len(alarmTime) > 5 ? 8 : 0) : 0"
   },
   "child": {
     "type": "vector",
@@ -43,8 +44,8 @@
     },
     { "type": "circle", "cx": 481, "cy": 280, "r": 10.5, "fill": "=hands" },
     { "type": "text", "x": 760, "y": 280, "baseline": "middle", "size": "=clamp(260 / max(1, len(todayLabel)), 12, 30)", "weight": "medium", "font": "system", "fill": "=numerals", "text": "=todayLabel" },
-    { "type": "icon", "cx": 45, "cy": 280, "size": 30, "fill": "=numerals", "icon": "mdi:alarm", "visible": "=alarmReady" },
-    { "type": "text", "x": 70, "y": 280, "baseline": "middle", "size": 30, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=alarmTime", "visible": "=alarmReady" }
+    { "type": "icon", "cx": "=202 - alarmWidth - 25", "cy": 280, "size": 30, "fill": "=numerals", "icon": "mdi:alarm", "visible": "=alarmReady" },
+    { "type": "text", "x": 202, "y": 280, "align": "end", "baseline": "middle", "size": 30, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=alarmTime", "visible": "=alarmReady" }
     ]
   }
 }

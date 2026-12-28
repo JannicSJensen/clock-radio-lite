@@ -106,7 +106,8 @@ The round digital clocks show seconds below the time when **Show seconds** is
 enabled. On the small numbered analog clocks, the alarm appears just above 6;
 on the small round digital clocks it appears below the seconds. The alarm
 remains visible when seconds are turned off. Full-screen Wide Digital shows its
-alarm beneath the date and optional temperature.
+alarm beneath the date and optional temperature. On the round full-screen
+faces, the alarm and date sit at matching distances on opposite sides.
 
 Choose **Square Digital** and **Large Date** for the rounded-square seconds
 ring and large centered date, or **Analog** and **Date and calendar** for the
@@ -275,7 +276,7 @@ Assistant and handles calendar and media data for its own cards.
 Install JDK 17 and Android SDK build-tools and a platform (for example,
 `sdkmanager "platforms;android-35" "build-tools;35.0.0"`), with `ANDROID_HOME`
 pointing to the SDK. Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.30`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.31`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

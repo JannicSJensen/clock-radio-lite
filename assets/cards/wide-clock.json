@@ -24,6 +24,7 @@
     "alarmAt": "=config.alarm_entity ? state(config.alarm_entity) : data.alarm.next",
     "alarmReady": "=alarmAt != null && date(alarmAt, 'yyyy-MM-dd') != '' && minutes_until(alarmAt) >= 0 && days_until(alarmAt) >= 0 && days_until(alarmAt) <= 1 && num(date(alarmAt, 'HH')) < 12",
     "alarmTime": "=config.time_format == '24' ? date(alarmAt, 'HH:mm') : config.time_format == '12' ? date(alarmAt, 'h:mm a') : time(alarmAt)",
+    "analogAlarmWidth": "=alarmReady ? len(alarmTime) * (len(alarmTime) > 5 ? 12 : 16) - (len(alarmTime) > 5 ? 2 : 0) : 0",
     "weatherReady": "=entity != null && !entity.unavailable && entity.attributes.temperature != null",
     "weatherUnit": "=entity.attributes.temperature_unit ?? '°'"
   },
@@ -66,7 +67,7 @@
     { "type": "text", "x": "=analog ? 748 : 782", "y": "=analog ? 280 : dateY", "baseline": "middle", "size": 32, "weight": "semibold", "fill": "=accent", "text": "=upper(weekdayShort)" },
     { "type": "text", "x": "=analog ? 842 : 872", "y": "=analog ? 280 : dateY", "baseline": "middle", "size": 32, "weight": "semibold", "fill": "=primary", "text": "=str(now.day)" },
     { "type": "text", "x": 782, "y": "=(dateY + alarmY) / 2", "baseline": "middle", "size": 32, "weight": "semibold", "fill": "=primary", "text": "=str(round(entity.attributes.temperature)) + weatherUnit", "visible": "=!analog && weatherReady" },
-    { "type": "icon", "cx": "=analog ? 45 : 798", "cy": "=analog ? 280 : alarmY", "size": 35, "fill": "=secondColor", "icon": "mdi:alarm", "visible": "=alarmReady" },
-    { "type": "text", "x": "=analog ? 70 : 824", "y": "=analog ? 280 : alarmY", "baseline": "middle", "size": "=len(alarmTime) > 5 ? 22 : 32", "weight": "semibold", "fill": "=primary", "text": "=alarmTime", "visible": "=alarmReady" }
+    { "type": "icon", "cx": "=analog ? 214 - analogAlarmWidth - 25.5 : 798", "cy": "=analog ? 280 : alarmY", "size": 35, "fill": "=secondColor", "icon": "mdi:alarm", "visible": "=alarmReady" },
+    { "type": "text", "x": "=analog ? 214 : 824", "y": "=analog ? 280 : alarmY", "align": "=analog ? 'end' : 'start'", "baseline": "middle", "size": "=len(alarmTime) > 5 ? 22 : 32", "weight": "semibold", "fill": "=primary", "text": "=alarmTime", "visible": "=alarmReady" }
   ]
 }

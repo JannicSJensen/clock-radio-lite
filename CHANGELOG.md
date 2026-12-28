@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.31
+
+- Align round full-screen alarms as close to the dial as the date.
+
 ## 0.18.30
 
 - Match the round full-screen alarm text size to the date.
