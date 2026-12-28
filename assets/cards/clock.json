@@ -53,8 +53,8 @@
     "weatherUnit": "=entity.attributes.temperature_unit ?? '°'",
     "daily": "=weatherReady ? find(forecast, day => date(day.datetime, 'yyyy-MM-dd') == today) : null",
     "alarmBelowSix": "=config.face == 'analog' || config.face == 'analog-round' || config.face == 'full-analog'",
-    "alarmCentered": "=alarmBelowSix || (digital && !square)",
-    "alarmY": "=config.face == 'analog-round' ? 428 : alarmBelowSix ? 390 : digital && !square ? 430 : 35"
+    "alarmCentered": "=alarmBelowSix || digital",
+    "alarmY": "=config.face == 'analog-round' ? 428 : alarmBelowSix || square ? 390 : digital && !square ? 430 : 35"
   },
   "ops": [
     {

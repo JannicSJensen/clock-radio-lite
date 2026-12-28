@@ -87,7 +87,7 @@ selection stays independent.
 | Analog, Full Analog | Numbered analog clock with a circular dial. | Inside the dial, above 6. |
 | Round Analog | Analog hands with all hour numerals around a circular dial. | Inside the dial, above 6. |
 | Digital, Full Digital | Digital time inside a circular seconds ring. | Below the seconds. |
-| Square Digital | Digital time inside a rounded-square seconds ring. | Upper left. |
+| Square Digital | Digital time inside a rounded-square seconds ring. | Inside the ring, below the time. |
 | Flip Clock | Split-flap hour and minute panels with animated changes. | Below the panels. |
 | Stacked Numerals | Large hour and minute on separate rows. | No alarm indicator. |
 
@@ -275,7 +275,7 @@ Assistant and handles calendar and media data for its own cards.
 Install JDK 17 and Android SDK build-tools and a platform (for example,
 `sdkmanager "platforms;android-35" "build-tools;35.0.0"`), with `ANDROID_HOME`
 pointing to the SDK. Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.27`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.28`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

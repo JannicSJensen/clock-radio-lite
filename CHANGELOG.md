@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.28
+
+- Center the alarm below the time on the small Square Digital clock.
+
 ## 0.18.27
 
 - Place the alarm above 6 on the small Round Analog clock.

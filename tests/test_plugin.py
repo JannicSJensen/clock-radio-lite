@@ -361,9 +361,9 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(card["let"]["alarmBelowSix"],
                          "=config.face == 'analog' || config.face == 'analog-round' || config.face == 'full-analog'")
         self.assertEqual(card["let"]["alarmCentered"],
-                         "=alarmBelowSix || (digital && !square)")
+                         "=alarmBelowSix || digital")
         self.assertEqual(card["let"]["alarmY"],
-                         "=config.face == 'analog-round' ? 428 : alarmBelowSix ? 390 : digital && !square ? 430 : 35")
+                         "=config.face == 'analog-round' ? 428 : alarmBelowSix || square ? 390 : digital && !square ? 430 : 35")
         self.assertEqual(icon["cy"], "=alarmY")
         self.assertEqual(alarm["y"], icon["cy"])
         self.assertEqual(icon["visible"], "=alarmReady")
@@ -390,6 +390,31 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(icon["visible"], alarm["visible"])
         self.assertGreater(six_y - numeral["size"] / 2, 428 + icon["size"] / 2)
         self.assertLess(six_y - numeral["size"] / 2 - (428 + icon["size"] / 2), 15)
+
+    def test_small_square_digital_alarm_is_below_time(self):
+        card = split_cards()["clock.json"]
+        icon = next(op for op in card["ops"] if op.get("icon") == "mdi:alarm")
+        alarm = next(op for op in card["ops"] if op.get("text") == "=alarmTime")
+        clock = next(op for op in card["ops"]
+                     if op.get("text") == "=clockTime" and op.get("visible") == "=square")
+        self.assertIn("|| square", card["let"]["digital"])
+        self.assertEqual(card["let"]["alarmCentered"], "=alarmBelowSix || digital")
+        self.assertIn("alarmBelowSix || square ? 390", card["let"]["alarmY"])
+        self.assertEqual(icon["cy"], "=alarmY")
+        self.assertEqual(alarm["y"], icon["cy"])
+        self.assertEqual(alarm["align"], "=alarmCentered ? 'center' : 'start'")
+        self.assertEqual(icon["visible"], alarm["visible"])
+        self.assertGreater(390 - icon["size"] / 2, clock["y"] + 150 / 2)
+        self.assertLess(390 + icon["size"] / 2, card["view_box"][1])
+        for value in ("06:00", "6:00 AM", "12:00 AM"):
+            scope = {"alarmTime": value, "len": len}
+            x_icon = eval(icon["cx"].split("?", 1)[1].split(":", 1)[0].strip(),
+                          {"__builtins__": {}}, scope)
+            x_text = float(alarm["x"].split("?", 1)[1].split(":", 1)[0].strip())
+            estimated_width = len(value) * 14
+            with self.subTest(alarm=value):
+                self.assertAlmostEqual(
+                    (x_icon - icon["size"] / 2 + x_text + estimated_width / 2) / 2, 275)
 
     def test_round_full_screen_clocks_align_alarm_and_date_at_dial_sides(self):
         full = split_cards()["full-screen-clock.json"]
