@@ -325,6 +325,33 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(icon["cx"].rsplit(":", 1)[1].strip(), "45")
         self.assertEqual(text["x"].rsplit(":", 1)[1].strip(), "70")
 
+    def test_small_round_digital_alarm_is_below_seconds(self):
+        card = split_cards()["clock.json"]
+        icon = next(op for op in card["ops"] if op.get("icon") == "mdi:alarm")
+        alarm = next(op for op in card["ops"] if op.get("text") == "=alarmTime")
+        seconds = next(op for op in card["ops"] if op.get("text") == "=pad(seconds, 2)")
+        self.assertEqual(icon["cy"], alarm["y"])
+        self.assertEqual(icon["cy"], "=digital && !square ? 430 : 35")
+        self.assertEqual(alarm["align"], "=digital && !square ? 'center' : 'start'")
+        self.assertEqual(alarm["baseline"], "middle")
+        self.assertEqual(icon["visible"], "=alarmReady")
+        self.assertEqual(alarm["visible"], icon["visible"])
+        self.assertGreater(430 - icon["size"] / 2, seconds["y"] + seconds["size"] / 2)
+        self.assertLess(430 + icon["size"] / 2, 275 + 268)
+        self.assertEqual(icon["cx"].rsplit(":", 1)[1].strip(), "center - 235")
+        self.assertEqual(alarm["x"].rsplit(":", 1)[1].strip(), "center - 216")
+        for value in ("06:00", "6:00 AM", "12:00 AM"):
+            scope = {"alarmTime": value, "len": len}
+            x_icon = eval(icon["cx"].split("?", 1)[1].split(":", 1)[0].strip(),
+                          {"__builtins__": {}}, scope)
+            x_text = float(alarm["x"].split("?", 1)[1].split(":", 1)[0].strip())
+            estimated_width = len(value) * 14
+            with self.subTest(alarm=value):
+                self.assertAlmostEqual(
+                    (x_icon - icon["size"] / 2 + x_text + estimated_width / 2) / 2, 275)
+                self.assertAlmostEqual(
+                    x_text - estimated_width / 2 - (x_icon + icon["size"] / 2), 8)
+
     def test_round_full_screen_clocks_align_alarm_and_date_at_dial_sides(self):
         full = split_cards()["full-screen-clock.json"]
         icon = next(op for op in full["ops"] if op.get("icon") == "mdi:alarm")

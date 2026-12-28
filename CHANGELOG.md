@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.25
+
+- Place the alarm below the seconds on the small round digital clocks.
+
 ## 0.18.24
 
 - Place the alarm and date beside the round full-screen clock faces.
