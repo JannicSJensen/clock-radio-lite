@@ -351,8 +351,9 @@ class PluginTests(unittest.TestCase):
                 self.assertAlmostEqual(x_text - estimated_width / 2 - (x_icon + icon["size"] / 2), 8)
         self.assertGreater(430, clock["y"] + 260 / 2)
         self.assertLess(430 + icon["size"] / 2, card["view_box"][1])
-        self.assertEqual(icon["cx"].rsplit(":", 1)[1].strip(), "45")
-        self.assertEqual(text["x"].rsplit(":", 1)[1].strip(), "70")
+        self.assertEqual(text["size"], "=square ? 24 : 32")
+        self.assertEqual(icon["cx"].rsplit(":", 1)[1].strip(), "45 - roundAlarmShift")
+        self.assertEqual(text["x"].rsplit(":", 1)[1].strip(), "70 - roundAlarmShift")
 
     def test_small_round_digital_alarm_is_below_seconds(self):
         card = split_cards()["clock.json"]
@@ -451,8 +452,10 @@ class PluginTests(unittest.TestCase):
         alarm = next(op for op in full["ops"] if op.get("text") == "=alarmTime")
         self.assertEqual(icon["cy"], "=square ? 430 : 280.0")
         self.assertEqual(alarm["y"], icon["cy"])
-        self.assertEqual(icon["cx"].rsplit(":", 1)[1].strip(), "45")
-        self.assertEqual(alarm["x"].rsplit(":", 1)[1].strip(), "70")
+        self.assertEqual(icon["cx"].rsplit(":", 1)[1].strip(), "45 - roundAlarmShift")
+        self.assertEqual(alarm["x"].rsplit(":", 1)[1].strip(), "70 - roundAlarmShift")
+        self.assertEqual(full["let"]["roundAlarmShift"], "=alarmReady && len(alarmTime) > 5 ? 25 : 0")
+        self.assertEqual(alarm["size"], "=square ? 24 : 32")
         dates = [op for op in full["ops"] if op.get("text") in
                  ("=upper(weekdayShort)", "=str(now.day)")]
         self.assertEqual(len(dates), 2)
@@ -461,6 +464,20 @@ class PluginTests(unittest.TestCase):
             self.assertEqual(date["y"], 280)
             self.assertGreater(date["x"], 481 + 268 * 560 / 550)
             self.assertEqual(date["baseline"], "middle")
+        day = next(op for op in dates if op["text"] == "=str(now.day)")
+        self.assertEqual(day["size"], 32)
+        self.assertEqual(alarm["weight"], day["weight"])
+        dial_left = 481 - 268 * 560 / 550
+        for value in ("06:00", "6:00 AM", "12:00 AM"):
+            shift = 25 if len(value) > 5 else 0
+            with self.subTest(alarm=value):
+                icon_x = eval(icon["cx"].rsplit(":", 1)[1].strip(),
+                              {"__builtins__": {}}, {"roundAlarmShift": shift})
+                text_x = eval(alarm["x"].rsplit(":", 1)[1].strip(),
+                              {"__builtins__": {}}, {"roundAlarmShift": shift})
+                self.assertGreater(icon_x - icon["size"] / 2, 0)
+                self.assertGreater(text_x, icon_x + icon["size"] / 2)
+                self.assertLess(text_x + len(value) * 18, dial_left)
 
         green = json.loads((ROOT / "assets/cards/green-clock.json").read_text())["child"]
         alarm = next(op for op in green["ops"] if op.get("text") == "=alarmTime")

@@ -51,7 +51,8 @@
     "weatherName": "=entity.attributes.friendly_name ?? entity.name",
     "weatherHeading": "=weatherReady ? weatherName + ' · ' + todayDate : 'Weather'",
     "weatherUnit": "=entity.attributes.temperature_unit ?? '°'",
-    "daily": "=weatherReady ? find(forecast, day => date(day.datetime, 'yyyy-MM-dd') == today) : null"
+    "daily": "=weatherReady ? find(forecast, day => date(day.datetime, 'yyyy-MM-dd') == today) : null",
+    "roundAlarmShift": "=alarmReady && len(alarmTime) > 5 ? 25 : 0"
   },
   "ops": [
     {
@@ -353,7 +354,7 @@
     },
     {
       "type": "icon",
-      "cx": "=square ? 481.0 - (len(alarmTime) * 14 + 8) / 2 : 45",
+      "cx": "=square ? 481.0 - (len(alarmTime) * 14 + 8) / 2 : 45 - roundAlarmShift",
       "cy": "=square ? 430 : 280.0",
       "size": 25,
       "fill": "=secondColor",
@@ -362,10 +363,10 @@
     },
     {
       "type": "text",
-      "x": "=square ? 497.5 : 70",
+      "x": "=square ? 497.5 : 70 - roundAlarmShift",
       "y": "=square ? 430 : 280.0",
       "baseline": "middle",
-      "size": 24,
+      "size": "=square ? 24 : 32",
       "weight": "semibold",
       "fill": "=primary",
       "text": "=alarmTime",

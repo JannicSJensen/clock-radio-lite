@@ -30,6 +30,7 @@ def full_screen_card(clock):
     width, height = FULL_SCREEN_SIZE
     card["view_box"] = list(FULL_SCREEN_SIZE)
     card["fit"] = "contain"
+    card["let"]["roundAlarmShift"] = "=alarmReady && len(alarmTime) > 5 ? 25 : 0"
     drawing = []
     labels = []
     for op in card["ops"][1:]:
@@ -61,12 +62,13 @@ def full_screen_card(clock):
             op["y"] = height * .75
         elif op.get("icon") == "mdi:alarm":
             # Vector text has no width measurement; estimate the time's width to center the pair.
-            op["cx"] = f"=square ? {width / 2} - (len(alarmTime) * 14 + 8) / 2 : 45"
+            op["cx"] = f"=square ? {width / 2} - (len(alarmTime) * 14 + 8) / 2 : 45 - roundAlarmShift"
             op["cy"] = f"=square ? 430 : {height / 2}"
         elif op.get("text") == "=alarmTime":
-            op["x"] = f"=square ? {width / 2 + 16.5} : 70"
+            op["x"] = f"=square ? {width / 2 + 16.5} : 70 - roundAlarmShift"
             op["y"] = f"=square ? 430 : {height / 2}"
             op["align"] = "=square ? 'center' : 'start'"
+            op["size"] = "=square ? 24 : 32"
         labels.append(op)
     labels.extend([
         {"type": "text", "x": 766, "y": height / 2, "baseline": "middle",

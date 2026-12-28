@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.30
+
+- Match the round full-screen alarm text size to the date.
+
 ## 0.18.29
 
 - Align the Wide Digital date and alarm with the top and bottom of the time.
