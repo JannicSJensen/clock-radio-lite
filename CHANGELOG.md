@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.32
+
+- Document how to use Kiosk Satellite's built-in sunrise alarms alongside the
+  dashboard, including alarm sources, screensaver behavior and limitations.
+
 ## 0.18.31
 
 - Align round full-screen alarms as close to the dial as the date.

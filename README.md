@@ -173,6 +173,32 @@ invalid, in the past or at another time. Each source reports the next alarm
 overall, so an earlier afternoon or evening alarm can hide a later morning
 alarm. The alarm time follows that page's **Time format** setting.
 
+### Sunrise before an alarm
+
+Kiosk Satellite already provides a sunrise alarm, independently of this plugin:
+
+1. Open **Settings > Alarms > Manage alarms**, select or create a kiosk alarm,
+   and turn on its **Sunrise** switch.
+2. Under **Settings > Alarms**, choose **Sunrise length** (1, 5, 10, 15, 20,
+   25 or 30 minutes; 30 is the default). Optionally enable **Sunrise on new
+   alarms** for future alarms; existing alarms keep their own switch.
+
+Before that kiosk alarm rings, KS gradually brightens the screen. On its alarm
+view, the glow changes from deep red to warm white. That view covers the
+dashboard, so the Clock Radio Lite face is not shown during the glow. If a
+supported KS screensaver has **Let alarms take over** enabled, the screensaver
+stays visible and only its brightness rises instead. On the alarm's own view,
+touching the screen reveals **Stop**; pressing it during sunrise also skips
+that alarm's ring. See [Kiosk Satellite's sunrise guide](https://kiosksatellite.com/docs/alarms/#sunrise)
+for the screensaver and dismissal behavior.
+
+Sunrise follows **Kiosk Satellite alarms only**, not a selected Home Assistant
+next-alarm sensor or an alarm from another Android app. The selected sensor can
+therefore display a different time from the kiosk alarm that starts the sunrise.
+This uses the kiosk's screen, not an external lamp or Home Assistant light.
+Test a short sunrise and alarm on the actual device before relying on it; screen
+brightness and wake behavior depend on the kiosk and its settings.
+
 ### Time, weather and other settings
 
 Clock cards default to **24-hour** time. **Time format** can also be set to
@@ -276,7 +302,7 @@ Assistant and handles calendar and media data for its own cards.
 Install JDK 17 and Android SDK build-tools and a platform (for example,
 `sdkmanager "platforms;android-35" "build-tools;35.0.0"`), with `ANDROID_HOME`
 pointing to the SDK. Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.31`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.32`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit
