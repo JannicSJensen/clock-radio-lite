@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.22
+
+- Align the Wide Digital alarm icon and time on the same line.
+
 ## 0.18.21
 
 - Add a minimal stacked-numerals clock to both Clock and Full-screen Clock

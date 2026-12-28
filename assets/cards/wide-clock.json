@@ -64,6 +64,6 @@
     { "type": "text", "x": "=analog ? 842 : 872", "y": "=analog ? 280 : 180", "baseline": "middle", "size": 32, "weight": "semibold", "fill": "=primary", "text": "=str(now.day)" },
     { "type": "text", "x": 782, "y": 230, "baseline": "middle", "size": 32, "weight": "semibold", "fill": "=primary", "text": "=str(round(entity.attributes.temperature)) + weatherUnit", "visible": "=!analog && weatherReady" },
     { "type": "icon", "cx": "=analog ? 45 : 798", "cy": "=analog ? 280 : 330", "size": 35, "fill": "=secondColor", "icon": "mdi:alarm", "visible": "=alarmReady" },
-    { "type": "text", "x": "=analog ? 70 : 782", "y": "=analog ? 280 : 380", "baseline": "middle", "size": "=len(alarmTime) > 5 && analog ? 22 : 32", "weight": "semibold", "fill": "=primary", "text": "=alarmTime", "visible": "=alarmReady" }
+    { "type": "text", "x": "=analog ? 70 : 824", "y": "=analog ? 280 : 330", "baseline": "middle", "size": "=len(alarmTime) > 5 ? 22 : 32", "weight": "semibold", "fill": "=primary", "text": "=alarmTime", "visible": "=alarmReady" }
   ]
 }

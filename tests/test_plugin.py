@@ -286,6 +286,18 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(settings["alarm_entity"]["domains"], ["sensor"])
         self.assertEqual({o["value"] for o in settings["face"]["options"]}, {"analog", "digital"})
 
+    def test_wide_alarm_icon_and_time_share_a_line(self):
+        card = json.loads((ROOT / "assets/cards/wide-clock.json").read_text())
+        icon = next(op for op in card["ops"] if op.get("icon") == "mdi:alarm")
+        text = next(op for op in card["ops"] if op.get("text") == "=alarmTime")
+        self.assertEqual(icon["cy"], text["y"])
+        self.assertEqual(text["baseline"], "middle")
+        self.assertEqual(icon["cx"], "=analog ? 45 : 798")
+        self.assertEqual(text["x"], "=analog ? 70 : 824")
+        self.assertGreater(824, 798 + icon["size"] / 2)
+        self.assertEqual(text["size"], "=len(alarmTime) > 5 ? 22 : 32")
+        self.assertEqual(icon["visible"], text["visible"])
+
     def test_alarm_enabled_clock_cards_support_morning_alarm_indicator(self):
         definitions = {card["key"]: card for card in self.manifest["dashboard"]["cards"]}
         rules = []
