@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.20
+
+- Add a full-screen heart tunnel clock with seven themes, optional animation,
+  red night colors and the existing next-morning alarm indicator.
+
 ## 0.18.19
 
 - Add a split-flap clock to both Clock and Full-screen Clock swipes, with nine

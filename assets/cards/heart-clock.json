@@ -1,0 +1,42 @@
+{
+  "type": "vector",
+  "shell": false,
+  "view_box": [962, 560],
+  "fit": "contain",
+  "let": {
+    "night": "=config.palette == 'night' || (config.palette == 'scheduled' && (now.hour >= 22 || now.hour < 7))",
+    "themeIndex": "=config.theme == 'lofi' ? 1 : config.theme == 'aqua' ? 2 : config.theme == 'mint' ? 3 : config.theme == 'honey' ? 4 : config.theme == 'blush' ? 5 : config.theme == 'cinnamon' ? 6 : 0",
+    "dark": "=['#BA0B68', '#673C96', '#0068AC', '#007555', '#9B5800', '#A6385B', '#AB0737'][themeIndex]",
+    "light": "=['#FFD0E9', '#EBD2FF', '#BDEAFF', '#BDF8DF', '#FFE6A2', '#FFD3DC', '#FFC2D1'][themeIndex]",
+    "base": "=night ? '#080101' : dark",
+    "rings": "=night ? ['#240504', '#49100D', '#290706', '#65130F', '#350907', '#4A0C08'] : [mix(dark, light, 0.15), mix(dark, light, 0.7), mix(dark, light, 0.3), mix(dark, light, 0.8), mix(dark, light, 0.45), dark]",
+    "ink": "=night ? '#B31D16' : '#FFFFFF'",
+    "clockTime": "=config.time_format == '24' ? date(now, 'HH:mm') : config.time_format == '12' ? date(now, 'h:mm a') : time(now)",
+    "alarmAt": "=config.alarm_entity ? state(config.alarm_entity) : data.alarm.next",
+    "alarmReady": "=alarmAt != null && date(alarmAt, 'yyyy-MM-dd') != '' && minutes_until(alarmAt) >= 0 && days_until(alarmAt) >= 0 && days_until(alarmAt) <= 1 && num(date(alarmAt, 'HH')) < 12",
+    "alarmTime": "=config.time_format == '24' ? date(alarmAt, 'HH:mm') : config.time_format == '12' ? date(alarmAt, 'h:mm a') : time(alarmAt)"
+  },
+  "channels": {
+    "pulse": { "wave": true, "min": 1, "max": 1.05, "period": 7000, "while": "=config.animate != false" }
+  },
+  "ops": [
+    { "type": "rect", "x": 0, "y": 0, "w": 962, "h": 560, "fill": "=base" },
+    {
+      "type": "repeat",
+      "items": [5.4, 4.25, 3.25, 2.4, 1.7, 1.1],
+      "ops": [{
+        "type": "group",
+        "origin": [481, 280],
+        "scale": "=item * (anim.pulse ?? 1)",
+        "ops": [{
+          "type": "path",
+          "d": "M 481 240 C 449 187 379 183 355 224 C 316 291 385 355 481 424 C 577 355 646 291 607 224 C 583 183 513 187 481 240 Z",
+          "fill": "=rings[index]"
+        }]
+      }]
+    },
+    { "type": "text", "x": 481, "y": 278, "align": "center", "baseline": "middle", "size": "=len(clockTime) > 5 ? 52 : 78", "weight": "bold", "fill": "=ink", "text": "=clockTime" },
+    { "type": "icon", "cx": 439, "cy": 328, "size": 20, "fill": "=ink", "icon": "mdi:alarm", "visible": "=alarmReady" },
+    { "type": "text", "x": 454, "y": 328, "baseline": "middle", "size": 20, "weight": "semibold", "fill": "=ink", "text": "=alarmTime", "visible": "=alarmReady" }
+  ]
+}

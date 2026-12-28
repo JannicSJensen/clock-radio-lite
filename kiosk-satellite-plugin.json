@@ -3,7 +3,7 @@
   "apiVersion": 1,
   "id": "clock-radio-lite",
   "name": "Clock Radio Lite",
-  "version": "0.18.19",
+  "version": "0.18.20",
   "minAndroidSdk": 24,
   "minAppVersion": "2026.12.30",
   "description": "Clock Radio-inspired native clock faces and calendar with the original colors.",
@@ -35,6 +35,47 @@
       }
     ],
     "cards": [
+      {
+        "key": "heart-clock",
+        "name": "Clock Radio heart tunnel",
+        "description": "A full-screen heart tunnel clock with seven themes and an optional morning alarm.",
+        "icon": "mdi:heart",
+        "group": "information",
+        "template": "cards/heart-clock.json",
+        "size": { "columns": 12, "rows": 10 },
+        "settings": [
+          {
+            "key": "theme", "type": "select", "name": "Heart theme", "default": "bubblegum",
+            "options": [
+              { "value": "bubblegum", "label": "Bubblegum" },
+              { "value": "lofi", "label": "Lofi" },
+              { "value": "aqua", "label": "Aqua" },
+              { "value": "mint", "label": "Mint" },
+              { "value": "honey", "label": "Honey" },
+              { "value": "blush", "label": "Blush" },
+              { "value": "cinnamon", "label": "Cinnamon" }
+            ]
+          },
+          {
+            "key": "palette", "type": "select", "name": "Night colors", "default": "day",
+            "options": [
+              { "value": "day", "label": "Theme" },
+              { "value": "night", "label": "Red night" },
+              { "value": "scheduled", "label": "Red night (22:00 to 07:00)" }
+            ]
+          },
+          { "key": "animate", "type": "switch", "name": "Animate hearts", "default": true },
+          {
+            "key": "time_format", "type": "select", "name": "Time format", "default": "24",
+            "options": [
+              { "value": "automatic", "label": "Automatic (device)" },
+              { "value": "12", "label": "12-hour" },
+              { "value": "24", "label": "24-hour" }
+            ]
+          },
+          { "key": "alarm_entity", "type": "entity", "name": "Next alarm timestamp sensor", "domains": ["sensor"] }
+        ]
+      },
       {
         "key": "flip-clock",
         "name": "Clock Radio flip clock",

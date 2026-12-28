@@ -346,6 +346,17 @@
                       "columns": 12,
                       "rows": 10
                     }
+                  },
+                  {
+                    "type": "plugin:clock-radio-lite/heart-clock",
+                    "name": "Heart Tunnel",
+                    "theme": "bubblegum",
+                    "palette": "scheduled",
+                    "time_format": "24",
+                    "grid_options": {
+                      "columns": 12,
+                      "rows": 10
+                    }
                   }
                 ]
               }
