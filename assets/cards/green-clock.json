@@ -42,9 +42,9 @@
       "ops": [{ "type": "line", "x1": 481, "y1": 32, "x2": 481, "y2": 333, "stroke": "=hands", "width": 3.5, "cap": "round" }]
     },
     { "type": "circle", "cx": 481, "cy": 280, "r": 10.5, "fill": "=hands" },
-    { "type": "text", "x": 24, "y": 526, "baseline": "middle", "size": 30, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=todayLabel" },
-    { "type": "icon", "cx": 750, "cy": 526, "size": 30, "fill": "=numerals", "icon": "mdi:alarm", "visible": "=alarmReady" },
-    { "type": "text", "x": 775, "y": 526, "baseline": "middle", "size": 30, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=alarmTime", "visible": "=alarmReady" }
+    { "type": "text", "x": 760, "y": 280, "baseline": "middle", "size": "=clamp(260 / max(1, len(todayLabel)), 12, 30)", "weight": "medium", "font": "system", "fill": "=numerals", "text": "=todayLabel" },
+    { "type": "icon", "cx": 45, "cy": 280, "size": 30, "fill": "=numerals", "icon": "mdi:alarm", "visible": "=alarmReady" },
+    { "type": "text", "x": 70, "y": 280, "baseline": "middle", "size": 30, "weight": "medium", "font": "system", "fill": "=numerals", "text": "=alarmTime", "visible": "=alarmReady" }
     ]
   }
 }

@@ -61,13 +61,22 @@ def full_screen_card(clock):
             op["y"] = height * .75
         elif op.get("icon") == "mdi:alarm":
             # Vector text has no width measurement; estimate the time's width to center the pair.
-            op["cx"] = f"=square ? {width / 2} - (len(alarmTime) * 14 + 8) / 2 : {op['cx'][1:]}"
-            op["cy"] = f"=square ? 430 : {op['cy']}"
+            op["cx"] = f"=square ? {width / 2} - (len(alarmTime) * 14 + 8) / 2 : 45"
+            op["cy"] = f"=square ? 430 : {height / 2}"
         elif op.get("text") == "=alarmTime":
-            op["x"] = f"=square ? {width / 2 + 16.5} : {op['x'][1:]}"
-            op["y"] = f"=square ? 430 : {op['y']}"
+            op["x"] = f"=square ? {width / 2 + 16.5} : 70"
+            op["y"] = f"=square ? 430 : {height / 2}"
             op["align"] = "=square ? 'center' : 'start'"
         labels.append(op)
+    labels.extend([
+        {"type": "text", "x": 766, "y": height / 2, "baseline": "middle",
+         "size": "=clamp(120 / max(1, len(weekdayShort)), 14, 32)",
+         "weight": "semibold", "fill": "=accent",
+         "text": "=upper(weekdayShort)", "visible": "=!square"},
+        {"type": "text", "x": 860, "y": height / 2, "baseline": "middle",
+         "size": 32, "weight": "semibold", "fill": "=primary",
+         "text": "=str(now.day)", "visible": "=!square"},
+    ])
     card["ops"] = [
         {"type": "rect", "x": 0, "y": 0, "w": width, "h": height, "fill": "#000000"},
         *drawing,

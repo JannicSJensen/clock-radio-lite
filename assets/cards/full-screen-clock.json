@@ -353,8 +353,8 @@
     },
     {
       "type": "icon",
-      "cx": "=square ? 481.0 - (len(alarmTime) * 14 + 8) / 2 : (center - 235) * 1.749090909090909",
-      "cy": "=square ? 430 : 35.63636363636363",
+      "cx": "=square ? 481.0 - (len(alarmTime) * 14 + 8) / 2 : 45",
+      "cy": "=square ? 430 : 280.0",
       "size": 25,
       "fill": "=secondColor",
       "icon": "mdi:alarm",
@@ -362,8 +362,8 @@
     },
     {
       "type": "text",
-      "x": "=square ? 497.5 : (center - 216) * 1.749090909090909",
-      "y": "=square ? 430 : 35.63636363636363",
+      "x": "=square ? 497.5 : 70",
+      "y": "=square ? 430 : 280.0",
       "baseline": "middle",
       "size": 24,
       "weight": "semibold",
@@ -371,6 +371,28 @@
       "text": "=alarmTime",
       "visible": "=alarmReady",
       "align": "=square ? 'center' : 'start'"
+    },
+    {
+      "type": "text",
+      "x": 766,
+      "y": 280.0,
+      "baseline": "middle",
+      "size": "=clamp(120 / max(1, len(weekdayShort)), 14, 32)",
+      "weight": "semibold",
+      "fill": "=accent",
+      "text": "=upper(weekdayShort)",
+      "visible": "=!square"
+    },
+    {
+      "type": "text",
+      "x": 860,
+      "y": 280.0,
+      "baseline": "middle",
+      "size": 32,
+      "weight": "semibold",
+      "fill": "=primary",
+      "text": "=str(now.day)",
+      "visible": "=!square"
     }
   ]
 }

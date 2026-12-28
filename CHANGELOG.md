@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.24
+
+- Place the alarm and date beside the round full-screen clock faces.
+
 ## 0.18.23
 
 - Center the alarm indicator below the time on Full Square Digital.

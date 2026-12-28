@@ -322,8 +322,36 @@ class PluginTests(unittest.TestCase):
                 self.assertAlmostEqual(x_text - estimated_width / 2 - (x_icon + icon["size"] / 2), 8)
         self.assertGreater(430, clock["y"] + 260 / 2)
         self.assertLess(430 + icon["size"] / 2, card["view_box"][1])
-        self.assertIn(": (center - 235) *", icon["cx"])
-        self.assertIn(": (center - 216) *", text["x"])
+        self.assertEqual(icon["cx"].rsplit(":", 1)[1].strip(), "45")
+        self.assertEqual(text["x"].rsplit(":", 1)[1].strip(), "70")
+
+    def test_round_full_screen_clocks_align_alarm_and_date_at_dial_sides(self):
+        full = split_cards()["full-screen-clock.json"]
+        icon = next(op for op in full["ops"] if op.get("icon") == "mdi:alarm")
+        alarm = next(op for op in full["ops"] if op.get("text") == "=alarmTime")
+        self.assertEqual(icon["cy"], "=square ? 430 : 280.0")
+        self.assertEqual(alarm["y"], icon["cy"])
+        self.assertEqual(icon["cx"].rsplit(":", 1)[1].strip(), "45")
+        self.assertEqual(alarm["x"].rsplit(":", 1)[1].strip(), "70")
+        dates = [op for op in full["ops"] if op.get("text") in
+                 ("=upper(weekdayShort)", "=str(now.day)")]
+        self.assertEqual(len(dates), 2)
+        for date in dates:
+            self.assertEqual(date["visible"], "=!square")
+            self.assertEqual(date["y"], 280)
+            self.assertGreater(date["x"], 481 + 268 * 560 / 550)
+            self.assertEqual(date["baseline"], "middle")
+
+        green = json.loads((ROOT / "assets/cards/green-clock.json").read_text())["child"]
+        alarm = next(op for op in green["ops"] if op.get("text") == "=alarmTime")
+        icon = next(op for op in green["ops"] if op.get("icon") == "mdi:alarm")
+        date = next(op for op in green["ops"] if op.get("text") == "=todayLabel")
+        self.assertEqual((icon["cx"], icon["cy"]), (45, 280))
+        self.assertEqual((alarm["x"], alarm["y"]), (70, 280))
+        self.assertEqual(icon["visible"], alarm["visible"])
+        self.assertEqual(date["y"], 280)
+        self.assertGreater(date["x"], 658 + 184 / 2)
+        self.assertIn("len(todayLabel)", date["size"])
 
     def test_alarm_enabled_clock_cards_support_morning_alarm_indicator(self):
         definitions = {card["key"]: card for card in self.manifest["dashboard"]["cards"]}
