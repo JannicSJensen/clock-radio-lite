@@ -359,11 +359,11 @@ class PluginTests(unittest.TestCase):
         alarm = next(op for op in card["ops"] if op.get("text") == "=alarmTime")
         six = next(op for op in card["ops"] if op.get("text") == "6")
         self.assertEqual(card["let"]["alarmBelowSix"],
-                         "=config.face == 'analog' || config.face == 'full-analog'")
+                         "=config.face == 'analog' || config.face == 'analog-round' || config.face == 'full-analog'")
         self.assertEqual(card["let"]["alarmCentered"],
                          "=alarmBelowSix || (digital && !square)")
         self.assertEqual(card["let"]["alarmY"],
-                         "=alarmBelowSix ? 390 : digital && !square ? 430 : 35")
+                         "=config.face == 'analog-round' ? 428 : alarmBelowSix ? 390 : digital && !square ? 430 : 35")
         self.assertEqual(icon["cy"], "=alarmY")
         self.assertEqual(alarm["y"], icon["cy"])
         self.assertEqual(icon["visible"], "=alarmReady")
@@ -371,6 +371,25 @@ class PluginTests(unittest.TestCase):
         six_y = eval(six["y"][1:], {"__builtins__": {}}, {"radius": 268})
         self.assertGreater(six_y - six["size"] / 2, 390 + icon["size"] / 2)
         self.assertLess(six_y - six["size"] / 2 - (390 + icon["size"] / 2), 15)
+
+    def test_small_round_analog_alarm_is_above_six(self):
+        card = split_cards()["clock.json"]
+        repeat = next(op for op in card["ops"] if op.get("type") == "repeat"
+                      and op["ops"][0].get("visible") == "=config.face == 'analog-round'")
+        group = repeat["ops"][0]
+        numeral = group["ops"][0]
+        self.assertIn(6, repeat["items"])
+        self.assertEqual(group["rotate"], "=item * 30")
+        self.assertEqual(numeral["text"], "=str(item == 0 ? 12 : item)")
+        six_y = 2 * 275 - eval(numeral["y"][1:], {"__builtins__": {}}, {"radius": 268})
+        icon = next(op for op in card["ops"] if op.get("icon") == "mdi:alarm")
+        alarm = next(op for op in card["ops"] if op.get("text") == "=alarmTime")
+        self.assertEqual(icon["cy"], "=alarmY")
+        self.assertEqual(alarm["y"], icon["cy"])
+        self.assertEqual(alarm["align"], "=alarmCentered ? 'center' : 'start'")
+        self.assertEqual(icon["visible"], alarm["visible"])
+        self.assertGreater(six_y - numeral["size"] / 2, 428 + icon["size"] / 2)
+        self.assertLess(six_y - numeral["size"] / 2 - (428 + icon["size"] / 2), 15)
 
     def test_round_full_screen_clocks_align_alarm_and_date_at_dial_sides(self):
         full = split_cards()["full-screen-clock.json"]

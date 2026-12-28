@@ -154,9 +154,9 @@ def split_cards():
             op["y"] = 375
 
     full_screen = full_screen_card(clock)
-    clock["let"]["alarmBelowSix"] = "=config.face == 'analog' || config.face == 'full-analog'"
+    clock["let"]["alarmBelowSix"] = "=config.face == 'analog' || config.face == 'analog-round' || config.face == 'full-analog'"
     clock["let"]["alarmCentered"] = "=alarmBelowSix || (digital && !square)"
-    clock["let"]["alarmY"] = "=alarmBelowSix ? 390 : digital && !square ? 430 : 35"
+    clock["let"]["alarmY"] = "=config.face == 'analog-round' ? 428 : alarmBelowSix ? 390 : digital && !square ? 430 : 35"
     for op in clock["ops"]:
         if op.get("icon") == "mdi:alarm":
             # Approximate text width because the vector renderer cannot measure it.

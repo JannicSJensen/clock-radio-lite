@@ -6,38 +6,20 @@ bridge shares the language choice and the kiosk's next alarm with its cards.
 
 ## Clock previews
 
-These older illustrative previews predate the Echo Show 8 layout and are not
-captured on a kiosk. Kiosk Satellite's fonts, sizing and layout may differ.
-Clock and widget pages can be combined independently.
+These static illustrations show the newer faces with example times and, where
+supported, an example alarm. They are not kiosk screenshots; Kiosk Satellite's
+fonts, sizing and animation may differ. The older images in `docs/screenshots`
+show earlier layouts and alarm positions.
 
-### Clock view with widgets
-
-| Clock and example widget | Preview |
+| Clock and view | Illustration |
 | --- | --- |
-| Analog and Calendar | ![Analog clock with month calendar](docs/screenshots/analog-calendar.png) |
-| Analog and Date and calendar | ![Analog clock with date and Sunday-first calendar](docs/screenshots/analog-date-calendar.png) |
-| Round Analog and Date and calendar | ![Round analog clock with date and calendar](docs/screenshots/analog-round-date-calendar.png) |
-| Digital and Date | ![Digital clock with date](docs/screenshots/digital-date.png) |
-| Square Digital and Large Date | ![Square digital clock with large date](docs/screenshots/square-digital-date.png) |
-| Full Analog and Calendar | ![Full analog clock with month calendar](docs/screenshots/full-analog-widget.png) |
-| Full Digital and Calendar | ![Full digital clock with month calendar](docs/screenshots/full-digital-widget.png) |
-
-### Full-screen Clock view
+| Flip Clock — both views | ![Black flip clock with alarm below the panels](docs/previews/flip-clock.svg) |
+| Heart Tunnel — full-screen | ![Bubblegum heart tunnel with alarm below the time](docs/previews/heart-tunnel.svg) |
+| Stacked Numerals — Clock view | ![Small stacked hour and minute](docs/previews/stacked-numerals-small.svg) |
+| Stacked Numerals — full-screen | ![Full-screen stacked hour and minute](docs/previews/stacked-numerals.svg) |
 
 The template targets the **Amazon Echo Show 8 (1st generation)** at the
 reported **962×601 logical pixels** (1280×800 physical pixels at 1.33× scale).
-These older previews do not show its updated 962×560 clock-only artwork.
-The dots are hidden; swipe across the icon strip above the full-screen clock
-to return to the Clock view.
-
-| Clock | Preview |
-| --- | --- |
-| Full Analog | ![Full-screen analog clock with example next alarm](docs/screenshots/full-analog.png) |
-| Full Digital | ![Full-screen digital clock with example next alarm](docs/screenshots/full-digital.png) |
-| Full Square Digital | ![Full-screen square digital clock with example next alarm](docs/screenshots/full-square-digital.png) |
-| Wide Analog | ![Wide analog clock with date and example next alarm](docs/screenshots/wide-analog.png) |
-| Wide Digital | ![Wide digital clock with date and example weather and next alarm](docs/screenshots/wide-digital.png) |
-| Green Analog | ![Green analog clock with date and example next alarm](docs/screenshots/green-analog.png) |
 
 ## Installation
 
@@ -94,27 +76,45 @@ Its **60/40 column split** gives the circular clock room to use almost all of
 the available height, with a tall date/calendar canvas on the right. Both
 sections have zero outer margins and spacing; the round faces scale uniformly,
 not into ovals.
-When the kiosk's player has an active track, the right-hand area automatically
-shows a mini-player instead of the selected widget. It follows **Settings >
-Media Player > Player**, just like KS's built-in player, without a Home Assistant
-entity. Choose the kiosk's own player there to control music on this device.
-The mini-player shows available artwork, title, artist and progress, with
-supported previous, play/pause and next controls and a volume slider when
-available. It stays visible while paused so playback can be resumed, and the
-selected widget returns when the player clears its track. A stopped external
-player that retains a loaded track can keep it visible.
-Turn off **Show mini-player while media is active** on each widget page to keep
-that page's normal content. Existing widget cards gain this behavior after
-updating the plugin; no dashboard import is required.
+
+### Clock faces
+
+The template includes these pages. Swipe a clock to change faces; the widget
+selection stays independent.
+
+| Clock view | Description | Alarm position |
+| --- | --- | --- |
+| Analog, Full Analog | Numbered analog clock with a circular dial. | Inside the dial, above 6. |
+| Round Analog | Analog hands with all hour numerals around a circular dial. | Inside the dial, above 6. |
+| Digital, Full Digital | Digital time inside a circular seconds ring. | Below the seconds. |
+| Square Digital | Digital time inside a rounded-square seconds ring. | Upper left. |
+| Flip Clock | Split-flap hour and minute panels with animated changes. | Below the panels. |
+| Stacked Numerals | Large hour and minute on separate rows. | No alarm indicator. |
+
+| Full-screen Clock view | Description | Alarm position |
+| --- | --- | --- |
+| Full Analog, Full Digital | Round analog or digital clock with date. | Outside the dial at 9 o'clock; date is at 3. |
+| Full Square Digital | Digital time with a rounded-square seconds ring. | Inside the ring, below the time. |
+| Wide Analog | Round analog clock with date. | Outside the dial at 9 o'clock; date is at 3. |
+| Wide Digital | Large digital time with date and optional temperature. | Beneath the date and temperature. |
+| Green Analog | Oversized analog numerals with date. | To the left of the clock; date is to the right. |
+| Flip Clock | The split-flap clock, filling the full-screen card. | Below the panels. |
+| Heart Tunnel | Digital clock over an optionally animated heart tunnel. | Below the time. |
+| Stacked Numerals | Large hour and minute on separate rows. | No alarm indicator. |
+
+The round digital clocks show seconds below the time when **Show seconds** is
+enabled. On the small numbered analog clocks, the alarm appears just above 6;
+on the small round digital clocks it appears below the seconds. The alarm
+remains visible when seconds are turned off. Full-screen Wide Digital shows its
+alarm beneath the date and optional temperature.
+
 Choose **Square Digital** and **Large Date** for the rounded-square seconds
 ring and large centered date, or **Analog** and **Date and calendar** for the
 analog clock and Sunday-first calendar. Set both cards to **Red night** for red at any
 time, or leave them scheduled for red from 22:00 to 07:00. The
-**Full-screen Clock** view has its own swipe section for the full analog,
-full digital, square digital, wide analog, wide digital, Green Analog,
-Flip Clock, Heart Tunnel and Stacked Numerals faces. Green Analog has a green daytime background with dark numerals and
-light hands; its scheduled night palette is red on black. The wide and Green
-Analog faces show the date; wide digital can also show the current temperature.
+Full-screen Clock view has its own swipe section. Green Analog has a green
+daytime background with dark numerals and light hands; its scheduled night
+palette is red on black.
 
 **Flip Clock** shows the hours and minutes on split-flap panels with a short
 animated transition. Edit the card to choose Black, Ivory, Cream, Sky, Matcha,
@@ -137,32 +137,60 @@ label. On an existing dashboard, add **Clock Radio stacked numerals** to the
 Clock Swipe card and **Clock Radio full-screen stacked numerals** to the
 Full-screen Clock Swipe card, or create one from the updated template.
 
-Other clock faces automatically follow the kiosk's own next alarm, without Home
-Assistant. To use another source instead, edit the clock page and select its
-**Next alarm timestamp sensor**. The kiosk's Home Assistant ESPHome **Next
-alarm** sensor can include Android alarms from other apps; a selected sensor
-always takes precedence, even when unavailable. The icon and time appear
-when the next alarm is upcoming and falls before noon today or tomorrow.
-They are hidden if it is missing, unavailable, invalid, in the past or at
-another time. Each source reports the next alarm overall, so an earlier
-afternoon or evening alarm can hide a later morning alarm. Set **Weather
-entity** on Wide Digital to show its current temperature.
+### Widgets and mini-player
+
+When the kiosk's player has an active track, the right-hand area automatically
+shows a mini-player instead of the selected widget. It follows **Settings >
+Media Player > Player**, just like KS's built-in player, without a Home Assistant
+entity. Choose the kiosk's own player there to control music on this device.
+The mini-player shows available artwork, title, artist and progress, with
+supported previous, play/pause and next controls and a volume slider when
+available. It stays visible while paused so playback can be resumed, and the
+selected widget returns when the player clears its track. A stopped external
+player that retains a loaded track can keep it visible.
+Turn off **Show mini-player while media is active** on each widget page to keep
+that page's normal content. Existing widget cards gain this behavior after
+updating the plugin; no dashboard import is required.
+
+### Next alarm
+
+All clock faces except **Stacked Numerals** can show a next-morning alarm icon
+and time. By default they follow the kiosk's own next alarm through Kiosk
+Satellite, without requiring Home Assistant. The indicator is display-only:
+use Kiosk Satellite's alarm controls to set, change or dismiss an alarm.
+
+To use a different source, edit each clock page and select its **Next alarm
+timestamp sensor**. The sensor must provide a valid date and time as its state.
+For example, the kiosk's Home Assistant ESPHome **Next alarm** sensor can
+include Android alarms from other apps. A selected sensor always takes
+precedence over the kiosk alarm, even when unavailable; clear the selection to
+follow the kiosk alarm again.
+
+The icon and time appear only when the next alarm is upcoming and falls before
+12:00 noon today or tomorrow. They are hidden if it is missing, unavailable,
+invalid, in the past or at another time. Each source reports the next alarm
+overall, so an earlier afternoon or evening alarm can hide a later morning
+alarm. The alarm time follows that page's **Time format** setting.
+
+### Time, weather and other settings
 
 Clock cards default to **24-hour** time. **Time format** can also be set to
 **12-hour** or **Automatic (device)** on each clock page; Automatic follows
 Android's device time format, not Kiosk Satellite's separate clock or alarm
 settings. Existing pages with an explicitly saved time format keep it. If a
 clock still shows AM/PM after updating, edit that page and select **24-hour**.
-The same setting controls the next-alarm time.
 
 To show local conditions, edit the **Weather** page in the right Swipe card
 and set **Weather entity**. It shows the current conditions
-and today's high and low when the entity provides a daily forecast. Without a
-weather entity, the clock still works.
+and today's high and low when Kiosk Satellite supplies a daily forecast with
+both values for today. If either value is missing, the high/low line is hidden.
+Set **Weather entity** on Wide Digital separately to show its current
+temperature. Without a weather entity, the clock still works.
 
-You can still change any card's face, widget, time format and seconds in the
-editor. The new presets use **Clock colors > Red night (22:00 to 07:00)**, based
-on the kiosk's local time. Each card can also stay in **Day** or **Red night**.
+Available settings vary by card: the editor offers face or widget selection,
+time format, seconds, themes and alarm or weather sources where supported.
+Template pages use **Red night (22:00 to 07:00)**, based on the kiosk's local
+time. Cards can instead stay in their daytime colors or **Red night**.
 Existing cards without a color setting stay in Day mode.
 In **Settings > Plugin Manager > Clock Radio Lite > Language**, choose
 **Kiosk Satellite** (the default) to follow KS's built-in language, or choose
@@ -247,7 +275,7 @@ Assistant and handles calendar and media data for its own cards.
 Install JDK 17 and Android SDK build-tools and a platform (for example,
 `sdkmanager "platforms;android-35" "build-tools;35.0.0"`), with `ANDROID_HOME`
 pointing to the SDK. Run `python3 -m unittest discover -s tests -v` and
-`python3 tools/build.py 0.18.26`. The latter makes the ZIP, checksum and release
+`python3 tools/build.py 0.18.27`. The latter makes the ZIP, checksum and release
 manifest in `dist/`. Local ZIP installation is for development only.
 
 For a release, update the manifest, changelog and build command version, commit

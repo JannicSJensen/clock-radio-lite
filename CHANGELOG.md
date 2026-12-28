@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.18.27
+
+- Place the alarm above 6 on the small Round Analog clock.
+- Update the clock and alarm documentation with new face illustrations.
+
 ## 0.18.26
 
 - Place the alarm above 6 on the small numbered analog clocks.

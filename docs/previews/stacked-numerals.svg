@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 962 560" role="img" aria-labelledby="title">
+  <title id="title">Full-screen Stacked Numerals, with no alarm indicator</title>
+  <rect width="962" height="560" fill="#000"/>
+  <g font-family="sans-serif" font-size="310" font-weight="bold" text-anchor="middle">
+    <text x="481" y="140" dy=".35em" fill="#ff9562">09</text>
+    <text x="481" y="420" dy=".35em" fill="#668396">50</text>
+  </g>
+</svg>
