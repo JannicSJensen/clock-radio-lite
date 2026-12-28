@@ -154,15 +154,18 @@ def split_cards():
             op["y"] = 375
 
     full_screen = full_screen_card(clock)
+    clock["let"]["alarmBelowSix"] = "=config.face == 'analog' || config.face == 'full-analog'"
+    clock["let"]["alarmCentered"] = "=alarmBelowSix || (digital && !square)"
+    clock["let"]["alarmY"] = "=alarmBelowSix ? 390 : digital && !square ? 430 : 35"
     for op in clock["ops"]:
         if op.get("icon") == "mdi:alarm":
             # Approximate text width because the vector renderer cannot measure it.
-            op["cx"] = "=digital && !square ? 275 - (len(alarmTime) * 14 + 8) / 2 : center - 235"
-            op["cy"] = "=digital && !square ? 430 : 35"
+            op["cx"] = "=alarmCentered ? 275 - (len(alarmTime) * 14 + 8) / 2 : center - 235"
+            op["cy"] = "=alarmY"
         elif op.get("text") == "=alarmTime":
-            op["x"] = "=digital && !square ? 291.5 : center - 216"
-            op["y"] = "=digital && !square ? 430 : 35"
-            op["align"] = "=digital && !square ? 'center' : 'start'"
+            op["x"] = "=alarmCentered ? 291.5 : center - 216"
+            op["y"] = "=alarmY"
+            op["align"] = "=alarmCentered ? 'center' : 'start'"
 
     widget = copy.deepcopy(source)
     widget["view_box"] = list(WIDGET_SIZE)

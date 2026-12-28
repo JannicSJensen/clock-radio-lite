@@ -51,7 +51,10 @@
     "weatherName": "=entity.attributes.friendly_name ?? entity.name",
     "weatherHeading": "=weatherReady ? weatherName + ' · ' + todayDate : 'Weather'",
     "weatherUnit": "=entity.attributes.temperature_unit ?? '°'",
-    "daily": "=weatherReady ? find(forecast, day => date(day.datetime, 'yyyy-MM-dd') == today) : null"
+    "daily": "=weatherReady ? find(forecast, day => date(day.datetime, 'yyyy-MM-dd') == today) : null",
+    "alarmBelowSix": "=config.face == 'analog' || config.face == 'full-analog'",
+    "alarmCentered": "=alarmBelowSix || (digital && !square)",
+    "alarmY": "=alarmBelowSix ? 390 : digital && !square ? 430 : 35"
   },
   "ops": [
     {
@@ -426,8 +429,8 @@
     },
     {
       "type": "icon",
-      "cx": "=digital && !square ? 275 - (len(alarmTime) * 14 + 8) / 2 : center - 235",
-      "cy": "=digital && !square ? 430 : 35",
+      "cx": "=alarmCentered ? 275 - (len(alarmTime) * 14 + 8) / 2 : center - 235",
+      "cy": "=alarmY",
       "size": 25,
       "fill": "=secondColor",
       "icon": "mdi:alarm",
@@ -435,15 +438,15 @@
     },
     {
       "type": "text",
-      "x": "=digital && !square ? 291.5 : center - 216",
-      "y": "=digital && !square ? 430 : 35",
+      "x": "=alarmCentered ? 291.5 : center - 216",
+      "y": "=alarmY",
       "baseline": "middle",
       "size": 24,
       "weight": "semibold",
       "fill": "=primary",
       "text": "=alarmTime",
       "visible": "=alarmReady",
-      "align": "=digital && !square ? 'center' : 'start'"
+      "align": "=alarmCentered ? 'center' : 'start'"
     }
   ]
 }

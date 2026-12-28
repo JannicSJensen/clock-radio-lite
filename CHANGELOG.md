@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.26
+
+- Place the alarm above 6 on the small numbered analog clocks.
+
 ## 0.18.25
 
 - Place the alarm below the seconds on the small round digital clocks.
