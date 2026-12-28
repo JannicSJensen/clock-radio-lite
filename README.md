@@ -6,9 +6,11 @@ bridge shares the language choice and the kiosk's next alarm with its cards.
 
 ## Clock previews
 
-These older illustrative previews predate the Echo Show 8 layout and are not
-captured on a kiosk. Kiosk Satellite's fonts, sizing and layout may differ.
-Clock and widget pages can be combined independently.
+These illustrative previews are not captured on a kiosk. The older previews
+predate the Echo Show 8 layout; the newer static illustrations show individual
+clock cards at 10:08 in their daytime colors, without an alarm. Kiosk Satellite's
+fonts, sizing, layout and animation may differ. Clock and widget pages can be
+combined independently.
 
 ### Clock view with widgets
 
@@ -21,12 +23,14 @@ Clock and widget pages can be combined independently.
 | Square Digital and Large Date | ![Square digital clock with large date](docs/screenshots/square-digital-date.png) |
 | Full Analog and Calendar | ![Full analog clock with month calendar](docs/screenshots/full-analog-widget.png) |
 | Full Digital and Calendar | ![Full digital clock with month calendar](docs/screenshots/full-digital-widget.png) |
+| Flip Clock (card only; also available full-screen) | ![Illustration of the black Flip Clock](docs/screenshots/flip-clock.svg) |
+| Stacked Numerals (clock card only) | ![Illustration of the small Stacked Numerals clock](docs/screenshots/stacked-clock.svg) |
 
 ### Full-screen Clock view
 
 The template targets the **Amazon Echo Show 8 (1st generation)** at the
 reported **962×601 logical pixels** (1280×800 physical pixels at 1.33× scale).
-These older previews do not show its updated 962×560 clock-only artwork.
+The older previews do not show its updated 962×560 clock-only artwork.
 The dots are hidden; swipe across the icon strip above the full-screen clock
 to return to the Clock view.
 
@@ -38,6 +42,9 @@ to return to the Clock view.
 | Wide Analog | ![Wide analog clock with date and example next alarm](docs/screenshots/wide-analog.png) |
 | Wide Digital | ![Wide digital clock with date and example weather and next alarm](docs/screenshots/wide-digital.png) |
 | Green Analog | ![Green analog clock with date and example next alarm](docs/screenshots/green-analog.png) |
+| Flip Clock | ![Illustration of the black full-screen Flip Clock](docs/screenshots/flip-clock.svg) |
+| Heart Tunnel | ![Illustration of the Bubblegum Heart Tunnel clock](docs/screenshots/heart-clock.svg) |
+| Stacked Numerals | ![Illustration of the full-screen Stacked Numerals clock](docs/screenshots/stacked-full-clock.svg) |
 
 ## Installation
 
